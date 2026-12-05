@@ -19,4 +19,4 @@ RUN mkdir -p /app/node_modules && chown -R node:node /app
 USER node
 
 EXPOSE 3000
-CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
+CMD ["bash", "-c", "bash .devcontainer/install-deps.sh && exec npx next dev -H 0.0.0.0 -p ${PORT_INTERNAL:-3000}"]
