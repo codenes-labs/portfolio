@@ -10,20 +10,21 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, labels, ui }: ProjectCardProps) {
-  const live = project.status === "live" && project.url !== null;
+  const hasLink = project.url !== null;
+  const inDevelopment = project.status === "in-development";
   const titleId = `project-${project.id}`;
 
   return (
     <li
       className={`relative flex flex-col rounded-card border bg-ink-card p-6 ${
-        live
+        hasLink
           ? "border-white/10 transition duration-150 hover:-translate-y-0.5 hover:border-ink-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0 active:translate-y-0"
           : "border-dashed border-white/25"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <h3 id={titleId} className="text-xl font-bold">
-          {live ? (
+          {hasLink ? (
             <a
               href={project.url!}
               target="_blank"
@@ -37,7 +38,7 @@ export function ProjectCard({ project, labels, ui }: ProjectCardProps) {
             project.name
           )}
         </h3>
-        {live ? (
+        {!inDevelopment ? (
           <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-ink-foreground">
             <span className="size-2 rounded-full bg-emerald-400" aria-hidden="true" />
             {ui.statusLive}
@@ -63,7 +64,7 @@ export function ProjectCard({ project, labels, ui }: ProjectCardProps) {
         </ul>
       ) : null}
       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 text-sm font-semibold">
-        {live ? (
+        {hasLink ? (
           <span className="inline-flex items-center gap-1 text-ink-accent">
             {ui.openProject}
             <Icon name="arrow" className="size-4" />

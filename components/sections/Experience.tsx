@@ -39,6 +39,16 @@ export function Experience({ content }: { content: PortfolioContent }) {
               <p className="mt-2 font-mono text-xs text-muted-foreground">
                 {item.period} · {item.location}
               </p>
+              <ul className="mt-4 space-y-2">
+                {item.highlights.map((line) => (
+                  <li key={line} className="flex gap-2.5 text-sm">
+                    <span className="mt-0.5 shrink-0 text-label">
+                      <Icon name="check" className="size-4" />
+                    </span>
+                    {line}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
@@ -60,6 +70,20 @@ export function Experience({ content }: { content: PortfolioContent }) {
             </li>
           ))}
         </ul>
+
+        <div className="mt-6 rounded-card bg-muted p-6">
+          <h4 className="font-display text-lg font-extrabold">{differentiators.work.heading}</h4>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+            {differentiators.work.items.map((line) => (
+              <li key={line} className="flex gap-2.5 text-sm">
+                <span className="mt-0.5 shrink-0 text-label">
+                  <Icon name="check" className="size-4" />
+                </span>
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -39,9 +39,15 @@ export type Differentiator = {
   description: string;
 };
 
+export type WorkStyleContent = {
+  heading: string;
+  items: string[];
+};
+
 export type DifferentiatorsContent = {
   heading: string;
   items: Differentiator[];
+  work: WorkStyleContent;
 };
 
 export type ExperienceItem = {
@@ -50,6 +56,7 @@ export type ExperienceItem = {
   role: string;
   location: string;
   period: string;
+  highlights: string[];
 };
 
 export type EducationItem = {
@@ -61,8 +68,6 @@ export type EducationItem = {
 export type ExperienceContent = {
   heading: string;
   items: ExperienceItem[];
-  educationHeading: string;
-  education: EducationItem[];
 };
 
 /** `null` iconSlug means no icon. No proficiency level is ever declared. */

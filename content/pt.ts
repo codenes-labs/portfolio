@@ -77,6 +77,14 @@ export const contentPt: PortfolioContent = {
           "Desenvolvimento de software com apoio de IA, com revisão, testes e critério de engenharia sobre o que a IA gera.",
       },
     ],
+    work: {
+      heading: "Como eu trabalho",
+      items: [
+        "Comprometimento e dedicação.",
+        "Respondo rápido às mensagens.",
+        "Gosto de cobrar e acompanhar para resolver com agilidade.",
+      ],
+    },
   },
   experience: {
     heading: "Experiência",
@@ -87,21 +95,12 @@ export const contentPt: PortfolioContent = {
         role: "DBA | Qualidade de Engenharia e Automação",
         location: "Curitiba, PR",
         period: "mar. 2025 — atual",
-      },
-      {
-        id: "si-analista",
-        company: "SI Informática",
-        role: "Analista de suporte",
-        location: "Limoeiro do Norte, CE",
-        period: "2016",
-      },
-    ],
-    educationHeading: "Formação",
-    education: [
-      {
-        institution: "UNIASSELVI",
-        course: "Análise e Desenvolvimento de Sistemas",
-        period: "2024 — 2026",
+        highlights: [
+          "Um dos primeiros a implementar a estrutura SDD (Spec-Driven Development) e a trabalhar com agentes de IA na empresa.",
+          "Responsável pela migração de um monólito PHP legado, do PHP 5.6 para o 8.3.36 (em andamento).",
+          "Testes durante a migração.",
+          "Organização do monólito para rodar em contêineres no GKE, no Google Cloud (GCP).",
+        ],
       },
     ],
   },
@@ -135,9 +134,9 @@ export const contentPt: PortfolioContent = {
       id: "inseminaai",
       name: "InseminaAI",
       summary:
-        "App para registrar inseminações, diagnósticos e repetições de matrizes bovinas, feito para uso no campo, pelo celular.",
+        "Registro e controle de inseminações bovinas, feito para inseminadores autônomos. Em desenvolvimento.",
       stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PostgreSQL", "Vitest"],
-      status: "live",
+      status: "in-development",
       url: "https://inseminaai.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/inseminaai",
       published: true,
@@ -146,7 +145,7 @@ export const contentPt: PortfolioContent = {
       id: "inhousebank",
       name: "InHouseBank",
       summary:
-        "Controle financeiro pessoal: organiza o salário, caixinhas com rendimento, parcelamentos e carnês. Não movimenta dinheiro nem é meio de pagamento. Tem documentação pública e API descrita em OpenAPI.",
+        "Controle financeiro pessoal: o salário é dividido em caixinhas e há empréstimos entre caixinhas, com juros que voltam para a própria caixinha. Não é banco nem meio de pagamento.",
       stack: [
         "React",
         "TypeScript",
@@ -166,7 +165,7 @@ export const contentPt: PortfolioContent = {
       id: "recorta34",
       name: "Recorta34",
       summary:
-        "Recorta a foto em 3x4 e gera um PDF A4 em tamanho real para imprimir. Tudo acontece no navegador: a imagem não sai do aparelho.",
+        "Foto 3x4 pronta para imprimir, direto no navegador: a imagem não sai do aparelho.",
       stack: [
         "React",
         "TypeScript",
@@ -184,8 +183,8 @@ export const contentPt: PortfolioContent = {
     {
       id: "filaflow",
       name: "FilaFlow",
-      summary: "Em desenvolvimento. A descrição entra quando houver versão publicada.",
-      stack: [],
+      summary: "Fila pessoal de demandas organizada por prioridade, com projetos e timer Pomodoro. Em desenvolvimento.",
+      stack: ["React", "TypeScript", "Vite", "Hono", "PostgreSQL", "Vitest"],
       status: "in-development",
       url: null,
       repoUrl: null,
@@ -195,7 +194,7 @@ export const contentPt: PortfolioContent = {
   projectsSection: {
     title: "Projetos",
     intro:
-      "Aplicações no ar, com código aberto na organização Codenes no GitHub.",
+      "Projetos com código aberto na organização Codenes no GitHub.",
     stackLabel: "Tecnologias",
     siteLinkLabel: "Ver online",
     repoLinkLabel: "Código",

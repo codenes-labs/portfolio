@@ -40,7 +40,7 @@ function assertSharedRules(content: PortfolioContent) {
   expect(content.projects.every((p) => p.published)).toBe(true);
   for (const [id, url] of LIVE_PROJECTS) {
     const project = content.projects.find((p) => p.id === id);
-    expect(project?.status).toBe("live");
+    expect(project?.status).toBe(id === "inseminaai" ? "in-development" : "live");
     expect(project?.url).toBe(url);
     expect(project?.repoUrl).toMatch(/^https:\/\/github\.com\/codenes-labs\//);
     expect(project?.summary.length).toBeGreaterThan(0);
@@ -112,4 +112,27 @@ describe("photo asset", () => {
     const { readdirSync } = await import("node:fs");
     expect(readdirSync("public").some((f) => /\.pdf$/i.test(f))).toBe(false);
   });
+});
+
+describe("experience and work style", () => {
+  for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
+    it(`${locale}: only Excellent Sistemas, with the four highlights`, () => {
+      expect(content.experience.items.map((i) => i.company)).toEqual([
+        "Excellent Sistemas",
+      ]);
+      const text = content.experience.items[0].highlights.join(" ");
+      expect(text).toMatch(/SDD/);
+      expect(text).toMatch(/5\.6/);
+      expect(text).toMatch(/8\.3\.36/);
+      expect(text).toMatch(/GKE/);
+      expect(content.experience.items[0].highlights).toHaveLength(4);
+      expect(JSON.stringify(content)).not.toMatch(/SI Inform/);
+    });
+
+    it(`${locale}: describes how the owner works, without numbers`, () => {
+      const { work } = content.differentiators;
+      expect(work.items).toHaveLength(3);
+      expect(work.items.join(" ")).not.toMatch(/\d/);
+    });
+  }
 });
