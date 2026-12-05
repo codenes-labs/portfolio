@@ -76,3 +76,37 @@ Todos os itens reprovados foram corrigidos. A1, A2, M1 e M2 estão **fechados**.
 Regressão: `npm test` 16 arquivos / 47 testes, `npm run lint`, `npx tsc --noEmit` e `npm run build` (com a URL de produção, Next 16.5.0) verdes. axe-core: 0 violações em pt/en, claro/escuro; sem estouro horizontal; captura em 390 px (escuro) sem mudança visual. Servidores 4010 e 4011 parados.
 
 Itens baixos que seguem abertos (não bloqueiam): B1 (audit completo só em devDependencies), B2 (nome completo em `docs/`), B3 (sem CSP/HSTS), B4 (sem tags `og:`), B5 (confirmar SI Informática e UNIASSELVI com o dono). Sem cobertura: headers e redirect só no deploy real, LinkedIn (bloqueia robôs), conteúdo copiado pelo botão, celular e leitor de tela reais.
+
+---
+
+## Rodada 3 (2026-12-05): 6 commits locais 538fc83..4fe7583, antes do push: APROVADO
+
+Sem falha crítica, alta ou média bloqueante. Os itens abaixo são baixos ou decisões do dono.
+
+**Verde:** `npm test` (18 arquivos, 59 testes), `npm run lint`, `npx tsc --noEmit`, `npm run build` (URL de produção), `npm audit --omit=dev` com 0 vulnerabilidades. `git status` limpo.
+
+**Commits:** os 6 têm mensagem Conventional Commits clara e um assunto cada: docs(design), fix(i18n), feat(hero), feat(content), feat(certificacao), feat(curriculo). Em cada commit, testes (47, 48, 48, 52, 54, 59) e lint passam. O `tsc` por commit não pôde ser conferido num worktree isolado (faltam os tipos gerados pelo Next), mas o `tsc` do HEAD passa.
+
+**Idioma e tema (cliques reais, claro e escuro, PT→EN e EN→PT, 1280 px):** o tema (`data-theme` e `localStorage`) e a posição de rolagem (1800 e 2200 px) se mantêm ao trocar o idioma; o `<html lang>` muda; amostragem por quadro mostra a rolagem parada, sem animação. O botão de tema funciona antes e depois da troca e persiste após recarregar. Também funciona trocando o idioma pelo menu mobile.
+
+**Menu mobile (320 px, pt e en):** abre; `Esc` fecha e devolve o foco ao botão; clicar num link fecha e rola até a seção; sem rolagem horizontal.
+
+**Acessibilidade e contraste:** axe-core 0 violações em pt/en, claro e escuro. Contraste mínimo medido 4,99:1 (claro) e 6,15:1 (escuro), incluindo a seção escura do Hero (AA). Só os 2 textos da marca no cabeçalho, sobre fundo translúcido, o axe não consegue medir (conferidos na captura). Um único `h1`.
+
+**Layout (/pt e /en, 320/390/768/1280, claro e escuro):** sem rolagem horizontal, nenhum texto cortado, fonte mínima de 12 px, foto carrega (800 px nativos). Conferi por captura o Hero (320, 768 e 1280), Experiência (390), Projetos (390, escuro): sem sobreposição nem corte. Certificação, Stack e Contato conferidos por medição e pelo texto renderizado, sem captura individual.
+
+**Conteúdo contra o que o dono informou:** InseminaAI "em desenvolvimento", registro e controle de inseminações bovinas para inseminadores autônomos; InHouseBank controle pessoal em caixinhas, "não é banco nem meio de pagamento"; Recorta34 foto 3x4 pronta para imprimir no navegador; FilaFlow em desenvolvimento, fila por prioridade com projetos e Pomodoro, sem link. As stacks conferem com os repositórios públicos (React, TypeScript, Vite, Tailwind, `pg`, Neon, JWT, Vitest). PHP 5.6 para 8.3.36 (em andamento) como informado. Experiência só da Excellent Sistemas. UNIASSELVI sem "cursando" nem previsão.
+
+**Dados pessoais e segredos:** nenhum PDF no repositório nem em `out/`; nenhum telefone ou WhatsApp no código nem em `out/` (só as menções textuais em docs e specs que proíbem esses dados). O botão de currículo não aparece em `out/pt.html` nem em `out/en.html`, pois o arquivo não existe. `.gitignore`: `*.pdf` e `docs/*.pdf` ignorados, com exceção só para `public/curriculo-wesley-nunes.pdf` (confirmado com `git check-ignore`). Nenhum segredo no diff dos 6 commits.
+
+### Achados desta rodada
+| # | Sev. | Onde | Achado |
+|---|---|---|---|
+| R1 | Baixa (decisão do dono) | Formação e certificação | A UNIASSELVI aparece só com o curso, sem "incompleto". Um recrutador pode ler como graduação concluída. Sugestão: "(incompleto)" ou "trancado", se o dono quiser. |
+| R2 | Baixa | Cards InseminaAI e FilaFlow | "Em desenvolvimento" aparece duas vezes (selo e fim do texto). |
+| R3 | Baixa | Hero no mobile | O nome aparece duas vezes seguidas (sobre a foto e no título). |
+| R4 | Baixa | Projetos | A introdução diz "com código aberto", mas o FilaFlow não tem repositório público. |
+| R5 | Baixa | Commit a94324e | O commit do Hero também reescreve a Experiência e renomeia seções em vários componentes. Funciona, mas é menos atômico que os demais. |
+| R6 | Info | Testes | O harness de clique do navegador centraliza o botão de tema ao clicar e desloca a rolagem; com clique por coordenadas a rolagem não muda. Não é bug do site. |
+
+**Sem cobertura:** o botão de currículo com o PDF presente (só os testes unitários cobrem); celular e leitor de tela reais; LinkedIn (bloqueia robôs); conteúdo copiado pelo botão copiar; headers do deploy real; Safari e Firefox. Servidores 4010 e 4011 parados.
