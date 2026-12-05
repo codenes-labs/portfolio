@@ -107,7 +107,7 @@ export const contentPt: PortfolioContent = {
   stack: {
     title: "Stack",
     intro:
-      "Sem barras de nível: aqui está o que uso hoje e o que estou incorporando.",
+      "O que uso hoje e o que estou incorporando.",
     groups: [
       {
         id: "in-use",

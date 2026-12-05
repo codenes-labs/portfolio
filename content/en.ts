@@ -107,7 +107,7 @@ export const contentEn: PortfolioContent = {
   stack: {
     title: "Stack",
     intro:
-      "No skill bars: this is what I use today and what I am adding.",
+      "What I use today and what I am adding.",
     groups: [
       {
         id: "in-use",
