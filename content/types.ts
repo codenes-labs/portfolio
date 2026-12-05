@@ -180,6 +180,10 @@ export type SiteBrand = {
 
 export type FooterContent = {
   brandBlurb: string;
+  /** Text before the heart, e.g. "Feito com". */
+  madeWith: string;
+  /** Screen reader text for the heart symbol, e.g. "amor". */
+  heartLabel: string;
   navHeading: string;
   connectHeading: string;
   copyright: string;

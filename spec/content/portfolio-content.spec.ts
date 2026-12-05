@@ -82,6 +82,16 @@ function assertSharedRules(content: PortfolioContent) {
   expect(content.certification.modules).toHaveLength(4);
 }
 
+describe("footer", () => {
+  it("says made with a heart, with a screen reader label", () => {
+    expect(contentPt.footer.brandBlurb).toBe("Portfólio de Wesley Nunes.");
+    expect(contentPt.footer.madeWith).toBe("Feito com");
+    expect(contentPt.footer.heartLabel).toBe("amor");
+    expect(contentEn.footer.madeWith).toBe("Made with");
+    expect(contentEn.footer.heartLabel).toBe("love");
+  });
+});
+
 describe("portfolio content", () => {
   it("loads content by locale", () => {
     expect(getPortfolioContent("pt").person.role).toBe("Engenheiro de IA");

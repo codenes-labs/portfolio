@@ -241,7 +241,9 @@ export const contentEn: PortfolioContent = {
     contactCta: "Contact",
   },
   footer: {
-    brandBlurb: "Portfolio of Wesley Nunes. Made in Brazil.",
+    brandBlurb: "Portfolio of Wesley Nunes.",
+    madeWith: "Made with",
+    heartLabel: "love",
     navHeading: "Navigation",
     connectHeading: "Connect",
     copyright: `© 2026 ${codenesBrand.domain}. All rights reserved.`,
