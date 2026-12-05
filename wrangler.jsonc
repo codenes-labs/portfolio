@@ -1,0 +1,12 @@
+// Site estático (Next.js output: "export") servido como Cloudflare Worker com static assets.
+// "name" deve ser o mesmo nome do Worker já criado no Cloudflare e vinculado ao subdomínio.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}
