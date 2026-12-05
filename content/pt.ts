@@ -28,7 +28,7 @@ export const contentPt: PortfolioContent = {
     experience: "Experiência",
     stack: "Stack",
     projects: "Projetos",
-    certification: "Certificação",
+    certification: "Formação",
     contact: "Contato",
   },
   hero: {
@@ -202,7 +202,7 @@ export const contentPt: PortfolioContent = {
     allReposLabel: "Ver todos os repositórios",
   },
   certification: {
-    title: "Certificação",
+    title: "Formação e certificação",
     name: "Formação em Engenharia de Software/FullCycle",
     program: "Geração Tech 4.0",
     issuer: "IEL Ceará (Instituto Euvaldo Lodi)",
@@ -217,6 +217,13 @@ export const contentPt: PortfolioContent = {
       "Qualidade de software e testes com IA",
       "DevOps Inteligente e Integração Contínua",
       "System Design e arquitetura escalável com IA",
+    ],
+    educationHeading: "Formação",
+    education: [
+      {
+        institution: "UNIASSELVI",
+        course: "Análise e Desenvolvimento de Sistemas",
+      },
     ],
     labels: {
       issuer: "Emissor",

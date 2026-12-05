@@ -59,10 +59,10 @@ export type ExperienceItem = {
   highlights: string[];
 };
 
+/** Course and school only: no dates, no status (the course is on hold). */
 export type EducationItem = {
   institution: string;
   course: string;
-  period: string;
 };
 
 export type ExperienceContent = {
@@ -127,6 +127,8 @@ export type CertificationContent = {
   issuedAt: string;
   modulesHeading: string;
   modules: string[];
+  educationHeading: string;
+  education: EducationItem[];
   labels: {
     issuer: string;
     workload: string;

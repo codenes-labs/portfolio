@@ -26,7 +26,8 @@ export function Certification({ content }: { content: PortfolioContent }) {
           label={nav.certification}
           title={cert.title}
         />
-        <article className="rounded-card border border-border bg-card p-6 break-words shadow-[var(--shadow-card)] md:p-8">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-3">
+        <article className="rounded-card border border-border bg-card p-6 break-words shadow-[var(--shadow-card)] md:p-8 lg:col-span-2">
           <div className="flex items-start gap-4">
             <span className="text-label">
               <Icon name="award" className="size-8" />
@@ -62,6 +63,25 @@ export function Certification({ content }: { content: PortfolioContent }) {
             ))}
           </ul>
         </article>
+        <aside
+          aria-labelledby="education-title"
+          className="h-fit rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+        >
+          <span className="text-label">
+            <Icon name="quality" className="size-7" />
+          </span>
+          <h3 id="education-title" className="mt-3 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
+            {cert.educationHeading}
+          </h3>
+          <ul className="mt-2 space-y-2">
+            {cert.education.map((item) => (
+              <li key={item.course} className="font-semibold">
+                {item.course} — {item.institution}
+              </li>
+            ))}
+          </ul>
+        </aside>
+        </div>
       </div>
     </section>
   );

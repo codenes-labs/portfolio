@@ -136,3 +136,15 @@ describe("experience and work style", () => {
     });
   }
 });
+
+describe("education", () => {
+  for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
+    it(`${locale}: shows only course and school, with no status or forecast`, () => {
+      expect(content.certification.education).toEqual([
+        { institution: "UNIASSELVI", course: expect.any(String) },
+      ]);
+      const blob = JSON.stringify(content.certification.education);
+      expect(blob).not.toMatch(/cursando|previs|trancad|in progress|expected|studying/i);
+    });
+  }
+});
