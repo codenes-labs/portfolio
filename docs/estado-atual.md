@@ -1,6 +1,6 @@
 # Estado atual
 
-Atualizado: 2026-12-05.
+Atualizado: 2026-12-05 (rodada 2 publicada em `master`, commit `7a36d74`).
 
 ## Onde está
 

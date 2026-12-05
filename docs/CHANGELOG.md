@@ -10,6 +10,14 @@
 - SEO: canonical, hreflang, sitemap, robots, JSON-LD.
 - Estrutura igual à dos outros projetos: `.devcontainer/`, `.docker/`, `Makefile`, `docs/`.
 
+### Rodada 2 (6 commits, 538fc83..4fe7583)
+- Idioma e tema: trocar PT/EN mantém o tema e a posição de rolagem, sem rolagem animada.
+- Hero e Sobre unidos em uma seção escura com retrato; nome exibido "Wesley Nunes".
+- Bloco "Como eu trabalho"; experiência só na Excellent Sistemas (PHP 5.6 para 8.3.36, em andamento).
+- Formação ao lado da certificação; descrições dos quatro projetos conferidas com o dono.
+- Botão de currículo escondido até existir `public/curriculo-wesley-nunes.pdf` sem telefone.
+- Relatório de QA da rodada 2 em `docs/qa-report.md`.
+
 ### Removido
 - Catálogo de serviços, rota `/servicos`, formulário de contato, WhatsApp e middleware.
 
