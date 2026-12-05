@@ -1,0 +1,19 @@
+name: portfolio-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    user: node
+    ports:
+      - "${PORT_EXTERNAL:-3000}:${PORT_INTERNAL:-3000}"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ..:/app
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:
