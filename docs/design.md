@@ -83,3 +83,48 @@ Estrutura: nome (H3) · selo de status · descrição 2–3 linhas (só fatos) �
 ## 10. Ordem sugerida ao Zeca
 1. Tokens, fontes e toggle de tema. 2. Header/Footer/Container. 3. Hero. 4. Projetos. 5. Sobre (com foto) e Stack. 6. Certificação e Contato. 7. Responsivo e a11y (§8).
 Componentes: `ThemeToggle`, `SectionHeading`, `Tag`, `StatusBadge`, `ProjectCard`, `DifferentialItem`, `CopyEmail`, `PortraitCard`.
+
+---
+
+## 11. Revisão rodada 2 (feedback do Wesley) – substitui o que conflitar acima
+
+### 11.1 Bug: trocar idioma rola a página e perde o tema (causa provável + correção)
+Causa: `components/layout/LocaleSwitcher.tsx` usa `<Link href="/pt|/en">`. É uma navegação para outra rota (`app/[locale]/layout.tsx` renderiza `<html>` por idioma), então (a) o Next volta ao topo da página e, com `scroll-behavior: smooth` em `globals.css`, isso aparece como rolagem animada; (b) o React reaplica o `className` do `<html>` e apaga a classe `dark` que o script/`ThemeToggle` adicionou, por isso a cor do tema muda. Não confirmado em navegador, só lido no código.
+Correção (Zeca):
+1. `LocaleSwitcher`: `scroll={false}` no `Link` e preservar a posição/seção: guardar `window.scrollY` (ou o `location.hash`) antes e restaurar após a troca, com `behavior: "instant"` (não animar).
+2. Manter a classe do tema fora do alcance do React: no `<html>`, não depender de `className` para `dark`; aplicar o tema também com atributo `data-theme` + script no `<head>` rodando a cada navegação, ou reaplicar `dark` num `useEffect` no `ThemeToggle`/layout após mudar de rota. Teste: ativar escuro → trocar PT↔EN → continua escuro e na mesma seção.
+3. Teste manual em 390 px e 1280 px, nos dois sentidos (PT→EN e EN→PT).
+
+### 11.2 Primeira tela "vazia": Hero + Sobre viram uma seção só
+- Seção única **"Início"** com fundo `--ink` (escuro nos dois temas, como a faixa Serviços do Codenes; texto `--ink-foreground`), no lugar do Hero branco.
+- Desktop ≥1024: 2 colunas. Esquerda (7 col): rótulo mono "ENGENHEIRO DE IA" → H1 **"Wesley Nunes"** (Syne, ponto laranja `--ink-accent`) → frase de valor → 3 linhas curtas de hard/soft skill (abaixo) → CTAs: "Ver projetos" (laranja), "Contato" (contorno claro), **"Currículo"** (contorno com ícone de download). Direita (5 col): retrato 4:5 (`PortraitCard`, raio 1.5rem, nome sobre gradiente) com leve brilho radial laranja a 10% atrás.
+- Mobile: foto primeiro (máx. 16rem, centralizada), depois texto; CTAs empilhados.
+- Sem altura de 85vh: `min-h` ~ 70vh no máximo, para a próxima seção já aparecer na dobra.
+- Nome: no site público usar **"Wesley Nunes"** (sem "Lima"), no H1, na legenda da foto, no `<title>` e metadados. "Nunes" fica só como tratamento informal.
+- Remover a seção Sobre separada e o item "Sobre" do menu (âncora vira `#inicio`; menu: Experiência, Stack, Projetos, Certificação).
+
+### 11.3 Diferencial: hard skills + postura (não só soft skills)
+Manter os 5 cards técnicos (Banco de dados, Qualidade, Segurança, DevOps, Dev com IA) e adicionar um 6º bloco/linha **"Como eu trabalho"** com os fatos dados pelo Wesley, sem inventar números:
+- Comprometimento e dedicação.
+- Respondo rápido a mensagens.
+- Gosto de cobrar e acompanhar para resolver de forma ágil.
+Layout: grid 3×2 no desktop (6 cards) ou 5 cards + 1 faixa larga "Como eu trabalho" em `--muted`. Texto final fica com o Zeca/Teco no content (pt/en).
+
+### 11.4 Experiência (só a Excellent Sistemas, com destaques)
+- Remover o card "Analista de suporte – SI Informática" (a experiência de dev aparece no GitHub).
+- Um único cartão grande, fundo `--card`: cargo, empresa, período (mar. 2025 — atual), Curitiba. Abaixo, lista de destaques com ícone de check (fatos do Wesley, redação final no content):
+  1. Um dos primeiros a implementar a estrutura SDD e a trabalhar com agentes de IA na empresa.
+  2. Responsável pela migração de um monólito PHP legado, de uma versão muito antiga para uma mais nova.
+  3. Testes durante a migração.
+  4. Organização do monólito para rodar em contêineres (Docker) no GKE, no GCP.
+- Não incluir métricas ("tempo recorde" etc.) sem número verificável; se o Wesley quiser, ele fornece o fato exato.
+
+### 11.5 Formação junto com Certificação
+- Seção **"Formação e certificação"**: coluna única de 2 cartões lado a lado (≥768) ou empilhados: (a) Certificação FullCycle/Geração Tech (já existente, com módulos) em destaque; (b) Formação UNIASSELVI – Análise e Desenvolvimento de Sistemas, 2024–2026, cartão menor. O bloco "Formação" sai da Experiência (hoje fica quebrado em 2 colunas). UNIASSELVI e SI Informática ainda aguardam confirmação do Wesley: confirmar antes de manter.
+
+### 11.6 Currículo (ver e baixar)
+- Botão "Currículo" no Início e no Contato: abre `public/curriculo-wesley-nunes.pdf` em nova aba (ver) e um segundo link/ícone "Baixar" com atributo `download`. Rótulo acessível com tamanho do arquivo ("PDF, 120 KB").
+- Dependência: o Wesley precisa enviar o PDF do currículo; não publicar o PDF da certificação nem dados pessoais além dos públicos (telefone, endereço, CPF fora do currículo publicado). Se não houver arquivo, o botão não renderiza.
+
+### 11.7 Ordem final das seções
+Header → **Início** (ink) → **Experiência** → **Stack** → **Projetos** (ink) → **Formação e certificação** → **Contato** → Footer. Alternar fundo claro/escuro para dar ritmo e acabar com o excesso de branco; rótulos mono numerados 01–05.
