@@ -1,0 +1,22 @@
+---
+description: Arquitetura SDD, clean code e TDD no portfólio
+alwaysApply: true
+---
+
+# SDD (Specification · Domain · Delivery)
+
+- **Specification** (`spec/`): testes unitários Vitest (`*.spec.ts`). Escreva ou atualize os testes antes da lógica (TDD).
+- **Domain** (`domain/`): regras puras, sem React/Next. Sem `next/*`, sem JSX. Tipos e funções testáveis.
+- **Delivery** (`delivery/`): adaptadores finos (Next metadata, middleware HTTP). `app/` e `middleware.ts` só orquestram a delivery.
+
+## Clean code
+
+- Uma responsabilidade por módulo; nomes explícitos em inglês no código.
+- Textos bilíngues editáveis em `content/types.ts`, `content/pt.ts` e `content/en.ts`; acesso via `domain/content/get-portfolio-content.ts`.
+- Não importar `domain` a partir de `spec` de forma circular; `delivery` pode usar `domain`; `app` usa `delivery` e `domain` só quando for apresentação trivial.
+
+## Fluxo TDD
+
+1. Caso de uso em `spec/domain/...` ou `spec/delivery/...`.
+2. Implementação em `domain/` (ou adaptador em `delivery/`).
+3. `npm test` verde antes de `npm run build`.
