@@ -164,6 +164,14 @@ export type UiLabels = {
   contactCta: string;
 };
 
+/** The button only renders when `fileName` exists in `public/` at build time. */
+export type ResumeContent = {
+  fileName: string;
+  label: string;
+  viewLabel: string;
+  downloadLabel: string;
+};
+
 export type SiteBrand = {
   name: string;
   domain: string;
@@ -189,6 +197,7 @@ export type PortfolioContent = {
   projects: ProjectItem[];
   projectsSection: ProjectsSectionContent;
   certification: CertificationContent;
+  resume: ResumeContent;
   contactSection: ContactSectionContent;
   ui: UiLabels;
   footer: FooterContent;

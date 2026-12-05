@@ -1,4 +1,5 @@
 import { PortraitCard } from "@/components/ui/PortraitCard";
+import { ResumeButton } from "@/components/sections/ResumeButton";
 import type { PortfolioContent } from "@/content/types";
 import { getHeroCtas } from "@/domain/content/hero-ctas";
 import { sectionIds } from "@/domain/navigation/sections";
@@ -70,6 +71,7 @@ export function Hero({ content }: { content: PortfolioContent }) {
             >
               {ctas.secondary.label}
             </a>
+            <ResumeButton resume={content.resume} tone="ink" opensInNewTab={ui.opensInNewTab} />
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { CopyEmail } from "@/components/sections/CopyEmail";
+import { ResumeButton } from "@/components/sections/ResumeButton";
 import { ExternalLinkNote } from "@/components/ui/ExternalLinkNote";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -53,6 +54,7 @@ export function Contact({ content }: { content: PortfolioContent }) {
             {section.githubLabel}
             <ExternalLinkNote text={ui.opensInNewTab} />
           </a>
+          <ResumeButton resume={content.resume} tone="default" opensInNewTab={ui.opensInNewTab} />
         </div>
       </div>
     </section>

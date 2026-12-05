@@ -42,3 +42,7 @@ npx serve out -l 4010   # abrir /pt e /en
 ## Antes de publicar o repositório no GitHub
 
 O histórico git antigo contém um número de telefone pessoal (commits da fase de vendas). **Antes de publicar este repo no GitHub, use um repositório novo sem o histórico antigo.** Não commitar PDFs nem arquivos de propostas: `*.pdf` está no `.gitignore` e os arquivos privados ficam fora do repo.
+
+## Currículo (PDF)
+
+O botão de currículo só aparece se existir `public/curriculo-wesley-nunes.pdf` no build. Esse PDF **não pode ter telefone nem endereço**. Sem o arquivo, o botão fica oculto.

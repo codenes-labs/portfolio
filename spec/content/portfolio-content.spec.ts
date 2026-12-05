@@ -110,7 +110,8 @@ describe("photo asset", () => {
 
   it("does not ship the certificate PDF in public/", async () => {
     const { readdirSync } = await import("node:fs");
-    expect(readdirSync("public").some((f) => /\.pdf$/i.test(f))).toBe(false);
+    const pdfs = readdirSync("public").filter((f) => /\.pdf$/i.test(f));
+    expect(pdfs.filter((f) => f !== contentPt.resume.fileName)).toEqual([]);
   });
 });
 
