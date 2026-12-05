@@ -20,7 +20,7 @@ export function Contact({ content }: { content: PortfolioContent }) {
       <div className="container-site">
         <SectionHeading
           id={headingId}
-          index="06"
+          index="05"
           label={nav.contact}
           title={section.title}
           intro={section.intro}

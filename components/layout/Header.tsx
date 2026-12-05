@@ -17,7 +17,7 @@ export function Header({
 }) {
   const { nav, ui, brand } = content;
   const links = [
-    { href: `#${sectionIds.about}`, label: nav.about },
+    { href: `#${sectionIds.experience}`, label: nav.experience },
     { href: `#${sectionIds.stack}`, label: nav.stack },
     { href: `#${sectionIds.projects}`, label: nav.projects },
     { href: `#${sectionIds.certification}`, label: nav.certification },
@@ -26,7 +26,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between gap-3">
-        <Link href={`/${locale}`} aria-label={brand.name}>
+        <Link href={`/${locale}#${sectionIds.home}`} aria-label={brand.name}>
           <Wordmark name={brand.name} />
         </Link>
         <nav aria-label={ui.mainNavLabel} className="hidden lg:block">

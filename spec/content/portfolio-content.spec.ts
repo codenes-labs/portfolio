@@ -17,7 +17,7 @@ const LIVE_PROJECTS = [
 ] as const;
 
 function assertSharedRules(content: PortfolioContent) {
-  expect(content.person.fullName).toBe("Nunes");
+  expect(content.person.fullName).toBe("Wesley Nunes");
   expect(content.contact.email).toBe("wesleynunes.dev@gmail.com");
   expect(content.contact.linkedinUrl).toBe(
     "https://www.linkedin.com/in/wesleynuneslima/",
@@ -50,7 +50,7 @@ function assertSharedRules(content: PortfolioContent) {
   expect(filaflow?.url).toBeNull();
   expect(filaflow?.repoUrl).toBeNull();
 
-  expect(content.about.differentiators.map((d) => d.id)).toEqual([
+  expect(content.differentiators.items.map((d) => d.id)).toEqual([
     "databases",
     "quality",
     "security",
@@ -85,8 +85,8 @@ describe("portfolio content", () => {
     expect(contentEn.projects.map((p) => p.url)).toEqual(
       contentPt.projects.map((p) => p.url),
     );
-    expect(contentEn.about.differentiators).toHaveLength(
-      contentPt.about.differentiators.length,
+    expect(contentEn.differentiators.items).toHaveLength(
+      contentPt.differentiators.items.length,
     );
     expect(contentEn.stack.groups.map((g) => g.id)).toEqual(
       contentPt.stack.groups.map((g) => g.id),

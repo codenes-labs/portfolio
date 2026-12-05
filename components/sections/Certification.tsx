@@ -22,7 +22,7 @@ export function Certification({ content }: { content: PortfolioContent }) {
       <div className="container-site">
         <SectionHeading
           id={headingId}
-          index="05"
+          index="04"
           label={nav.certification}
           title={cert.title}
         />

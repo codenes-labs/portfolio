@@ -1,5 +1,5 @@
 export const sectionIds = {
-  about: "about",
+  home: "inicio",
   experience: "experience",
   stack: "stack",
   projects: "projects",

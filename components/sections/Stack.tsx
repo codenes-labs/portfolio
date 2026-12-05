@@ -16,7 +16,7 @@ export function Stack({ content }: { content: PortfolioContent }) {
       <div className="container-site">
         <SectionHeading
           id={headingId}
-          index="03"
+          index="02"
           label={nav.stack}
           title={stack.title}
           intro={stack.intro}

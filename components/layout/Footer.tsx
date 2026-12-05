@@ -6,7 +6,7 @@ import { sectionIds } from "@/domain/navigation/sections";
 export function Footer({ content }: { content: PortfolioContent }) {
   const { footer, nav, contact, brand, ui } = content;
   const links = [
-    { href: `#${sectionIds.about}`, label: nav.about },
+    { href: `#${sectionIds.experience}`, label: nav.experience },
     { href: `#${sectionIds.stack}`, label: nav.stack },
     { href: `#${sectionIds.projects}`, label: nav.projects },
     { href: `#${sectionIds.certification}`, label: nav.certification },

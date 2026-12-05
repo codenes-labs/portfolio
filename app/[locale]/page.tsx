@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { About } from "@/components/sections/About";
 import { Certification } from "@/components/sections/Certification";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
@@ -32,7 +31,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Header locale={locale} content={content} />
       <main id="main">
         <Hero content={content} />
-        <About content={content} />
         <Experience content={content} />
         <Stack content={content} />
         <Projects content={content} />

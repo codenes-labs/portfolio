@@ -13,7 +13,7 @@ export const contentPt: PortfolioContent = {
     portfolioSiteUrl: codenesBrand.portfolioSiteUrl,
   },
   person: {
-    fullName: "Nunes",
+    fullName: "Wesley Nunes",
     role: "Engenheiro de IA",
     location: "Brasil",
     photoPath: "/nunes.webp",
@@ -25,7 +25,7 @@ export const contentPt: PortfolioContent = {
     repositoriesUrl: "https://github.com/orgs/codenes-labs/repositories",
   },
   nav: {
-    about: "Sobre",
+    experience: "Experiência",
     stack: "Stack",
     projects: "Projetos",
     certification: "Certificação",
@@ -35,19 +35,17 @@ export const contentPt: PortfolioContent = {
     eyebrow: "Engenheiro de IA",
     subtitle:
       "Vim de banco de dados, qualidade, segurança e DevOps. Hoje levo essa base para o desenvolvimento de software com IA.",
+    highlights: [
+      "Banco de dados, qualidade, segurança e DevOps no dia a dia.",
+      "Desenvolvimento com IA e agentes, com revisão e testes.",
+      "Comprometimento e resposta rápida.",
+    ],
     primaryCtaLabel: "Ver projetos",
     secondaryCtaLabel: "Contato",
   },
-  about: {
-    title: "Sobre",
-    lead:
-      "Sou DBA e atuo com qualidade de engenharia e automação na Excellent Sistemas. Quero migrar para uma vaga de desenvolvimento e engenharia de IA.",
-    paragraphs: [
-      "No trabalho convivo com banco de dados, testes, segurança e DevOps, e também desenvolvo. Isso me dá uma visão de ponta a ponta: do dado que entra ao sistema que roda em produção.",
-      "Fora do trabalho, construo e publico aplicações próprias na organização Codenes, com código aberto no GitHub. Concluí em 2026 a formação em Engenharia de Software/FullCycle, que inclui IA aplicada.",
-    ],
-    differentiatorsHeading: "Meu diferencial",
-    differentiators: [
+  differentiators: {
+    heading: "Meu diferencial",
+    items: [
       {
         id: "databases",
         title: "Banco de dados",
@@ -250,11 +248,11 @@ export const contentPt: PortfolioContent = {
     statusLive: "No ar",
     comingSoon: "Em breve",
     openProject: "Abrir projeto",
-    portraitAlt: "Nunes",
+    portraitAlt: "Wesley Nunes",
     contactCta: "Contato",
   },
   footer: {
-    brandBlurb: "Portfólio de Nunes. Feito no Brasil.",
+    brandBlurb: "Portfólio de Wesley Nunes. Feito no Brasil.",
     navHeading: "Navegação",
     connectHeading: "Conectar",
     copyright: `© 2026 ${codenesBrand.domain}. Todos os direitos reservados.`,

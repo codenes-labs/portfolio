@@ -14,18 +14,18 @@ export type PageMetadataSpec = {
 };
 
 const titles: Record<Locale, Record<PageKey, string>> = {
-  pt: { home: "Nunes — Engenheiro de IA · Codenes" },
-  en: { home: "Nunes — AI Engineer · Codenes" },
+  pt: { home: "Wesley Nunes — Engenheiro de IA · Codenes" },
+  en: { home: "Wesley Nunes — AI Engineer · Codenes" },
 };
 
 const descriptions: Record<Locale, Record<PageKey, string>> = {
   pt: {
     home:
-      "Portfólio de Nunes, Engenheiro de IA. Banco de dados, qualidade, segurança, DevOps e desenvolvimento com IA, com projetos no ar.",
+      "Portfólio de Wesley Nunes, Engenheiro de IA. Banco de dados, qualidade, segurança, DevOps e desenvolvimento com IA, com projetos no ar.",
   },
   en: {
     home:
-      "Portfolio of Nunes, AI Engineer. Databases, quality, security, DevOps, and AI-assisted development, with live projects.",
+      "Portfolio of Wesley Nunes, AI Engineer. Databases, quality, security, DevOps, and AI-assisted development, with live projects.",
   },
 };
 

@@ -17,7 +17,7 @@ export type ContactInfo = {
 };
 
 export type NavContent = {
-  about: string;
+  experience: string;
   stack: string;
   projects: string;
   certification: string;
@@ -27,6 +27,8 @@ export type NavContent = {
 export type HeroContent = {
   eyebrow: string;
   subtitle: string;
+  /** Three short lines about skills and posture, shown under the subtitle. */
+  highlights: string[];
   primaryCtaLabel: string;
   secondaryCtaLabel: string;
 };
@@ -37,12 +39,9 @@ export type Differentiator = {
   description: string;
 };
 
-export type AboutContent = {
-  title: string;
-  lead: string;
-  paragraphs: string[];
-  differentiatorsHeading: string;
-  differentiators: Differentiator[];
+export type DifferentiatorsContent = {
+  heading: string;
+  items: Differentiator[];
 };
 
 export type ExperienceItem = {
@@ -177,7 +176,7 @@ export type PortfolioContent = {
   contact: ContactInfo;
   nav: NavContent;
   hero: HeroContent;
-  about: AboutContent;
+  differentiators: DifferentiatorsContent;
   experience: ExperienceContent;
   stack: StackContent;
   projects: ProjectItem[];

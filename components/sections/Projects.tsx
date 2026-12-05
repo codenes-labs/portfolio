@@ -20,7 +20,7 @@ export function Projects({ content }: { content: PortfolioContent }) {
       <div className="container-site">
         <SectionHeading
           id={headingId}
-          index="04"
+          index="03"
           label={nav.projects}
           title={labels.title}
           intro={labels.intro}
