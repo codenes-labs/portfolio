@@ -81,7 +81,7 @@ export const contentEn: PortfolioContent = {
       heading: "How I work",
       items: [
         "Commitment and dedication.",
-        "I reply to messages quickly.",
+        "I work proactively, with clear communication and quick turnaround.",
         "I like to follow up and chase so things get solved quickly.",
       ],
     },
