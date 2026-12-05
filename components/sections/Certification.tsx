@@ -1,10 +1,11 @@
+import { ExternalLinkNote } from "@/components/ui/ExternalLinkNote";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { PortfolioContent } from "@/content/types";
 import { sectionIds } from "@/domain/navigation/sections";
 
 export function Certification({ content }: { content: PortfolioContent }) {
-  const { certification: cert, nav } = content;
+  const { certification: cert, nav, ui } = content;
   const headingId = "certification-title";
   const facts = [
     { label: cert.labels.issuer, value: cert.issuer },
@@ -62,6 +63,16 @@ export function Certification({ content }: { content: PortfolioContent }) {
               </li>
             ))}
           </ul>
+          <a
+            href={cert.certificateUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground/30 px-6 font-semibold hover:bg-muted"
+          >
+            {cert.viewCertificateLabel}
+            <Icon name="arrow" className="size-4" />
+            <ExternalLinkNote text={ui.opensInNewTab} />
+          </a>
         </article>
         <aside
           aria-labelledby="education-title"

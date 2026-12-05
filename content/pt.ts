@@ -188,6 +188,9 @@ export const contentPt: PortfolioContent = {
     workload: "96h/aula",
     period: "Set/2026 a Nov/2026",
     issuedAt: "25 de novembro de 2026",
+    certificateUrl:
+      "https://certificados.digitalcollege.com.br/certificate/GT-FORM-2026-0216",
+    viewCertificateLabel: "Ver certificado",
     modulesHeading: "Conteúdo programático",
     modules: [
       "Engenharia de Software e IA Aplicada",

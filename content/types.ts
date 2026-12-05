@@ -125,6 +125,9 @@ export type CertificationContent = {
   workload: string;
   period: string;
   issuedAt: string;
+  /** Public verification page of the certificate (the PDF itself is not published). */
+  certificateUrl: string;
+  viewCertificateLabel: string;
   modulesHeading: string;
   modules: string[];
   educationHeading: string;
