@@ -110,3 +110,33 @@ Sem falha crítica, alta ou média bloqueante. Os itens abaixo são baixos ou de
 | R6 | Info | Testes | O harness de clique do navegador centraliza o botão de tema ao clicar e desloca a rolagem; com clique por coordenadas a rolagem não muda. Não é bug do site. |
 
 **Sem cobertura:** o botão de currículo com o PDF presente (só os testes unitários cobrem); celular e leitor de tela reais; LinkedIn (bloqueia robôs); conteúdo copiado pelo botão copiar; headers do deploy real; Safari e Firefox. Servidores 4010 e 4011 parados.
+
+---
+
+## Rodada 4 (2026-12-05): commits 503bd1a, 7be941f e b18b046 (Stack ampliada): APROVADO
+
+Sem falha crítica, alta ou média. Só itens baixos.
+
+**Verde:** `npm test` (18 arquivos, 59 testes), lint, `tsc`, build com a URL de produção, `npm audit --omit=dev` com 0 vulnerabilidades, árvore limpa. Os 3 commits têm mensagem Conventional Commits e um assunto cada: 503bd1a e 7be941f mexem só no texto (2 arquivos de conteúdo cada); b18b046 reúne a Stack (componente, conteúdo pt/en, registro de ícones e testes). O `git log origin/master..HEAD` mostra 11 commits porque a referência local `origin/master` está desatualizada (o fetch falha neste ambiente); os outros 8 já foram enviados, segundo a Mimi. Só os 3 acima são novos.
+
+**Stack, comparada com a lista do dono:** todos os itens estão presentes (GCP, IA, Docker, contêineres, Kanban, Go, Node.js/TypeScript, PHP, Flutter, Delphi, Playwright, Bruno, Bitvise, AnyDesk, Excel, MySQL Workbench, Firebird, MySQL, PostgreSQL, Git, GitHub, automação de testes com Python), mais os já confirmados (Kubernetes, SonarQube, Linux, SDD, Claude Code, Cursor, Lovable, Codex, Java). Dados: PostgreSQL primeiro. Grupo de IA: IA, Claude Code, Codex, Cursor, Lovable, SDD, nessa ordem, em pt e en. Sem níveis, porcentagens, barras ou `progressbar` no DOM; a frase da Stack agora é "O que uso hoje e o que estou incorporando." (sem barras de nível). pt e en têm os mesmos grupos.
+
+**Acessibilidade e contraste:** axe 0 violações em pt/en, claro e escuro. Contraste mínimo dentro da Stack: 5,15:1 (claro) e 6,15:1 (escuro), 43 textos medidos, nenhum incompleto. Os 22 ícones são decorativos (`aria-hidden`) e têm razão mínima de 5,9:1 (claro) e 6,9:1 (escuro) contra o fundo da tag.
+
+**Aparência (captura):** 320 px escuro (Linguagens, Dados, IA, Cloud, Qualidade, Ferramentas, Incorporando), 768 px claro e 1280 px escuro em inglês: as tags quebram bem de linha, nada cortado, ícones visíveis no fundo escuro, 4 grupos principais em 2 colunas e 3 secundários em 3 colunas no desktop. 390 px conferido por medição (sem overflow, nenhuma tag cortada).
+
+**Idioma, tema, menu:** com clique por coordenadas a 390 px, a posição de rolagem (2300 px) se mantém ao trocar PT→EN pelo menu e ao alternar o tema; o tema se mantém na troca. O menu fecha no clique do link e com `Esc` (foco volta ao botão).
+
+**Dados e segredos:** nenhum PDF no repo nem em `out/`; nenhum telefone ou WhatsApp no código nem em `out/`; o botão de currículo continua fora do HTML (`out/pt.html`, `out/en.html`) porque o PDF não existe.
+
+### Achados
+| # | Sev. | Onde | Achado |
+|---|---|---|---|
+| S1 | Baixa | Stack, Linguagens | "Python" aparece como linguagem e também no item de testes. O dono falou só de "automação de testes com Python". Coerente, mas é uma leitura sobre o que ele disse; confirmar se quer Python em Linguagens. |
+| S2 | Baixa | Stack, IA | "Inteligências artificiais" (plural) soa estranho em pt; "IA" ou "Inteligência artificial" seria mais natural. Em inglês está "Artificial intelligence". |
+| S3 | Baixa | Stack | Parte das tags tem ícone e parte não (Playwright, Firebird, Lovable, Codex, Excel, Kanban, Bitvise), por não haver ícone no simple-icons. Visualmente aceitável. |
+| S4 | Info | Harness | O clique do navegador por seletor centraliza o botão e desloca a rolagem; com coordenadas, a rolagem é preservada. Não é bug do site. |
+
+**Sem cobertura:** botão de currículo com o PDF presente, celular e leitor de tela reais, LinkedIn, botão de copiar, headers do deploy real. Servidores 4010 e 4011 parados.
+
+**Rodada 5 (2026-12-05), commit d9519ea (rodapé "Feito com ♥"): APROVADO.** Testes (60), lint, `tsc` e build verdes; só rodapé, conteúdo pt/en, tipos e 1 teste mudaram. axe 0 violações em pt/en, claro e escuro; coração laranja de acento com 7,3:1 a 8,1:1 e texto com 7,5:1 a 8,3:1 sobre o fundo escuro do rodapé; o glifo renderiza sólido (capturas 320 e 1280); o coração é `aria-hidden` e o leitor lê "Feito com amor" / "Made with love", sem duplicar.
