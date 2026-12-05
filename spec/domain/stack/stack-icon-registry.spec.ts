@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { inUseSkills, buildingSkillsPt } from "@/content/stack-skills";
+import { stackGroupsEn, stackGroupsPt } from "@/content/stack-skills";
 import { getStackIcon } from "@/domain/stack/stack-icon-registry";
 
 describe("stack icon registry", () => {
@@ -14,7 +14,7 @@ describe("stack icon registry", () => {
   });
 
   it("has an icon for every slug used in the stack", () => {
-    for (const item of [...inUseSkills, ...buildingSkillsPt]) {
+    for (const item of [...stackGroupsPt, ...stackGroupsEn].flatMap((g) => g.items)) {
       if (item.iconSlug) {
         expect(getStackIcon(item.iconSlug), item.label).toBeDefined();
       }

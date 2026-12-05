@@ -1,9 +1,5 @@
 import { codenesBrand } from "@/content/brand-constants";
-import {
-  buildingSkillsPt,
-  inUseSkills,
-  practiceAreasPt,
-} from "@/content/stack-skills";
+import { stackGroupsPt } from "@/content/stack-skills";
 import type { PortfolioContent } from "@/content/types";
 
 export const contentPt: PortfolioContent = {
@@ -108,26 +104,7 @@ export const contentPt: PortfolioContent = {
     title: "Stack",
     intro:
       "O que uso hoje e o que estou incorporando.",
-    groups: [
-      {
-        id: "in-use",
-        label: "Em uso",
-        note: "Linguagens com as quais trabalho hoje.",
-        items: inUseSkills,
-      },
-      {
-        id: "building",
-        label: "Incorporando",
-        note: "Entram no meu trabalho por causa da IA.",
-        items: buildingSkillsPt,
-      },
-      {
-        id: "practice",
-        label: "Áreas de atuação",
-        note: "Onde trabalho no dia a dia.",
-        items: practiceAreasPt,
-      },
-    ],
+    groups: stackGroupsPt,
   },
   projects: [
     {

@@ -62,8 +62,20 @@ function assertSharedRules(content: PortfolioContent) {
     g.items.map((i) => i.label),
   );
   expect(labels).toEqual(expect.arrayContaining(["PHP", "TypeScript", "Java"]));
-  const inUse = content.stack.groups.find((g) => g.id === "in-use");
-  expect(inUse?.items.map((i) => i.label)).toEqual(["PHP", "TypeScript"]);
+  const byId = (id: string) =>
+    content.stack.groups.find((g) => g.id === id)?.items.map((i) => i.label);
+  expect(byId("languages")).toEqual(
+    expect.arrayContaining(["TypeScript", "Node.js", "PHP", "Go", "Python", "Flutter", "Delphi"]),
+  );
+  expect(byId("data")?.[0]).toBe("PostgreSQL");
+  expect(byId("data")).toEqual(
+    expect.arrayContaining(["MySQL", "Firebird", "MySQL Workbench"]),
+  );
+  expect(byId("ai")?.slice(1)).toEqual(["Claude Code", "Codex", "Cursor", "Lovable", "SDD"]);
+  expect(byId("building")).toEqual(["Java"]);
+  // No proficiency levels or percentages in the stack.
+  const allText = content.stack.groups.flatMap((g) => [g.label, ...g.items.map((i) => i.label)]);
+  expect(allText.join(" ")).not.toMatch(/d+s*%|avan[cç]ado|expert|senior|advanced|basic|b[aá]sico/i);
 
   expect(content.certification.name).toMatch(/FullCycle/);
   expect(content.certification.issuer).toMatch(/IEL/);

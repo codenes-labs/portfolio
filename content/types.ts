@@ -79,8 +79,8 @@ export type StackSkill = {
 export type SkillGroup = {
   id: string;
   label: string;
-  /** Short note shown under the group label. */
-  note: string;
+  /** Primary groups get more visual weight (target role: AI Engineer). */
+  emphasis: "primary" | "secondary";
   items: StackSkill[];
 };
 
