@@ -1,0 +1,189 @@
+export type PersonInfo = {
+  fullName: string;
+  /** Target role shown in the hero, e.g. "Engenheiro de IA". */
+  role: string;
+  location: string;
+  /** Path under `public/`, or null to show monogram. Only set after the owner approves a photo. */
+  photoPath: string | null;
+};
+
+export type ContactInfo = {
+  email: string | null;
+  linkedinUrl: string;
+  /** GitHub organization profile. */
+  githubUrl: string;
+  /** Public list of repositories. */
+  repositoriesUrl: string;
+};
+
+export type NavContent = {
+  about: string;
+  stack: string;
+  projects: string;
+  certification: string;
+  contact: string;
+};
+
+export type HeroContent = {
+  eyebrow: string;
+  subtitle: string;
+  primaryCtaLabel: string;
+  secondaryCtaLabel: string;
+};
+
+export type Differentiator = {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type AboutContent = {
+  title: string;
+  lead: string;
+  paragraphs: string[];
+  differentiatorsHeading: string;
+  differentiators: Differentiator[];
+};
+
+export type ExperienceItem = {
+  id: string;
+  company: string;
+  role: string;
+  location: string;
+  period: string;
+};
+
+export type EducationItem = {
+  institution: string;
+  course: string;
+  period: string;
+};
+
+export type ExperienceContent = {
+  heading: string;
+  items: ExperienceItem[];
+  educationHeading: string;
+  education: EducationItem[];
+};
+
+/** `null` iconSlug means no icon. No proficiency level is ever declared. */
+export type StackSkill = {
+  label: string;
+  iconSlug: string | null;
+};
+
+export type SkillGroup = {
+  id: string;
+  label: string;
+  /** Short note shown under the group label. */
+  note: string;
+  items: StackSkill[];
+};
+
+export type StackContent = {
+  title: string;
+  intro: string;
+  groups: SkillGroup[];
+};
+
+export type ProjectStatus = "live" | "in-development";
+
+export type ProjectItem = {
+  id: string;
+  name: string;
+  summary: string;
+  /** Technologies confirmed in the project repository. */
+  stack: string[];
+  status: ProjectStatus;
+  /** Live site; null while in development. */
+  url: string | null;
+  repoUrl: string | null;
+  published: boolean;
+};
+
+export type ProjectsSectionContent = {
+  title: string;
+  intro: string;
+  stackLabel: string;
+  siteLinkLabel: string;
+  repoLinkLabel: string;
+  inDevelopmentLabel: string;
+  allReposLabel: string;
+};
+
+export type CertificationContent = {
+  title: string;
+  /** Exact name as printed on the certificate. */
+  name: string;
+  program: string;
+  issuer: string;
+  partners: string;
+  workload: string;
+  period: string;
+  issuedAt: string;
+  modulesHeading: string;
+  modules: string[];
+  labels: {
+    issuer: string;
+    workload: string;
+    period: string;
+    issuedAt: string;
+  };
+};
+
+export type ContactSectionContent = {
+  title: string;
+  intro: string;
+  emailLabel: string;
+  linkedinLabel: string;
+  githubLabel: string;
+};
+
+/** Interface strings: accessibility labels and small UI texts. */
+export type UiLabels = {
+  skipToContent: string;
+  mainNavLabel: string;
+  openMenu: string;
+  closeMenu: string;
+  switchToDark: string;
+  switchToLight: string;
+  languageLabel: string;
+  copyEmail: string;
+  emailCopied: string;
+  opensInNewTab: string;
+  statusLive: string;
+  comingSoon: string;
+  openProject: string;
+  portraitAlt: string;
+  contactCta: string;
+};
+
+export type SiteBrand = {
+  name: string;
+  domain: string;
+  portfolioSiteUrl: string;
+};
+
+export type FooterContent = {
+  brandBlurb: string;
+  navHeading: string;
+  connectHeading: string;
+  copyright: string;
+};
+
+export type PortfolioContent = {
+  brand: SiteBrand;
+  person: PersonInfo;
+  contact: ContactInfo;
+  nav: NavContent;
+  hero: HeroContent;
+  about: AboutContent;
+  experience: ExperienceContent;
+  stack: StackContent;
+  projects: ProjectItem[];
+  projectsSection: ProjectsSectionContent;
+  certification: CertificationContent;
+  contactSection: ContactSectionContent;
+  ui: UiLabels;
+  footer: FooterContent;
+};

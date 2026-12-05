@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.75rem;
+  --background: #fbf9f5;
+  --foreground: #26211c;
+  --card: #ffffff;
+  --muted: #f3efe8;
+  --muted-foreground: #6b635a;
+  --border: #e8e2d9;
+  --primary: #b8501a;
+  --primary-foreground: #ffffff;
+  --label: #a4451a;
+  --ring: #b8501a;
+  --ink: #1e1b18;
+  --ink-card: #26231f;
+  --ink-foreground: #f7f4ee;
+  --ink-muted: #b3aaa0;
+  --ink-accent: #f0924f;
+  --status: #8a5a00;
+  --brand-dot: #d9692b;
+  --shadow-card: 0 1px 2px rgb(38 33 28 / 0.06);
+}
+
+.dark {
+  --background: #1c1a17;
+  --foreground: #f2eee8;
+  --card: #25221f;
+  --muted: #2c2925;
+  --muted-foreground: #b3aaa0;
+  --border: rgb(255 255 255 / 10%);
+  --primary: #f0924f;
+  --primary-foreground: #1c1a17;
+  --label: #f0924f;
+  --ring: #f0924f;
+  --ink: #120f0d;
+  --status: #fbbf24;
+  --shadow-card: none;
+}
+
+@theme inline {
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-label: var(--label);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-card: var(--ink-card);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-accent: var(--ink-accent);
+  --color-status: var(--status);
+  --color-brand-dot: var(--brand-dot);
+  --radius-card: var(--radius);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+@utility on-ink {
+  --label: var(--ink-accent);
+  --ring: var(--ink-accent);
+}
