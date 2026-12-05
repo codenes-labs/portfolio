@@ -16,3 +16,14 @@ describe("theme", () => {
     expect(resolveTheme("bogus", false)).toBe("light");
   });
 });
+
+describe("scroll position", () => {
+  it("parses a stored position and rejects bad values", async () => {
+    const { parseScrollPosition } = await import("@/domain/theme/theme");
+    expect(parseScrollPosition("1203")).toBe(1203);
+    expect(parseScrollPosition("0")).toBe(0);
+    expect(parseScrollPosition(null)).toBeNull();
+    expect(parseScrollPosition("abc")).toBeNull();
+    expect(parseScrollPosition("-4")).toBeNull();
+  });
+});

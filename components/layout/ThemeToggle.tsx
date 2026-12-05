@@ -14,13 +14,13 @@ function subscribe(onChange: () => void): () => void {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["data-theme"],
   });
   return () => observer.disconnect();
 }
 
 const getSnapshot = (): Theme =>
-  document.documentElement.classList.contains("dark") ? "dark" : "light";
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
 const getServerSnapshot = (): Theme => "light";
 
@@ -30,7 +30,7 @@ export function ThemeToggle({ switchToDark, switchToLight }: ThemeToggleProps) {
 
   function toggle() {
     const next: Theme = isDark ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
+    document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {

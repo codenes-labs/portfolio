@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 
 import { type Locale, locales } from "@/domain/i18n/locale";
+import { SCROLL_STORAGE_KEY } from "@/domain/theme/theme";
 
 export function LocaleSwitcher({
   current,
@@ -9,6 +12,14 @@ export function LocaleSwitcher({
   current: Locale;
   label: string;
 }) {
+  function rememberScroll() {
+    try {
+      sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.round(window.scrollY)));
+    } catch {
+      /* storage blocked: the page opens at the top */
+    }
+  }
+
   return (
     <ul
       aria-label={label}
@@ -18,9 +29,11 @@ export function LocaleSwitcher({
         <li key={locale}>
           <Link
             href={`/${locale}`}
+            scroll={false}
             hrefLang={locale}
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
+            onClick={rememberScroll}
             className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-full px-2 uppercase ${
               locale === current
                 ? "bg-foreground text-background"

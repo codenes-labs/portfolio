@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   --radius: 0.75rem;
@@ -24,7 +24,7 @@
   --shadow-card: 0 1px 2px rgb(38 33 28 / 0.06);
 }
 
-.dark {
+[data-theme="dark"] {
   --background: #1c1a17;
   --foreground: #f2eee8;
   --card: #25221f;
@@ -72,7 +72,7 @@
     scroll-padding-top: 5rem;
     color-scheme: light;
   }
-  html.dark {
+  html[data-theme="dark"] {
     color-scheme: dark;
   }
   @media (prefers-reduced-motion: no-preference) {

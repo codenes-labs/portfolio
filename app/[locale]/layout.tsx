@@ -12,6 +12,7 @@ import {
 } from "@/domain/i18n/locale";
 import { buildOrganizationJsonLd } from "@/domain/seo/organization-jsonld";
 import { THEME_STORAGE_KEY } from "@/domain/theme/theme";
+import { PreferencesSync } from "@/components/layout/PreferencesSync";
 
 const display = Syne({
   variable: "--font-syne",
@@ -47,7 +48,7 @@ export async function generateMetadata({
   return buildHomePageMetadata(locale, "home");
 }
 
-const themeScript = `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});document.documentElement.dataset.theme=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}catch(e){}`;
 
 export default async function LocaleLayout({
   children,
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
+        <PreferencesSync />
         {children}
       </body>
     </html>
