@@ -203,6 +203,7 @@ export const contentEn: PortfolioContent = {
       {
         institution: "UNIASSELVI",
         course: "Systems Analysis and Development",
+        status: "On hold",
       },
     ],
     labels: {

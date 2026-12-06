@@ -34,6 +34,16 @@ describe("Certification section", () => {
     },
   );
 
+  it.each([
+    ["pt", contentPt, "Pausado"],
+    ["en", contentEn, "On hold"],
+  ] as const)("shows the education status (%s)", (_l, content, status) => {
+    const html = renderToStaticMarkup(createElement(Certification, { content }));
+    expect(html).toContain("UNIASSELVI");
+    expect(html).toContain(status);
+    expect(html).not.toMatch(/cursando|studying|in progress/i);
+  });
+
   it("never links to a PDF of the certificate", () => {
     const html = renderToStaticMarkup(
       createElement(Certification, { content: contentPt }),

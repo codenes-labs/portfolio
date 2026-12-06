@@ -59,10 +59,11 @@ export type ExperienceItem = {
   highlights: string[];
 };
 
-/** Course and school only: no dates, no status (the course is on hold). */
+/** Course, school and a short status ("Pausado"). No dates and no forecast. */
 export type EducationItem = {
   institution: string;
   course: string;
+  status: string;
 };
 
 export type ExperienceContent = {
