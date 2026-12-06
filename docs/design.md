@@ -128,3 +128,6 @@ Layout: grid 3×2 no desktop (6 cards) ou 5 cards + 1 faixa larga "Como eu traba
 
 ### 11.7 Ordem final das seções
 Header → **Início** (ink) → **Experiência** → **Stack** → **Projetos** (ink) → **Formação e certificação** → **Contato** → Footer. Alternar fundo claro/escuro para dar ritmo e acabar com o excesso de branco; rótulos mono numerados 01–05.
+
+### 12. Ícone (favicon) da aba
+Hoje `app/icon.svg` é o ícone teal antigo (resto da fase de vendas). Troca: **"C" creme sobre quadrado grafite com ponto quadrado laranja**, o mesmo "Codenes." do wordmark, que reconhece a marca mesmo em 16 px. Fundo `#1E1B18` (`--ink`), C `#F7F4EE`, ponto `#D9692B` (laranja vivo, ok porque é decorativo). SVG pronto em `docs/assets/icon.svg`: o Zeca copia para `app/icon.svg` e regenera o `app/favicon.ico` (32×32) a partir dele, e confere a aba em claro e escuro.
