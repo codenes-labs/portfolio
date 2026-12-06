@@ -44,7 +44,7 @@ next-env.d.ts
 # private documents (personal data)
 *.pdf
 docs/*.pdf
-# Resume PDFs (pt and en) are published only after checking they have no phone number or address.
+# Resume PDFs (pt and en). The phone number is allowed only in these two files, never an address.
 !public/curriculo-wesley-nunes.pdf
 !public/curriculo-wesley-nunes-en.pdf
 
