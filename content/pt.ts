@@ -247,6 +247,7 @@ export const contentPt: PortfolioContent = {
     brandBlurb: "Portfólio de Wesley Nunes.",
     madeWith: "Feito com",
     heartLabel: "amor",
+    madeWithTail: "e muito café",
     navHeading: "Navegação",
     connectHeading: "Conectar",
     copyright: `© 2026 ${codenesBrand.domain}. Todos os direitos reservados.`,

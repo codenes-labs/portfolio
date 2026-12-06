@@ -27,7 +27,8 @@ export function Footer({ content }: { content: PortfolioContent }) {
             <span aria-hidden="true" className="text-ink-accent">
               ♥
             </span>
-            <span className="sr-only">{footer.heartLabel}</span>
+            <span className="sr-only">{footer.heartLabel}</span>{" "}
+            {footer.madeWithTail}
           </p>
         </div>
         <nav aria-labelledby="footer-nav">

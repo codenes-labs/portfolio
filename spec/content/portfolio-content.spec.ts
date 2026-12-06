@@ -87,8 +87,10 @@ describe("footer", () => {
     expect(contentPt.footer.brandBlurb).toBe("Portfólio de Wesley Nunes.");
     expect(contentPt.footer.madeWith).toBe("Feito com");
     expect(contentPt.footer.heartLabel).toBe("amor");
+    expect(contentPt.footer.madeWithTail).toBe("e muito café");
     expect(contentEn.footer.madeWith).toBe("Made with");
     expect(contentEn.footer.heartLabel).toBe("love");
+    expect(contentEn.footer.madeWithTail).toBe("and plenty of coffee");
   });
 });
 

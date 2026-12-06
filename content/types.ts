@@ -187,6 +187,8 @@ export type FooterContent = {
   madeWith: string;
   /** Screen reader text for the heart symbol, e.g. "amor". */
   heartLabel: string;
+  /** Text after the heart, e.g. "e muito café". */
+  madeWithTail: string;
   navHeading: string;
   connectHeading: string;
   copyright: string;
