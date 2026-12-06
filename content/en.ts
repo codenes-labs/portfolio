@@ -203,7 +203,7 @@ export const contentEn: PortfolioContent = {
       {
         institution: "UNIASSELVI",
         course: "Systems Analysis and Development",
-        status: "On hold",
+        period: "Jul 2024 – Dec 2026",
       },
     ],
     labels: {

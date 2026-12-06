@@ -35,13 +35,16 @@ describe("Certification section", () => {
   );
 
   it.each([
-    ["pt", contentPt, "Pausado"],
-    ["en", contentEn, "On hold"],
-  ] as const)("shows the education status (%s)", (_l, content, status) => {
+    ["pt", contentPt, "Jul/2024 – Dez/2026"],
+    ["en", contentEn, "Jul 2024 – Dec 2026"],
+  ] as const)("shows the education period, no status (%s)", (_l, content, period) => {
     const html = renderToStaticMarkup(createElement(Certification, { content }));
-    expect(html).toContain("UNIASSELVI");
-    expect(html).toContain(status);
-    expect(html).not.toMatch(/cursando|studying|in progress/i);
+    const card = html.slice(html.indexOf('aria-labelledby="education-title"'));
+    expect(card).toContain("UNIASSELVI");
+    expect(card).toContain(period);
+    expect(card).not.toMatch(
+      /pausado|on hold|conclu[ií]d|completed|formad|graduated|cursando|studying|andamento|in progress/i,
+    );
   });
 
   it("never links to a PDF of the certificate", () => {
