@@ -63,12 +63,6 @@ export function Hero({ content }: { content: PortfolioContent }) {
             >
               {ctas.primary.label}
             </a>
-            <a
-              href={ctas.secondary.href}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-7 font-semibold text-ink-foreground hover:bg-white/10"
-            >
-              {ctas.secondary.label}
-            </a>
             <ResumeButton resume={content.resume} tone="ink" opensInNewTab={ui.opensInNewTab} />
           </div>
         </div>
