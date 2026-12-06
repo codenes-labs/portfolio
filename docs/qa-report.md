@@ -140,3 +140,57 @@ Sem falha crítica, alta ou média. Só itens baixos.
 **Sem cobertura:** botão de currículo com o PDF presente, celular e leitor de tela reais, LinkedIn, botão de copiar, headers do deploy real. Servidores 4010 e 4011 parados.
 
 **Rodada 5 (2026-12-05), commit d9519ea (rodapé "Feito com ♥"): APROVADO.** Testes (60), lint, `tsc` e build verdes; só rodapé, conteúdo pt/en, tipos e 1 teste mudaram. axe 0 violações em pt/en, claro e escuro; coração laranja de acento com 7,3:1 a 8,1:1 e texto com 7,5:1 a 8,3:1 sobre o fundo escuro do rodapé; o glifo renderiza sólido (capturas 320 e 1280); o coração é `aria-hidden` e o leitor lê "Feito com amor" / "Made with love", sem duplicar.
+
+---
+
+## Rodada 6 (2026-12-05): commits beccd92 (botão do certificado) e 35788f0 (currículo em PDF): APROVADO
+
+Sem falha crítica, alta ou média. Só itens baixos.
+
+**Verde:** `npm test` (19 arquivos, 63 testes), lint, `tsc`, build com a URL de produção e `npm audit --omit=dev` com 0 vulnerabilidades. Os dois commits têm Conventional Commits e um assunto cada (certificado com 1 teste; currículo com os 2 PDFs, `.gitignore`, `docs/deploy.md` e testes).
+
+**Certificado:** o botão "Ver certificado" / "View certificate" aponta para a página pública de verificação (responde 200), `target=_blank`, `rel="noopener noreferrer"`, texto "(abre em nova aba)" para leitor de tela, 48 px de altura, foco visível (2 px, `#B8501A` no claro e `#F0924F` no escuro). Clique real abriu a página em nova aba. O PDF do certificado não está no repo nem em `out/`.
+
+**Currículo, ATS (extração de texto com pdf.js, 2 páginas A4 em cada PDF):** texto selecionável; uma coluna, ordem de leitura correta; acentos (ç, ã, é, ê, õ) corretos, sem caracteres quebrados; fonte Arial embutida; sem tabela, imagem ou ícone; títulos padrão (RESUMO/SUMMARY, EXPERIÊNCIA/EXPERIENCE, PROJETOS/PROJECTS, FORMAÇÃO/EDUCATION, CERTIFICAÇÕES/CERTIFICATIONS, COMPETÊNCIAS/SKILLS, IDIOMAS/LANGUAGES); datas em MM/AAAA (03/2025 – atual, 09/2026 – 11/2026, emitida em 25/11/2026); PHP 5.6 para 8.3.36. Comparado palavra por palavra com os `.md` aprovados: idêntico, exceto a linha de contato, que perdeu só o telefone (e-mail, LinkedIn e GitHub continuam). Os links dos projetos estão corretos (`inseminaai` com dois "a") e respondem 200 (verificados na rodada anterior).
+
+**Currículo, privacidade:** nenhum telefone, código de área, fragmento do número, link `wa.me` ou menção a WhatsApp no texto extraído nem nos bytes brutos; sem XMP; metadados só com Título ("Currículo - Wesley Nunes Lima" / "Resume - Wesley Nunes Lima"), Creator do navegador e Producer Skia/PDF, sem campo autor. Permanece apenas "Limoeiro do Norte, CE" (cidade e UF, aceito pelo dono). Sem outros PDFs em `public/` ou `out/`; `.gitignore` ignora `*.pdf` com exceção só para os dois nomes (confirmado com `git check-ignore`).
+
+**Currículo, visual:** renderizei cada página (pt e en) para imagem: layout limpo, margens normais, nada cortado, legível, cabeçalho em negrito, bullets simples.
+
+**Botão do currículo:** em `/pt` aponta para o PDF pt e em `/en` para o PDF en; o PDF responde `application/pdf`. "Ver" abre em nova aba (`target=_blank`, `rel`); "Baixar" usa `download`, e o clique real salvou o arquivo com 91352 bytes (igual ao da pasta `public/`). Aparece no Hero e no Contato, nome acessível com tamanho do arquivo, 48 px, foco visível; sem o arquivo o botão some (teste do Zeca). axe 0 violações em pt/en, claro e escuro; contraste mínimo 5,15:1 (claro) e 6,15:1 (escuro). Com 4 botões no Hero: 320 px empilhados em coluna (280×48 cada), 1280 px em duas linhas, sem rolagem horizontal; vi capturas em 320 (escuro) e 1280 (claro).
+
+### Achados
+| # | Sev. | Onde | Achado |
+|---|---|---|---|
+| C1 | Baixa | PDF pt, fim da página 1 | O título "CERTIFICAÇÕES" fica sozinho no fim da página 1 e o conteúdo começa na página 2. No PDF em inglês o título acompanha o texto. Sugestão: quebra de página antes do título (`break-after: avoid`). |
+| C2 | Baixa | PDFs | Falta o Codex nas ferramentas de IA do currículo (Cursor, Lovable, Claude Code), embora o site e o dono o listem. Decisão do dono; o texto é o dos `.md` aprovados. |
+| C3 | Info | PDFs | Os links aparecem como texto; não confirmei se são clicáveis (anotações), o que não afeta o ATS. Os itens baixos antigos continuam (Lidero/Led, MongoDB sem "conceitos"). |
+
+**Sem cobertura:** leitor de PDF de terceiros (ATS real), celular e leitor de tela reais, conteúdo copiado pelo botão copiar, headers do deploy real (só o servidor local). Servidores 4010 e 4011 parados.
+
+
+## Rodada 7: botão só "Ver", telefone nos PDFs, formação pausada (2350f6a, 6187b3e, b37f3ca)
+
+**Veredito: APROVADO** (HEAD b37f3ca, sem falha crítica, alta ou média). Política vigente por decisão do dono: telefone permitido só nos dois PDFs do currículo; proibido em HTML, sitemap, JSON-LD, `content/`, `docs/` e `out/` (fora dos PDFs); nenhum link `wa.me` nem WhatsApp.
+
+**Verde:** `npm test` (72), lint, `tsc`, build com a URL de produção, `npm audit --omit=dev` (0). Três commits atômicos, Conventional Commits.
+
+**Botão:** só "Ver currículo" / "View resume" (Hero e Contato), sem `download=` e sem "Baixar" no HTML. Clique real em `/pt` e `/en` abre o PDF do idioma em nova aba; `target=_blank`, `rel="noopener noreferrer"`, 48 px; PDF servido como `application/pdf`.
+
+**PDFs (texto extraído com pdf.js):** 2 páginas cada, uma coluna, Arial embutida, acentos corretos, sem caracteres quebrados. O telefone aparece uma vez, na linha de contato, e os dígitos conferem com o PDF original. Texto igual aos `.md` atualizados (só diferem caixa alta dos títulos e marcadores de lista). Linha da UNIASSELVI (pausado / on hold) em FORMAÇÃO, antes do Ensino Médio Técnico. "CERTIFICAÇÕES" abre a página 2 junto do conteúdo (C1 da rodada 6 corrigido). Metadados: só título, Creator do navegador e Producer Skia; sem autor, sem XMP, sem WhatsApp. Renderizei e olhei as 4 páginas: layout limpo, sem cortes.
+
+**Varredura de privacidade:** nenhum telefone, código de área, `wa.me` ou link de WhatsApp no repo nem em `out/` fora dos 2 PDFs (a única menção a "WhatsApp" em `out/` é a lista de user-agents do Next). Só há 2 PDFs em `public/` e em `out/`.
+
+**Site:** cartão da UNIASSELVI com "Pausado" / "On hold" em pt e en, sem "cursando", previsão ou datas. axe 0 violações em pt/en, claro/escuro; contraste do selo OK. Sem rolagem horizontal em 320 e 1280; Hero com 3 botões cabe. Capturas vistas: 320 escuro (en), 1280 claro (en).
+
+### Achados
+| # | Sev. | Onde | Achado |
+|---|---|---|---|
+| D1 | Baixa | `components/sections/Certification.tsx`, cartão da UNIASSELVI | O ícone é um check em círculo (sinal de "concluído") ao lado de "Pausado". Sugestão: ícone neutro. |
+| D2 | Baixa | PDF en, fim da página 1 | O primeiro item de Certificações é cortado entre as páginas ("design." sozinho no topo da página 2). Sugestão: `break-inside: avoid` nos itens. |
+| D3 | Baixa | selo "Pausado" | Texto de 12 px; passa no contraste AA, mas é pequeno. |
+| D4 | Info | `git status` | Os PDFs aparecem como modificados mesmo idênticos ao HEAD (mesmo md5): cache do git no `\wsl.localhost`. Nada a commitar. |
+
+**Docs que contradizem a decisão (para a Mimi):** `README.md:78`, `docs/principios.md:4` e `docs/specs/SPEC-01-portfolio-engenheiro-ia.md:18` dizem que telefone/PDF ficam fora do repositório; `docs/CHANGELOG.md:18` fala em PDF "sem telefone"; `docs/design.md:127` proíbe telefone no currículo. `docs/deploy.md` já está atualizado.
+
+**Sem cobertura:** leitor de PDF de terceiros (ATS real), celular e leitor de tela reais, headers do deploy real. O teste de política não lê o texto comprimido dos PDFs; que o telefone está neles foi confirmado por mim na extração. Aviso: o repo e o site são públicos, então o telefone fica exposto a qualquer pessoa que abra o PDF (decisão do dono). Servidores 4010 e 4011 parados.
