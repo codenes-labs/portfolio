@@ -38,15 +38,13 @@ export const stackGroupsPt: SkillGroup[] = [
   },
   {
     id: "ai",
-    label: "IA e desenvolvimento assistido",
+    label: "Desenvolvimento assistido por IA",
     emphasis: "primary",
     items: [
-      skill("Inteligências artificiais"),
       skill("Claude Code", "claude"),
       skill("Codex"),
       skill("Cursor", "cursor"),
       skill("Lovable"),
-      skill("SDD"),
     ],
   },
   {
@@ -63,13 +61,14 @@ export const stackGroupsPt: SkillGroup[] = [
   },
   {
     id: "quality",
-    label: "Qualidade e testes",
+    label: "Qualidade e processos",
     emphasis: "secondary",
     items: [
       skill("Playwright"),
       skill("Bruno (cenários de testes de API)", "bruno"),
       skill("Automação de testes com Python", "python"),
       skill("SonarQube", "sonarqubeserver"),
+      skill("SDD"),
     ],
   },
   {
@@ -104,11 +103,7 @@ export const stackGroupsEn: SkillGroup[] = [
   },
   {
     ...stackGroupsPt[2],
-    label: "AI and assisted development",
-    items: [
-      skill("Artificial intelligence"),
-      ...stackGroupsPt[2].items.slice(1),
-    ],
+    label: "AI-assisted development",
   },
   {
     ...stackGroupsPt[3],
@@ -119,12 +114,13 @@ export const stackGroupsEn: SkillGroup[] = [
   },
   {
     ...stackGroupsPt[4],
-    label: "Quality and testing",
+    label: "Quality and processes",
     items: [
       skill("Playwright"),
       skill("Bruno (API test scenarios)", "bruno"),
       skill("Test automation with Python", "python"),
       skill("SonarQube", "sonarqubeserver"),
+      skill("SDD"),
     ],
   },
   {

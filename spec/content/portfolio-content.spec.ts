@@ -71,7 +71,9 @@ function assertSharedRules(content: PortfolioContent) {
   expect(byId("data")).toEqual(
     expect.arrayContaining(["MySQL", "Firebird", "MySQL Workbench"]),
   );
-  expect(byId("ai")?.slice(1)).toEqual(["Claude Code", "Codex", "Cursor", "Lovable", "SDD"]);
+  expect(byId("ai")).toEqual(["Claude Code", "Codex", "Cursor", "Lovable"]);
+  expect(byId("quality")).toEqual(expect.arrayContaining(["SonarQube", "SDD"]));
+  expect(byId("quality")?.at(-1)).toBe("SDD");
   expect(byId("building")).toEqual(["Java"]);
   // No proficiency levels or percentages in the stack.
   const allText = content.stack.groups.flatMap((g) => [g.label, ...g.items.map((i) => i.label)]);
