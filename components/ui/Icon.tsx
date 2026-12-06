@@ -45,6 +45,12 @@ const paths: Record<string, ReactNode> = {
       <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3" />
     </>
   ),
+  book: (
+    <>
+      <path d="M5 4h13a1 1 0 0 1 1 1v13H6.5A1.5 1.5 0 0 0 5 19.5z" />
+      <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+    </>
+  ),
   quality: (
     <>
       <circle cx="12" cy="12" r="9" />

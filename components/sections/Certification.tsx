@@ -79,7 +79,7 @@ export function Certification({ content }: { content: PortfolioContent }) {
           className="h-fit rounded-card border border-border bg-card p-6 shadow-[var(--shadow-card)]"
         >
           <span className="text-label">
-            <Icon name="quality" className="size-7" />
+            <Icon name="book" className="size-7" />
           </span>
           <h3 id="education-title" className="mt-3 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase">
             {cert.educationHeading}
