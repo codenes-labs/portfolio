@@ -27,9 +27,8 @@ describe("page metadata", () => {
     const en = buildPageMetadataSpec("en", "home");
 
     expect(pt.title).toContain("Wesley Nunes");
-    expect(pt.title).toContain("Engenheiro de IA");
-    expect(pt.title).toContain("Codenes");
-    expect(en.title).toContain("AI Engineer");
+    expect(pt.title).toBe("Wesley Nunes — Portfólio · Codenes");
+    expect(en.title).toBe("Wesley Nunes — Portfolio · Codenes");
     expect(en.title).not.toBe(pt.title);
     expect(en.description).not.toBe(pt.description);
     for (const spec of [pt, en]) {
