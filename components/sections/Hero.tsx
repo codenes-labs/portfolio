@@ -25,8 +25,6 @@ export function Hero({ content }: { content: PortfolioContent }) {
             <PortraitCard
               src={person.photoPath}
               alt={ui.portraitAlt}
-              name={person.fullName}
-              role={person.role}
               priority
             />
           </div>
