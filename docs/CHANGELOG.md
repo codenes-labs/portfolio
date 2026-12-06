@@ -9,6 +9,10 @@
 - Stack ampliada em 7 grupos (linguagens, dados, IA e desenvolvimento assistido, cloud e DevOps, qualidade e testes, ferramentas, em incorporação).
 - Rodapé "Feito com ♥" / "Made with ♥", com texto acessível "amor" / "love".
 
+### Ícone e currículo (rodada 12)
+- Ícone da aba: "C" creme sobre quadrado grafite com ponto laranja do Codenes (`app/icon.svg`, `app/favicon.ico`).
+- Currículo em PDF com resumo e experiência reescritos; cidade removida do cabeçalho.
+
 ### Decidido pelo dono
 - Telefone consta só nos dois PDFs do currículo. Não entra em HTML, JSON-LD, sitemap, `content/` nem docs.
 - Botão "Baixar currículo" removido; fica só "Ver currículo".
