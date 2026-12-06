@@ -216,7 +216,6 @@ export const contentPt: PortfolioContent = {
     fileName: "curriculo-wesley-nunes.pdf",
     label: "Currículo",
     viewLabel: "Ver currículo",
-    downloadLabel: "Baixar currículo",
   },
   contactSection: {
     title: "Contato",

@@ -172,7 +172,6 @@ export type ResumeContent = {
   fileName: string;
   label: string;
   viewLabel: string;
-  downloadLabel: string;
 };
 
 export type SiteBrand = {

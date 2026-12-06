@@ -17,12 +17,6 @@ const paths: Record<string, ReactNode> = {
       <path d="M5 15V5a2 2 0 0 1 2-2h10" />
     </>
   ),
-  download: (
-    <>
-      <path d="M12 3v12M7 10l5 5 5-5" />
-      <path d="M4 20h16" />
-    </>
-  ),
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   mail: (
     <>
