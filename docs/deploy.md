@@ -45,4 +45,17 @@ O histórico git antigo contém um número de telefone pessoal (commits da fase 
 
 ## Currículo (PDF)
 
-O botão de currículo só aparece se existir `public/curriculo-wesley-nunes.pdf` no build. Esse PDF **não pode ter telefone nem endereço**. Sem o arquivo, o botão fica oculto.
+O botão de currículo (ver e baixar) usa o arquivo do idioma da página e só aparece se ele existir em `public/` no build:
+
+- pt: `public/curriculo-wesley-nunes.pdf`
+- en: `public/curriculo-wesley-nunes-en.pdf`
+
+Esses PDFs **não podem ter telefone nem endereço**. Cidade e UF podem constar. Sem o arquivo do idioma, o botão fica oculto naquele idioma.
+
+Para atualizar:
+
+1. Edite o currículo em Markdown (fonte privada, fora do repo, versão sem telefone).
+2. Gere o PDF a partir de um HTML simples: uma coluna, Arial, sem tabelas, imagens ou ícones, A4, 1 a 2 páginas, `<title>` "Currículo - Wesley Nunes Lima" (en: "Resume - Wesley Nunes Lima"). Por exemplo, com o Chrome ou Edge: `--headless --no-pdf-header-footer --print-to-pdf=arquivo.pdf pagina.html`.
+3. Extraia o texto do PDF e confirme: texto selecionável, conteúdo igual à fonte, sem telefone, sem `(88)`, sem `wa.me`, fonte embutida.
+4. Copie para `public/` com os dois nomes acima. O `.gitignore` só abre exceção para esses dois nomes, e `npm test` falha se o PDF tiver telefone.
+5. Rode `npm test`, `npm run lint`, `npx tsc --noEmit` e `npm run build`, e faça um commit `feat(curriculo): ...`.

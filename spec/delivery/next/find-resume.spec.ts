@@ -4,6 +4,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { contentEn } from "@/content/en";
 import { contentPt } from "@/content/pt";
 import { findResume } from "@/delivery/next/find-resume";
 
@@ -34,7 +35,12 @@ describe("findResume", () => {
     expect(findResume("../package.json")).toBeNull();
   });
 
-  it("is hidden today: the real resume is not in public/", () => {
-    expect(findResume(contentPt.resume.fileName)).toBeNull();
+  it("finds the resume of each locale in public/", () => {
+    expect(findResume(contentPt.resume.fileName)?.href).toBe(
+      "/curriculo-wesley-nunes.pdf",
+    );
+    expect(findResume(contentEn.resume.fileName)?.href).toBe(
+      "/curriculo-wesley-nunes-en.pdf",
+    );
   });
 });

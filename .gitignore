@@ -44,8 +44,9 @@ next-env.d.ts
 # private documents (personal data)
 *.pdf
 docs/*.pdf
-# The resume PDF is published only after checking it has no phone number or address.
+# Resume PDFs (pt and en) are published only after checking they have no phone number or address.
 !public/curriculo-wesley-nunes.pdf
+!public/curriculo-wesley-nunes-en.pdf
 
 # wrangler local state
 .wrangler/

@@ -130,10 +130,17 @@ describe("photo asset", () => {
     expect(existsSync(`public${contentPt.person.photoPath}`)).toBe(true);
   });
 
-  it("does not ship the certificate PDF in public/", async () => {
-    const { readdirSync } = await import("node:fs");
+  it("ships only the two resume PDFs in public/, with no phone number", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
     const pdfs = readdirSync("public").filter((f) => /\.pdf$/i.test(f));
-    expect(pdfs.filter((f) => f !== contentPt.resume.fileName)).toEqual([]);
+    const allowed = [contentPt.resume.fileName, contentEn.resume.fileName];
+    expect(allowed[0]).not.toBe(allowed[1]);
+    expect(pdfs.filter((f) => !allowed.includes(f))).toEqual([]);
+    for (const name of pdfs) {
+      const bytes = readFileSync(`public/${name}`).toString("latin1");
+      expect(bytes.startsWith("%PDF"), name).toBe(true);
+      expect(bytes, name).not.toMatch(/99937|5708|wa\.me|\(88\)/i);
+    }
   });
 });
 
