@@ -28,7 +28,7 @@ export const contentEn: PortfolioContent = {
     contact: "Contact",
   },
   hero: {
-    eyebrow: "AI Engineer",
+    eyebrow: "Portfolio",
     subtitle:
       "I come from databases, quality, security, and DevOps. Today I bring that foundation to AI-assisted software development.",
     highlights: [
