@@ -23,15 +23,7 @@ export function Footer({ content }: { content: PortfolioContent }) {
         <div>
           <Wordmark name={brand.name} />
           <p className="mt-3 max-w-xs text-sm text-ink-muted">
-            {footer.brandBlurb}{" "}
-            <span className="whitespace-nowrap">
-              {footer.madeWith}{" "}
-              <span aria-hidden="true" className="text-ink-accent">
-                ♥
-              </span>
-              <span className="sr-only">{footer.heartLabel}</span>{" "}
-              {footer.madeWithTail}
-            </span>
+            {footer.brandBlurb}
           </p>
         </div>
         <nav aria-labelledby="footer-nav">
@@ -70,9 +62,17 @@ export function Footer({ content }: { content: PortfolioContent }) {
           </ul>
         </div>
       </div>
-      <p className="container-site border-t border-white/10 py-6 text-sm text-ink-muted">
-        {footer.copyright}
-      </p>
+      <div className="container-site flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/10 py-6 text-sm text-ink-muted">
+        <p>{footer.copyright}</p>
+        <p className="whitespace-nowrap">
+          {footer.madeWith}{" "}
+          <span aria-hidden="true" className="text-ink-accent">
+            ♥
+          </span>
+          <span className="sr-only">{footer.heartLabel}</span>{" "}
+          {footer.madeWithTail}
+        </p>
+      </div>
     </footer>
   );
 }
