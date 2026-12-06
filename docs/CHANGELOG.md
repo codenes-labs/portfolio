@@ -1,5 +1,23 @@
 # Changelog
 
+## Rodadas 3 a 7 — 2026-12-05
+
+### Adicionado
+- Botão "Ver certificado" / "View certificate" com link de verificação da certificação (abre em nova aba).
+- Currículo em PDF, pt e en (2 páginas, uma coluna), linkados em "Ver currículo" / "View resume" no Hero e no Contato.
+- Formação mostra a UNIASSELVI como "Pausado" / "On hold", sem "cursando", previsão ou datas.
+- Stack ampliada em 7 grupos (linguagens, dados, IA e desenvolvimento assistido, cloud e DevOps, qualidade e testes, ferramentas, em incorporação).
+- Rodapé "Feito com ♥" / "Made with ♥", com texto acessível "amor" / "love".
+
+### Decidido pelo dono
+- Telefone consta só nos dois PDFs do currículo. Não entra em HTML, JSON-LD, sitemap, `content/` nem docs.
+- Botão "Baixar currículo" removido; fica só "Ver currículo".
+
+### Corrigido
+- Texto mais proativo em "Como eu trabalho".
+- Frase sobre barras de nível removida da Stack.
+- Título "CERTIFICAÇÕES" não fica mais sozinho no fim da página 1 do PDF.
+
 ## [Não publicado] — 2026-12-05
 
 ### Mudou
@@ -15,7 +33,7 @@
 - Hero e Sobre unidos em uma seção escura com retrato; nome exibido "Wesley Nunes".
 - Bloco "Como eu trabalho"; experiência só na Excellent Sistemas (PHP 5.6 para 8.3.36, em andamento).
 - Formação ao lado da certificação; descrições dos quatro projetos conferidas com o dono.
-- Botão de currículo escondido até existir `public/curriculo-wesley-nunes.pdf` sem telefone.
+- Botão de currículo escondido até existir o PDF do currículo em `public/`.
 - Relatório de QA da rodada 2 em `docs/qa-report.md`.
 
 ### Removido

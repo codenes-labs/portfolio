@@ -123,8 +123,8 @@ Layout: grid 3×2 no desktop (6 cards) ou 5 cards + 1 faixa larga "Como eu traba
 - Seção **"Formação e certificação"**: coluna única de 2 cartões lado a lado (≥768) ou empilhados: (a) Certificação FullCycle/Geração Tech (já existente, com módulos) em destaque; (b) Formação UNIASSELVI – Análise e Desenvolvimento de Sistemas, 2024–2026, cartão menor. O bloco "Formação" sai da Experiência (hoje fica quebrado em 2 colunas). UNIASSELVI e SI Informática ainda aguardam confirmação do Wesley: confirmar antes de manter.
 
 ### 11.6 Currículo (ver e baixar)
-- Botão "Currículo" no Início e no Contato: abre `public/curriculo-wesley-nunes.pdf` em nova aba (ver) e um segundo link/ícone "Baixar" com atributo `download`. Rótulo acessível com tamanho do arquivo ("PDF, 120 KB").
-- Dependência: o Wesley precisa enviar o PDF do currículo; não publicar o PDF da certificação nem dados pessoais além dos públicos (telefone, endereço, CPF fora do currículo publicado). Se não houver arquivo, o botão não renderiza.
+- Botão "Ver currículo" / "View resume" no Início e no Contato: abre o PDF do idioma da página (`public/curriculo-wesley-nunes.pdf` ou `-en.pdf`) em nova aba. Não há botão de download. Rótulo acessível com aviso de nova aba e tipo do arquivo.
+- Dependência: o Wesley precisa enviar o PDF do currículo; não publicar o PDF da certificação. O telefone pode constar nos dois PDFs do currículo, por decisão do dono; ele não entra em HTML, JSON-LD, sitemap, `content/` nem docs. Endereço e CPF ficam fora de tudo. Se não houver arquivo, o botão não renderiza.
 
 ### 11.7 Ordem final das seções
 Header → **Início** (ink) → **Experiência** → **Stack** → **Projetos** (ink) → **Formação e certificação** → **Contato** → Footer. Alternar fundo claro/escuro para dar ritmo e acabar com o excesso de branco; rótulos mono numerados 01–05.

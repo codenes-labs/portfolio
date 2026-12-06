@@ -75,4 +75,4 @@ Passo a passo e domínio em [docs/deploy.md](docs/deploy.md).
 
 ## Dados pessoais
 
-Certificado (PDF) e telefone ficam fora do repositório (`*.pdf` está no `.gitignore`). Não publicar documentos pessoais.
+O certificado (PDF) fica fora do repositório (`*.pdf` está no `.gitignore`). O telefone consta só nos dois PDFs do currículo, por decisão do dono; não copiar para outros arquivos, páginas ou metadados.

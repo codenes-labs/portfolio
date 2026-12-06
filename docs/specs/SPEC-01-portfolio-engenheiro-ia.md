@@ -15,5 +15,6 @@ Site estático em pt e en que apresenta o Wesley Nunes Lima para vagas de Engenh
 ## Critérios de aceite
 
 - `npm test`, `npm run lint` e `npm run build` passam.
-- Nenhum PDF, telefone ou `.env` no repositório.
+- Nenhum PDF de certificado ou `.env` no repositório.
+- O telefone consta só nos dois PDFs do currículo (decisão do dono). Não entra em HTML, JSON-LD, sitemap ou docs.
 - QA do Tuco aprovado (`docs/qa-report.md`).
