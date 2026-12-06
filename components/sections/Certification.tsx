@@ -90,7 +90,7 @@ export function Certification({ content }: { content: PortfolioContent }) {
                 <span className="font-semibold">
                   {item.course} — {item.institution}
                 </span>
-                <span className="mt-2 block w-fit rounded-full border border-border px-3 py-0.5 font-mono text-xs text-muted-foreground">
+                <span className="mt-2 block w-fit rounded-full border border-border px-3 py-0.5 font-mono text-sm text-muted-foreground">
                   {item.status}
                 </span>
               </li>
