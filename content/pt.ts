@@ -87,10 +87,10 @@ export const contentPt: PortfolioContent = {
         location: "Curitiba, PR",
         period: "mar. 2025 — atual",
         highlights: [
-          "Um dos primeiros a implementar a estrutura SDD (Spec-Driven Development) e a trabalhar com agentes de IA na empresa.",
+          "Um dos responsáveis por implantar a estrutura de SDD e o desenvolvimento com agentes de IA na empresa.",
           "Crio skills e prompts para os agentes gastarem menos tokens, entregarem sem inventar e com menos retrabalho, ganhando velocidade na entrega.",
-          "Responsável pela migração de um monólito PHP legado, do PHP 5.6 para o 8.3.36, com testes durante a migração.",
-          "Organização do monólito para rodar em contêineres no GKE, no Google Cloud (GCP).",
+          "Auxilio a equipe na migração de projetos legados para versões mais atuais. A mais recente foi a de um sistema PHP, do 5.6 para o 8.3.36.",
+          "Apoio o processo de desenvolvimento com CI/CD, testes e deploy, para garantir a entrega do produto com qualidade.",
         ],
       },
     ],

@@ -164,7 +164,7 @@ describe("experience and work style", () => {
       expect(text).toMatch(/SDD/);
       expect(text).toMatch(/5\.6/);
       expect(text).toMatch(/8\.3\.36/);
-      expect(text).toMatch(/GKE/);
+      expect(text).toMatch(/CI\/CD/);
       expect(content.experience.items[0].highlights).toHaveLength(4);
       expect(JSON.stringify(content)).not.toMatch(/SI Inform/);
     });

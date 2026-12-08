@@ -87,10 +87,10 @@ export const contentEn: PortfolioContent = {
         location: "Curitiba, PR, Brazil",
         period: "Mar 2025 — present",
         highlights: [
-          "One of the first to adopt the SDD (Spec-Driven Development) structure and to work with AI agents at the company.",
+          "One of the people responsible for introducing the SDD structure and AI-agent development at the company.",
           "I create skills and prompts so agents spend fewer tokens, deliver without making things up, and cause less rework, speeding up delivery.",
-          "Responsible for migrating a legacy PHP monolith from PHP 5.6 to 8.3.36, with tests during the migration.",
-          "Set up the monolith to run in containers on GKE, on Google Cloud (GCP).",
+          "I help the team migrate legacy projects to more current versions. The most recent was a PHP system, from 5.6 to 8.3.36.",
+          "I support the development process with CI/CD, testing, and deployment, to ensure the product is delivered with quality.",
         ],
       },
     ],
