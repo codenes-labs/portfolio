@@ -240,7 +240,7 @@ export const contentEn: PortfolioContent = {
     submitLabel: "Send",
     closeLabel: "Close",
     nameError: "Enter your name.",
-    descriptionError: "Describe what you need for the Other service.",
+    descriptionError: "Describe what you need.",
     message: {
       greeting: "Hi, Nunes!",
       intro: "I'm",

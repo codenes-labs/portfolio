@@ -126,7 +126,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
           {copy.intro}
         </p>
 
-        <form noValidate onSubmit={onSubmit} className="mt-5 min-h-0 flex-1 space-y-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <form noValidate onSubmit={onSubmit} className="mt-5 min-h-0 flex-1 space-y-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div>
             <label htmlFor={id("name")} className="font-semibold">
               {copy.nameLabel} <span className="font-normal text-muted-foreground">({copy.required})</span>
@@ -145,11 +145,13 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               aria-describedby={errors.name ? id("name-error") : undefined}
               className={field}
             />
-            {errors.name ? (
-              <p id={id("name-error")} className="mt-1 text-sm font-semibold text-red-700 dark:text-red-400">
-                {copy.nameError}
-              </p>
-            ) : null}
+            <div className="min-h-8 pt-1">
+              {errors.name ? (
+                <p id={id("name-error")} className="text-sm font-semibold text-red-700 dark:text-red-400">
+                  {copy.nameError}
+                </p>
+              ) : null}
+            </div>
           </div>
 
           <div>
@@ -207,11 +209,13 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               aria-describedby={errors.description ? id("description-error") : undefined}
               className={field}
             />
-            {errors.description ? (
-              <p id={id("description-error")} className="mt-1 text-sm font-semibold text-red-700 dark:text-red-400">
-                {copy.descriptionError}
-              </p>
-            ) : null}
+            <div className="min-h-8 pt-1">
+              {errors.description ? (
+                <p id={id("description-error")} className="text-sm font-semibold text-red-700 dark:text-red-400">
+                  {copy.descriptionError}
+                </p>
+              ) : null}
+            </div>
           </div>
 
           <button
