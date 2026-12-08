@@ -1,12 +1,36 @@
 import { PortraitCard } from "@/components/ui/PortraitCard";
 import { ResumeButton } from "@/components/sections/ResumeButton";
-import type { PortfolioContent } from "@/content/types";
+import { StableLocale } from "@/components/ui/StableLocale";
+import { contentEn } from "@/content/en";
+import { contentPt } from "@/content/pt";
+import type { HeroContent, PortfolioContent } from "@/content/types";
 import { getHeroCtas } from "@/domain/content/hero-ctas";
 import { sectionIds } from "@/domain/navigation/sections";
+
+const subtitle = (hero: HeroContent) => (
+  <p className="max-w-[40rem] text-lg text-ink-muted md:text-xl">{hero.subtitle}</p>
+);
+
+const highlights = (hero: HeroContent) => (
+  <ul className="space-y-1.5 text-ink-foreground">
+    {hero.highlights.map((line) => (
+      <li key={line} className="flex gap-2.5 text-base">
+        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-ink-accent" aria-hidden="true" />
+        {line}
+      </li>
+    ))}
+  </ul>
+);
+
+const roleLine = (hero: HeroContent) => (
+  <p className="font-mono text-sm text-ink-muted">{hero.roleLine}</p>
+);
 
 export function Hero({ content }: { content: PortfolioContent }) {
   const { person, hero, ui } = content;
   const ctas = getHeroCtas(content);
+  // The other languages' text keeps this block the same size when the language changes.
+  const others = [contentPt.hero, contentEn.hero].filter((h) => h !== hero);
 
   return (
     <section
@@ -39,20 +63,15 @@ export function Hero({ content }: { content: PortfolioContent }) {
               .
             </span>
           </h1>
-          <p className="mt-5 max-w-[40rem] text-lg text-ink-muted md:text-xl">
-            {hero.subtitle}
-          </p>
-          <ul className="mt-5 space-y-1.5 text-ink-foreground">
-            {hero.highlights.map((line) => (
-              <li key={line} className="flex gap-2.5 text-base">
-                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-ink-accent" aria-hidden="true" />
-                {line}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 font-mono text-sm text-ink-muted">
-            {hero.roleLine}
-          </p>
+          <StableLocale className="mt-5" ghosts={others.map((h) => subtitle(h))}>
+            {subtitle(hero)}
+          </StableLocale>
+          <StableLocale className="mt-5" ghosts={others.map((h) => highlights(h))}>
+            {highlights(hero)}
+          </StableLocale>
+          <StableLocale className="mt-5" ghosts={others.map((h) => roleLine(h))}>
+            {roleLine(hero)}
+          </StableLocale>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={ctas.primary.href}
