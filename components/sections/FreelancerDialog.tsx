@@ -17,7 +17,7 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const field =
-  "mt-1 block min-h-12 w-full rounded-lg border border-foreground/30 bg-background px-3 py-2 text-base text-foreground";
+  "mt-1 block min-h-12 w-full rounded-lg border border-foreground/30 bg-background px-3 py-2 text-base text-foreground resize-none";
 
 type FreelancerDialogProps = {
   copy: FreelancerContent;
@@ -108,7 +108,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
         aria-modal="true"
         aria-labelledby={id("title")}
         aria-describedby={id("intro")}
-        className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-card border border-border bg-card p-6 text-foreground shadow-[var(--shadow-card)]"
+        className="flex h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-card border border-border bg-card p-6 text-foreground shadow-[var(--shadow-card)]"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={id("title")} className="text-xl font-bold">
@@ -126,7 +126,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
           {copy.intro}
         </p>
 
-        <form noValidate onSubmit={onSubmit} className="mt-5 space-y-4">
+        <form noValidate onSubmit={onSubmit} className="mt-5 min-h-0 flex-1 space-y-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div>
             <label htmlFor={id("name")} className="font-semibold">
               {copy.nameLabel} <span className="font-normal text-muted-foreground">({copy.required})</span>
@@ -198,7 +198,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               ref={descriptionRef}
               id={id("description")}
               name="description"
-              rows={4}
+              rows={3}
               maxLength={MAX_DESCRIPTION_LENGTH}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
@@ -214,7 +214,6 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
             ) : null}
           </div>
 
-          <p className="text-sm text-muted-foreground">{copy.sendNote}</p>
           <button
             type="submit"
             className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:opacity-90"

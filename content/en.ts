@@ -241,7 +241,6 @@ export const contentEn: PortfolioContent = {
     closeLabel: "Close",
     nameError: "Enter your name.",
     descriptionError: "Describe what you need for the Other service.",
-    sendNote: "Nothing is stored on this site. The message opens in WhatsApp, in a new tab.",
     message: {
       greeting: "Hi, Nunes!",
       intro: "I'm",

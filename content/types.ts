@@ -236,8 +236,6 @@ export type FreelancerContent = {
   closeLabel: string;
   nameError: string;
   descriptionError: string;
-  /** Tells the visitor where Send leads, in plain words. */
-  sendNote: string;
   /** Pieces of the message that is sent. */
   message: {
     greeting: string;

@@ -20,3 +20,15 @@ export function parseScrollPosition(value: string | null): number | null {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
+
+/**
+ * A page reload (F5) opens at the top. Language switches carry their own saved
+ * position, and a link with #anchor keeps the anchor.
+ */
+export function shouldResetScrollOnLoad(
+  navigationType: string | undefined,
+  hasSavedPosition: boolean,
+  hash: string,
+): boolean {
+  return navigationType === "reload" && !hasSavedPosition && hash === "";
+}

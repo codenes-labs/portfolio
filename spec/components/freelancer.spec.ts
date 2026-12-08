@@ -32,7 +32,6 @@ describe("Freelancer dialog", () => {
     expect(html).toContain("<textarea");
     expect(html).toContain(`>${copy.closeLabel}</button>`);
     expect(html).toContain(`>${copy.submitLabel}</button>`);
-    expect(html).toContain(copy.sendNote);
   });
 
   it("marks name as required and the description as optional until Outros", () => {

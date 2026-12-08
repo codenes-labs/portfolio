@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseTheme, resolveTheme } from "@/domain/theme/theme";
+import { parseTheme, resolveTheme, shouldResetScrollOnLoad } from "@/domain/theme/theme";
 
 describe("theme", () => {
   it("accepts only light or dark", () => {
@@ -25,5 +25,18 @@ describe("scroll position", () => {
     expect(parseScrollPosition(null)).toBeNull();
     expect(parseScrollPosition("abc")).toBeNull();
     expect(parseScrollPosition("-4")).toBeNull();
+  });
+});
+
+describe("shouldResetScrollOnLoad", () => {
+  it("resets only on a plain reload", () => {
+    expect(shouldResetScrollOnLoad("reload", false, "")).toBe(true);
+  });
+  it("keeps the saved language-switch position, anchors and other navigations", () => {
+    expect(shouldResetScrollOnLoad("reload", true, "")).toBe(false);
+    expect(shouldResetScrollOnLoad("reload", false, "#contact")).toBe(false);
+    expect(shouldResetScrollOnLoad("navigate", false, "")).toBe(false);
+    expect(shouldResetScrollOnLoad("back_forward", false, "")).toBe(false);
+    expect(shouldResetScrollOnLoad(undefined, false, "")).toBe(false);
   });
 });
