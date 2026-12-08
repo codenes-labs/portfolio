@@ -70,6 +70,7 @@
   }
   html {
     scroll-padding-top: 5rem;
+    scrollbar-gutter: stable;
     color-scheme: light;
   }
   html[data-theme="dark"] {

@@ -38,6 +38,21 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState<FreelancerErrors>({});
 
+  // Escape closes from anywhere, even when focus is no longer inside the form.
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  useEffect(() => {
+    function onEscape(event: globalThis.KeyboardEvent) {
+      if (!isCloseKey(event.key)) return;
+      event.preventDefault();
+      closeRef.current();
+    }
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
+  }, []);
+
   useEffect(() => {
     nameRef.current?.focus();
     const previous = document.body.style.overflow;
@@ -48,11 +63,6 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
   }, []);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (isCloseKey(event.key)) {
-      event.preventDefault();
-      onClose();
-      return;
-    }
     if (event.key !== "Tab" || !panelRef.current) return;
     const focusables = Array.from(
       panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE),
