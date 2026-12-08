@@ -70,19 +70,22 @@ export function Experience({ content }: { content: PortfolioContent }) {
           ))}
         </ul>
 
-        <div className="mt-6 rounded-card bg-muted p-6">
-          <h4 className="font-display text-lg font-extrabold">{differentiators.work.heading}</h4>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {differentiators.work.items.map((line) => (
-              <li key={line} className="flex gap-2.5 text-sm">
-                <span className="mt-0.5 shrink-0 text-label">
-                  <Icon name="check" className="size-4" />
-                </span>
-                {line}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h3 className="mt-14 mb-6 text-lg font-bold md:text-xl">
+          {differentiators.work.heading}
+        </h3>
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
+          {differentiators.work.items.map((line) => (
+            <li
+              key={line}
+              className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+            >
+              <span className="text-label">
+                <Icon name="check" className="size-6" />
+              </span>
+              <p className="mt-3 text-sm text-muted-foreground">{line}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
