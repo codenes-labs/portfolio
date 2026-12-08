@@ -22,3 +22,12 @@ export function nextTrappedFocus<T>(
 export function isCloseKey(key: string): boolean {
   return key === "Escape" || key === "Esc";
 }
+
+/**
+ * A click closes the dialog only when it both started and ended on the backdrop.
+ * Closing on click (not mousedown) lets the browser finish its own focus change
+ * first, so focus can then return to the trigger button.
+ */
+export function isBackdropClick<T>(pressedOnBackdrop: boolean, target: T, backdrop: T): boolean {
+  return pressedOnBackdrop && target === backdrop;
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isCloseKey, nextTrappedFocus } from "@/domain/dialog/focus-trap";
+import { isBackdropClick, isCloseKey, nextTrappedFocus } from "@/domain/dialog/focus-trap";
 
 const items = ["close", "name", "submit"];
 
@@ -30,5 +30,18 @@ describe("focus trap", () => {
   it("closes on Escape only", () => {
     expect(isCloseKey("Escape")).toBe(true);
     expect(isCloseKey("Enter")).toBe(false);
+  });
+});
+
+describe("backdrop click", () => {
+  const backdrop = {};
+  it("closes only when the press and the click are both on the backdrop", () => {
+    expect(isBackdropClick(true, backdrop, backdrop)).toBe(true);
+  });
+  it("does not close when the press started inside the panel (text selection drag)", () => {
+    expect(isBackdropClick(false, backdrop, backdrop)).toBe(false);
+  });
+  it("does not close for a click on the panel", () => {
+    expect(isBackdropClick(true, {}, backdrop)).toBe(false);
   });
 });

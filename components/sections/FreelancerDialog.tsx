@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 import type { FreelancerContent, FreelancerServiceId } from "@/content/types";
-import { isCloseKey, nextTrappedFocus } from "@/domain/dialog/focus-trap";
+import { isBackdropClick, isCloseKey, nextTrappedFocus } from "@/domain/dialog/focus-trap";
 import {
   buildFreelancerMessage,
   MAX_DESCRIPTION_LENGTH,
@@ -29,6 +29,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
   const uid = useId();
   const id = (part: string) => `${uid}-${part}`;
   const panelRef = useRef<HTMLDivElement>(null);
+  const pressedOnBackdrop = useRef(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [name, setName] = useState("");
@@ -91,7 +92,13 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        pressedOnBackdrop.current = event.target === event.currentTarget;
+      }}
+      onClick={(event) => {
+        if (isBackdropClick(pressedOnBackdrop.current, event.target, event.currentTarget)) {
+          onClose();
+        }
+        pressedOnBackdrop.current = false;
       }}
       onKeyDown={onKeyDown}
     >
