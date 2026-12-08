@@ -231,7 +231,7 @@ export type FreelancerContent = {
   descriptionLabel: string;
   required: string;
   optional: string;
-  services: { id: FreelancerServiceId; label: string; messageLabel: string }[];
+  services: { id: FreelancerServiceId; label: string }[];
   submitLabel: string;
   closeLabel: string;
   nameError: string;
@@ -239,8 +239,6 @@ export type FreelancerContent = {
   /** Pieces of the message that is sent. */
   message: {
     greeting: string;
-    intro: string;
-    companyJoin: string;
-    interest: string;
+    detailsLabel: string;
   };
 };
