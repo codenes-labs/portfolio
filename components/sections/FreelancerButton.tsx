@@ -14,10 +14,13 @@ type FreelancerButtonProps = {
 /** Opens the Freelancer form and gives focus back to this button on close. */
 export function FreelancerButton({ copy, className }: FreelancerButtonProps) {
   const [open, setOpen] = useState(false);
+  // After closing, focus returns here without showing the ring; it clears when focus leaves.
+  const [quiet, setQuiet] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   function close() {
     setOpen(false);
+    setQuiet(true);
     triggerRef.current?.focus();
   }
 
@@ -27,8 +30,12 @@ export function FreelancerButton({ copy, className }: FreelancerButtonProps) {
         ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
-        className={className}
+        onClick={() => {
+          setQuiet(false);
+          setOpen(true);
+        }}
+        onBlur={() => setQuiet(false)}
+        className={quiet ? `${className} focus-visible:outline-none` : className}
       >
         {copy.buttonLabel}
       </button>
