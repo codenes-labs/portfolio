@@ -5,14 +5,22 @@ import { describe, expect, it } from "vitest";
 
 import { contentEn } from "@/content/en";
 import { contentPt } from "@/content/pt";
+import { WHATSAPP_NUMBER } from "@/domain/freelancer/whatsapp";
 
 /**
- * The owner chose to show the phone number in the two resume PDFs only.
- * It must not appear in any other file of the repository or of the build output.
- * The number itself is never written here: the check uses a phone-shaped pattern.
+ * The owner chose to show the phone number in the two resume PDFs. Later he also
+ * authorized it for ONE more use: the wa.me link of the Freelancer button. That
+ * number lives in a single constant file and nowhere else (no visible text, content/,
+ * JSON-LD, sitemap, docs, or HTML). The number itself is never written in this spec:
+ * the checks use a phone-shaped pattern and the constant imported from the code.
  */
 const PHONE_PATTERN = /\(\d{2}\)\s?\d{4,5}\s?-\s?\d{4}|\b\d{2}\s?9\d{4}-?\d{4}\b/;
 const WHATSAPP_PATTERN = /wa\.me|api\.whatsapp|whatsapp\.com/i;
+const ALLOWED_FILE = "domain/freelancer/whatsapp.ts";
+const NATIONAL_NUMBER = WHATSAPP_NUMBER.slice(2);
+const norm = (file: string) => file.split(path.sep).join("/").replace(/^\.\//, "");
+const hasNumber = (text: string) =>
+  text.includes(WHATSAPP_NUMBER) || text.includes(NATIONAL_NUMBER);
 
 const SKIPPED_DIRS = new Set([
   "node_modules",
@@ -60,23 +68,35 @@ describe("phone number policy", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("keeps the phone number out of the build output (HTML, sitemap, JSON-LD)", () => {
-    const offenders = listBuildFiles("out").filter((file) =>
-      PHONE_PATTERN.test(readFileSync(file, "utf8")),
+  it("holds the WhatsApp number in exactly one source file, the Freelancer constant", () => {
+    const offenders = listTextFiles(".")
+      .filter((file) => hasNumber(readFileSync(file, "utf8")))
+      .map(norm);
+    expect(offenders).toEqual([ALLOWED_FILE]);
+    expect(WHATSAPP_NUMBER).toMatch(/^55\d{11}$/);
+  });
+
+  it("keeps the phone number out of the build output (HTML, RSC payload, sitemap, JSON-LD)", () => {
+    const offenders = listBuildFiles("out").filter(
+      (file) =>
+        PHONE_PATTERN.test(readFileSync(file, "utf8")) ||
+        (!/\.js$/.test(file) && hasNumber(readFileSync(file, "utf8"))),
     );
     expect(offenders).toEqual([]);
   });
 
-  it("does not link to WhatsApp anywhere in the site code or build", () => {
+  it("builds the wa.me link only in the Freelancer constant file, never in the build HTML", () => {
     const roots = ["app", "components", "content", "domain", "delivery", "public"];
-    const files = [
-      ...roots.flatMap((root) => (existsSync(root) ? listTextFiles(root) : [])),
-      ...listBuildFiles("out"),
-    ];
-    const offenders = files.filter((file) =>
-      WHATSAPP_PATTERN.test(readFileSync(file, "utf8")),
+    const offenders = roots
+      .flatMap((root) => (existsSync(root) ? listTextFiles(root) : []))
+      .filter((file) => WHATSAPP_PATTERN.test(readFileSync(file, "utf8")))
+      .map(norm);
+    expect(offenders).toEqual([ALLOWED_FILE]);
+
+    const buildOffenders = listBuildFiles("out").filter(
+      (file) => !/\.js$/.test(file) && WHATSAPP_PATTERN.test(readFileSync(file, "utf8")),
     );
-    expect(offenders).toEqual([]);
+    expect(buildOffenders).toEqual([]);
   });
 
   it("allows only the two resume PDFs in public/, and no WhatsApp link in them", () => {

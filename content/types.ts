@@ -210,6 +210,39 @@ export type PortfolioContent = {
   certification: CertificationContent;
   resume: ResumeContent;
   contactSection: ContactSectionContent;
+  freelancer: FreelancerContent;
   ui: UiLabels;
   footer: FooterContent;
+};
+
+export type FreelancerServiceId =
+  | "development"
+  | "quality"
+  | "infrastructure"
+  | "other";
+
+export type FreelancerContent = {
+  buttonLabel: string;
+  title: string;
+  intro: string;
+  nameLabel: string;
+  companyLabel: string;
+  serviceLabel: string;
+  descriptionLabel: string;
+  required: string;
+  optional: string;
+  services: { id: FreelancerServiceId; label: string; messageLabel: string }[];
+  submitLabel: string;
+  closeLabel: string;
+  nameError: string;
+  descriptionError: string;
+  /** Tells the visitor where Send leads, in plain words. */
+  sendNote: string;
+  /** Pieces of the message that is sent. */
+  message: {
+    greeting: string;
+    intro: string;
+    companyJoin: string;
+    interest: string;
+  };
 };

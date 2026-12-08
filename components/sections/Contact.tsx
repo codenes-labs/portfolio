@@ -1,4 +1,5 @@
 import { CopyEmail } from "@/components/sections/CopyEmail";
+import { FreelancerButton } from "@/components/sections/FreelancerButton";
 import { ResumeButton } from "@/components/sections/ResumeButton";
 import { ExternalLinkNote } from "@/components/ui/ExternalLinkNote";
 import { Icon } from "@/components/ui/Icon";
@@ -55,6 +56,7 @@ export function Contact({ content }: { content: PortfolioContent }) {
             <ExternalLinkNote text={ui.opensInNewTab} />
           </a>
           <ResumeButton resume={content.resume} tone="default" opensInNewTab={ui.opensInNewTab} />
+          <FreelancerButton copy={content.freelancer} className={`${pill} justify-center`} />
         </div>
       </div>
     </section>

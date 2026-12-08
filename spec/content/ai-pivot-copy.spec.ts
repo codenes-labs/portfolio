@@ -4,7 +4,7 @@ import { contentEn } from "@/content/en";
 import { contentPt } from "@/content/pt";
 
 const SALES_TERMS =
-  /faturamento|convers(ão|ao)|marketing digital|copywriting|\bSEO\b|\bgrowth\b|revenue|conversion|digital marketing|freelance|orçamento|catálogo|catalog/i;
+  /faturamento|convers(ão|ao)|marketing digital|copywriting|\bSEO\b|\bgrowth\b|revenue|conversion|digital marketing|orçamento|catálogo|catalog/i;
 
 const INVENTED_LEVELS =
   /\b(avançado|intermediário|iniciante|expert|advanced|intermediate|beginner|\d+\s*%|\d+\s*anos? de experiência|\d+\+? years)\b/i;
