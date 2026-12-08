@@ -5,9 +5,8 @@ import { getHeroCtas } from "@/domain/content/hero-ctas";
 import { sectionIds } from "@/domain/navigation/sections";
 
 export function Hero({ content }: { content: PortfolioContent }) {
-  const { person, hero, experience, ui } = content;
+  const { person, hero, ui } = content;
   const ctas = getHeroCtas(content);
-  const current = experience.items[0];
 
   return (
     <section
@@ -51,11 +50,9 @@ export function Hero({ content }: { content: PortfolioContent }) {
               </li>
             ))}
           </ul>
-          {current ? (
-            <p className="mt-5 font-mono text-sm text-ink-muted">
-              {current.role} · {current.company}
-            </p>
-          ) : null}
+          <p className="mt-5 font-mono text-sm text-ink-muted">
+            {hero.roleLine}
+          </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={ctas.primary.href}

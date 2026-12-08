@@ -12,6 +12,18 @@ const skill = (label: string, iconSlug: string | null = null): StackSkill => ({
  */
 export const stackGroupsPt: SkillGroup[] = [
   {
+    id: "ai",
+    label: "Desenvolvimento assistido por IA",
+    emphasis: "primary",
+    items: [
+      skill("Agentes, skills e SDD"),
+      skill("Claude Code", "claude"),
+      skill("Codex"),
+      skill("Cursor", "cursor"),
+      skill("Lovable"),
+    ],
+  },
+  {
     id: "languages",
     label: "Linguagens",
     emphasis: "primary",
@@ -19,6 +31,7 @@ export const stackGroupsPt: SkillGroup[] = [
       skill("TypeScript", "typescript"),
       skill("Node.js", "nodedotjs"),
       skill("PHP", "php"),
+      skill("Java", "openjdk"),
       skill("Go", "go"),
       skill("Python", "python"),
       skill("Flutter", "flutter"),
@@ -34,17 +47,6 @@ export const stackGroupsPt: SkillGroup[] = [
       skill("MySQL", "mysql"),
       skill("Firebird"),
       skill("MySQL Workbench"),
-    ],
-  },
-  {
-    id: "ai",
-    label: "Desenvolvimento assistido por IA",
-    emphasis: "primary",
-    items: [
-      skill("Claude Code", "claude"),
-      skill("Codex"),
-      skill("Cursor", "cursor"),
-      skill("Lovable"),
     ],
   },
   {
@@ -75,45 +77,44 @@ export const stackGroupsPt: SkillGroup[] = [
     id: "tools",
     label: "Ferramentas",
     emphasis: "secondary",
-    items: [
-      skill("Git", "git"),
-      skill("GitHub", "github"),
-      skill("Kanban"),
-      skill("Bitvise (acesso às VMs)"),
-      skill("AnyDesk", "anydesk"),
-      skill("Excel"),
-    ],
-  },
-  {
-    id: "building",
-    label: "Incorporando",
-    emphasis: "secondary",
-    items: [skill("Java", "openjdk")],
+    items: [skill("Git", "git"), skill("GitHub", "github")],
   },
 ];
 
+const byId = (id: string): SkillGroup => {
+  const group = stackGroupsPt.find((g) => g.id === id);
+  if (!group) {
+    throw new Error(`Unknown stack group: ${id}`);
+  }
+  return group;
+};
+
 export const stackGroupsEn: SkillGroup[] = [
   {
-    ...stackGroupsPt[0],
+    ...byId("ai"),
+    label: "AI-assisted development",
+    items: [
+      skill("Agents, skills, and SDD"),
+      ...byId("ai").items.slice(1),
+    ],
+  },
+  {
+    ...byId("languages"),
     label: "Languages",
   },
   {
-    ...stackGroupsPt[1],
+    ...byId("data"),
     label: "Data",
   },
   {
-    ...stackGroupsPt[2],
-    label: "AI-assisted development",
-  },
-  {
-    ...stackGroupsPt[3],
+    ...byId("cloud"),
     label: "Cloud and DevOps",
-    items: stackGroupsPt[3].items.map((item) =>
+    items: byId("cloud").items.map((item) =>
       item.label === "Contêineres" ? skill("Containers") : item,
     ),
   },
   {
-    ...stackGroupsPt[4],
+    ...byId("quality"),
     label: "Quality and processes",
     items: [
       skill("Playwright"),
@@ -124,16 +125,7 @@ export const stackGroupsEn: SkillGroup[] = [
     ],
   },
   {
-    ...stackGroupsPt[5],
+    ...byId("tools"),
     label: "Tools",
-    items: stackGroupsPt[5].items.map((item) =>
-      item.label === "Bitvise (acesso às VMs)"
-        ? skill("Bitvise (VM access)")
-        : item,
-    ),
-  },
-  {
-    ...stackGroupsPt[6],
-    label: "Learning",
   },
 ];

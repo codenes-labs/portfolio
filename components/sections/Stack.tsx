@@ -58,7 +58,7 @@ export function Stack({ content }: { content: PortfolioContent }) {
             <StackGroup key={group.id} group={group} />
           ))}
         </div>
-        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-border pt-8 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-border pt-8 md:grid-cols-2">
           {secondary.map((group) => (
             <StackGroup key={group.id} group={group} />
           ))}

@@ -30,10 +30,12 @@ export const contentPt: PortfolioContent = {
   hero: {
     eyebrow: "Portfólio",
     subtitle:
-      "Vim de banco de dados, qualidade, segurança e DevOps. Hoje levo essa base para o desenvolvimento de software com IA.",
+      "Vim de banco de dados, qualidade e DevOps. Hoje levo essa base para a engenharia de IA: agentes, skills e SDD.",
+    roleLine:
+      "Desenvolvedor com foco em Engenharia de IA · Agentes, Skills e SDD",
     highlights: [
-      "Banco de dados, qualidade, segurança e DevOps no dia a dia.",
-      "Desenvolvimento com IA e agentes, com revisão e testes.",
+      "Agentes de IA, skills e SDD no desenvolvimento, com revisão e testes.",
+      "Banco de dados, qualidade e DevOps no dia a dia.",
       "Comprometimento e resposta rápida.",
     ],
     primaryCtaLabel: "Ver projetos",
@@ -42,6 +44,12 @@ export const contentPt: PortfolioContent = {
   differentiators: {
     heading: "Meu diferencial",
     items: [
+      {
+        id: "ai-dev",
+        title: "Agentes, skills e SDD",
+        description:
+          "Desenvolvo com agentes de IA e skills, seguindo SDD, com revisão, testes e critério de engenharia sobre o que a IA gera.",
+      },
       {
         id: "databases",
         title: "Banco de dados",
@@ -55,30 +63,17 @@ export const contentPt: PortfolioContent = {
           "Atuo com qualidade de engenharia e testes. Meus projetos publicados têm testes automatizados com Vitest.",
       },
       {
-        id: "security",
-        title: "Segurança",
-        description:
-          "Segurança faz parte do meu trabalho atual e eu levo isso para o código: privacidade dos dados e cuidado com segredos.",
-      },
-      {
         id: "devops",
         title: "DevOps e automação",
         description:
           "Automação de rotinas e entrega contínua. O Recorta34, por exemplo, publica no Cloudflare por pipeline de CI/CD.",
       },
-      {
-        id: "ai-dev",
-        title: "Desenvolvimento com IA",
-        description:
-          "Desenvolvimento de software com apoio de IA, com revisão, testes e critério de engenharia sobre o que a IA gera.",
-      },
     ],
     work: {
       heading: "Como eu trabalho",
       items: [
-        "Comprometimento e dedicação.",
-        "Atuo de forma proativa, com comunicação clara e retorno ágil.",
-        "Gosto de cobrar e acompanhar para resolver com agilidade.",
+        "Comprometimento, metas claras e visão do que a empresa precisa.",
+        "Gosto de feedback e de ser reconhecido pelo que entrego.",
       ],
     },
   },
@@ -88,13 +83,13 @@ export const contentPt: PortfolioContent = {
       {
         id: "excellent",
         company: "Excellent Sistemas",
-        role: "DBA | Qualidade de Engenharia e Automação",
+        role: "DBA, com foco em IA, qualidade e DevOps",
         location: "Curitiba, PR",
         period: "mar. 2025 — atual",
         highlights: [
           "Um dos primeiros a implementar a estrutura SDD (Spec-Driven Development) e a trabalhar com agentes de IA na empresa.",
-          "Responsável pela migração de um monólito PHP legado, do PHP 5.6 para o 8.3.36 (em andamento).",
-          "Testes durante a migração.",
+          "Crio skills e prompts para os agentes gastarem menos tokens, entregarem sem inventar e com menos retrabalho, ganhando velocidade na entrega.",
+          "Responsável pela migração de um monólito PHP legado, do PHP 5.6 para o 8.3.36, com testes durante a migração.",
           "Organização do monólito para rodar em contêineres no GKE, no Google Cloud (GCP).",
         ],
       },
@@ -103,7 +98,7 @@ export const contentPt: PortfolioContent = {
   stack: {
     title: "Stack",
     intro:
-      "O que uso hoje e o que estou incorporando.",
+      "O que uso no dia a dia.",
     groups: stackGroupsPt,
   },
   projects: [

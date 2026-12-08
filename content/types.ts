@@ -27,6 +27,8 @@ export type NavContent = {
 export type HeroContent = {
   eyebrow: string;
   subtitle: string;
+  /** Role line under the subtitle, e.g. "Desenvolvedor com foco em Engenharia de IA · ...". */
+  roleLine: string;
   /** Three short lines about skills and posture, shown under the subtitle. */
   highlights: string[];
   primaryCtaLabel: string;

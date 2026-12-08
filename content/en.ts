@@ -30,10 +30,12 @@ export const contentEn: PortfolioContent = {
   hero: {
     eyebrow: "Portfolio",
     subtitle:
-      "I come from databases, quality, security, and DevOps. Today I bring that foundation to AI-assisted software development.",
+      "I come from databases, quality, and DevOps. Today I bring that foundation to AI engineering: agents, skills, and SDD.",
+    roleLine:
+      "Developer focused on AI Engineering · Agents, Skills and SDD",
     highlights: [
-      "Databases, quality, security, and DevOps day to day.",
-      "AI and agent-assisted development, with review and tests.",
+      "AI agents, skills, and SDD in development, with review and tests.",
+      "Databases, quality, and DevOps day to day.",
       "Commitment and quick replies.",
     ],
     primaryCtaLabel: "View projects",
@@ -42,6 +44,12 @@ export const contentEn: PortfolioContent = {
   differentiators: {
     heading: "What sets me apart",
     items: [
+      {
+        id: "ai-dev",
+        title: "Agents, skills, and SDD",
+        description:
+          "I build with AI agents and skills, following SDD, with review, tests, and engineering judgment on what the AI produces.",
+      },
       {
         id: "databases",
         title: "Databases",
@@ -55,30 +63,17 @@ export const contentEn: PortfolioContent = {
           "I work on engineering quality and testing. My published projects have automated tests with Vitest.",
       },
       {
-        id: "security",
-        title: "Security",
-        description:
-          "Security is part of my current job and I carry it into code: data privacy and careful handling of secrets.",
-      },
-      {
         id: "devops",
         title: "DevOps and automation",
         description:
           "Routine automation and continuous delivery. Recorta34, for example, ships to Cloudflare through a CI/CD pipeline.",
       },
-      {
-        id: "ai-dev",
-        title: "AI-assisted development",
-        description:
-          "Software development with AI support, with review, tests, and engineering judgment on what the AI produces.",
-      },
     ],
     work: {
       heading: "How I work",
       items: [
-        "Commitment and dedication.",
-        "I work proactively, with clear communication and quick turnaround.",
-        "I like to follow up and chase so things get solved quickly.",
+        "Commitment, clear goals, and a view of what the company needs.",
+        "I like feedback and being recognized for what I deliver.",
       ],
     },
   },
@@ -88,13 +83,13 @@ export const contentEn: PortfolioContent = {
       {
         id: "excellent",
         company: "Excellent Sistemas",
-        role: "DBA | Engineering Quality and Automation",
+        role: "DBA, focused on AI, quality, and DevOps",
         location: "Curitiba, PR, Brazil",
         period: "Mar 2025 — present",
         highlights: [
           "One of the first to adopt the SDD (Spec-Driven Development) structure and to work with AI agents at the company.",
-          "Responsible for migrating a legacy PHP monolith from PHP 5.6 to 8.3.36 (in progress).",
-          "Tests during the migration.",
+          "I create skills and prompts so agents spend fewer tokens, deliver without making things up, and cause less rework, speeding up delivery.",
+          "Responsible for migrating a legacy PHP monolith from PHP 5.6 to 8.3.36, with tests during the migration.",
           "Set up the monolith to run in containers on GKE, on Google Cloud (GCP).",
         ],
       },
@@ -103,7 +98,7 @@ export const contentEn: PortfolioContent = {
   stack: {
     title: "Stack",
     intro:
-      "What I use today and what I am adding.",
+      "What I use day to day.",
     groups: stackGroupsEn,
   },
   projects: [

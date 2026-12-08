@@ -6,7 +6,6 @@ import { sectionIds } from "@/domain/navigation/sections";
 const differentiatorIcon: Record<string, IconName> = {
   databases: "database",
   quality: "quality",
-  security: "shield",
   devops: "devops",
   "ai-dev": "sparkles",
 };
@@ -56,7 +55,7 @@ export function Experience({ content }: { content: PortfolioContent }) {
         <h3 className="mt-14 mb-6 text-lg font-bold md:text-xl">
           {differentiators.heading}
         </h3>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
           {differentiators.items.map((item) => (
             <li
               key={item.id}
@@ -73,7 +72,7 @@ export function Experience({ content }: { content: PortfolioContent }) {
 
         <div className="mt-6 rounded-card bg-muted p-6">
           <h4 className="font-display text-lg font-extrabold">{differentiators.work.heading}</h4>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {differentiators.work.items.map((line) => (
               <li key={line} className="flex gap-2.5 text-sm">
                 <span className="mt-0.5 shrink-0 text-label">
