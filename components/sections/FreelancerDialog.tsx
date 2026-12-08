@@ -217,7 +217,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               aria-required={descriptionRequired ? "true" : undefined}
               aria-invalid={errors.description ? "true" : undefined}
               aria-describedby={errors.description ? id("description-error") : undefined}
-              className={field}
+              className={`${field} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
             />
             <div className="min-h-6 pt-1">
               {errors.description ? (
