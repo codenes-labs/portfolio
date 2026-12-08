@@ -74,15 +74,16 @@ export function Experience({ content }: { content: PortfolioContent }) {
           {differentiators.work.heading}
         </h3>
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-          {differentiators.work.items.map((line) => (
+          {differentiators.work.items.map((item) => (
             <li
-              key={line}
+              key={item.title}
               className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]"
             >
               <span className="text-label">
                 <Icon name="check" className="size-6" />
               </span>
-              <p className="mt-3 text-sm text-muted-foreground">{line}</p>
+              <h4 className="mt-3 text-lg font-bold">{item.title}</h4>
+              <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
             </li>
           ))}
         </ul>

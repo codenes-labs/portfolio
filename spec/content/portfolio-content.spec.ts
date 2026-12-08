@@ -172,7 +172,7 @@ describe("experience and work style", () => {
     it(`${locale}: describes how the owner works, without numbers`, () => {
       const { work } = content.differentiators;
       expect(work.items).toHaveLength(2);
-      expect(work.items.join(" ")).not.toMatch(/\d/);
+      expect(work.items.map((i) => `${i.title} ${i.description}`).join(" ")).not.toMatch(/\d/);
     });
   }
 });

@@ -72,8 +72,8 @@ export const contentEn: PortfolioContent = {
     work: {
       heading: "How I work",
       items: [
-        "Commitment, clear goals, and a view of what the company needs.",
-        "I like feedback and being recognized for what I deliver.",
+        { title: "Commitment", description: "Clear goals and a view of what the company needs." },
+        { title: "Feedback", description: "I like feedback and being recognized for what I deliver." },
       ],
     },
   },

@@ -43,7 +43,7 @@ export type Differentiator = {
 
 export type WorkStyleContent = {
   heading: string;
-  items: string[];
+  items: { title: string; description: string }[];
 };
 
 export type DifferentiatorsContent = {

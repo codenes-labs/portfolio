@@ -72,8 +72,8 @@ export const contentPt: PortfolioContent = {
     work: {
       heading: "Como eu trabalho",
       items: [
-        "Comprometimento, metas claras e visão do que a empresa precisa.",
-        "Gosto de feedback e de ser reconhecido pelo que entrego.",
+        { title: "Comprometimento", description: "Metas claras e visão do que a empresa precisa." },
+        { title: "Feedback", description: "Gosto de feedback e de ser reconhecido pelo que entrego." },
       ],
     },
   },

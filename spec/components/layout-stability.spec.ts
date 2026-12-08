@@ -31,9 +31,10 @@ describe("How I work uses the same cards as the differentiators", () => {
     const grid = "grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2";
     expect(html.split(grid).length - 1).toBe(2);
     expect(html.split(`<li class="${cardClass}">`).length - 1).toBe(1 + 4 + content.differentiators.work.items.length);
-    for (const line of content.differentiators.work.items) {
+    for (const item of content.differentiators.work.items) {
       expect(html).toContain(`<li class="${cardClass}"><span class="text-label">`);
-      expect(html).toContain(line);
+      expect(html).toContain(item.title);
+      expect(html).toContain(item.description);
     }
     expect(html).toContain(content.differentiators.work.heading);
     expect(html).not.toContain("bg-muted p-6");
