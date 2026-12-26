@@ -55,3 +55,8 @@ docs/*.pdf
 # Docker/Dev Container local env (modelo: .docker/.env.example)
 .docker/.env
 .docker/.envcopy
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/

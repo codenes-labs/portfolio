@@ -4,7 +4,7 @@
 BASE_URL ?= http://localhost:3000
 COMPOSE_DEV := docker compose $(if $(wildcard .docker/.env),--env-file .docker/.env,) -f .docker/docker-compose.dev.yaml
 
-.PHONY: help install dev test lint build preview health env-example docker-dev docker-dev-down ci
+.PHONY: help install dev test lint build preview health env-example docker-dev docker-dev-down ci e2e
 
 help: ## Lista alvos disponíveis
 	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -41,3 +41,6 @@ docker-dev-down: ## Para containers dev
 	$(COMPOSE_DEV) down
 
 ci: lint test build ## Sequência igual ao pipeline (sem deploy)
+
+e2e: build ## E2E com Playwright (Chromium) contra out/; na 1a vez: npx playwright install chromium
+	npm run test:e2e
