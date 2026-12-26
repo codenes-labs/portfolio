@@ -1,5 +1,18 @@
 # Changelog
 
+## Reposicionamento para QA — 2026-12-26
+
+### Mudado
+- Cargo de "Engenheiro de IA" para "Analista de QA" em Hero, metadados, contato, README, AGENTS e perfil. A versão de IA fica na tag `portfolio-ia-v1`.
+- Experiência: cargo QA, sete destaques, linha do tempo (DBA mar. 2025 a mai. 2026, QA desde mai. 2026) e "Sede da empresa" para Curitiba.
+- Stack: Qualidade e testes em primeiro; grupo de IA reduzido a "Agentes, skills e SDD" e Claude Code.
+- Projetos: ordem InHouseBank, Recorta34, InseminaAI, FilaFlow; linha "Como é testado" nos três com repositório público.
+- Freelancer: "Qualidade e testes" é a primeira opção e o padrão.
+- Currículo em PT substituído (o PDF em EN continua antigo).
+
+### Testes
+- `ai-pivot-copy.spec.ts` virou `qa-copy.spec.ts`; novos testes impedem a volta do título de IA e cobrem o campo `testing`.
+
 ## Rodadas 3 a 7 — 2026-12-05
 
 ### Adicionado

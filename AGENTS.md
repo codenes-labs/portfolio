@@ -1,6 +1,6 @@
 # Portfólio — Wesley Nunes Lima
 
-Portfólio estático de Engenheiro de IA (pt/en). Leia `docs/principios.md` antes de qualquer tarefa. Estado em `docs/estado-atual.md`; arquitetura em `docs/arquitetura.md`.
+Portfólio estático de Analista de QA (pt/en). Leia `docs/principios.md` antes de qualquer tarefa. Estado em `docs/estado-atual.md`; arquitetura em `docs/arquitetura.md`.
 
 Specs em `docs/specs`. Sprints em `docs/sprints`. Fila em `TASKS.md`. Changelog em `docs/CHANGELOG.md`.
 

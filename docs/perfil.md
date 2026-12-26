@@ -5,7 +5,7 @@ Dados públicos para o portfólio. Não incluir dados sensíveis (documentos, se
 ## Identidade
 
 - **Nome:** Wesley Nunes Lima
-- **Cargo-alvo:** Engenheiro de IA
+- **Cargo-alvo:** Analista de QA (hoje QA na Excellent Sistemas; antes DBA)
 - **Marca:** Codenes (codenes.com.br)
 - **Idiomas do site:** pt e en
 - **Foto:** existe no LinkedIn. Não usar no site sem confirmação do Wesley.

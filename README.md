@@ -1,6 +1,6 @@
 # Portfólio — Wesley Nunes Lima
 
-Portfólio estático para a vaga de Engenheiro de IA. Next.js 16 (App Router) + TypeScript + Tailwind, conteúdo bilíngue (`/pt`, `/en`).
+Portfólio estático de Analista de QA. Next.js 16 (App Router) + TypeScript + Tailwind, conteúdo bilíngue (`/pt`, `/en`).
 
 Arquitetura em [docs/arquitetura.md](docs/arquitetura.md). Princípios em [docs/principios.md](docs/principios.md). Estado em [docs/estado-atual.md](docs/estado-atual.md).
 
