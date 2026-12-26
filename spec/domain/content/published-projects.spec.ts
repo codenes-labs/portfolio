@@ -10,9 +10,9 @@ describe("published projects", () => {
   it("shows the three live projects and FilaFlow", () => {
     expect(hasVisibleProjects(contentPt)).toBe(true);
     expect(getPublishedProjects(contentPt).map((p) => p.name)).toEqual([
-      "InseminaAI",
       "InHouseBank",
       "Recorta34",
+      "InseminaAI",
       "FilaFlow",
     ]);
   });

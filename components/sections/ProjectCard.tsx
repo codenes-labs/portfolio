@@ -63,6 +63,14 @@ export function ProjectCard({ project, labels, ui }: ProjectCardProps) {
           ))}
         </ul>
       ) : null}
+      {project.testing ? (
+        <p className="mt-4 text-sm text-ink-muted">
+          <span className="font-semibold text-ink-foreground">
+            {labels.testingLabel}:
+          </span>{" "}
+          {project.testing}
+        </p>
+      ) : null}
       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 text-sm font-semibold">
         {hasLink ? (
           <span className="inline-flex items-center gap-1 text-ink-accent">
