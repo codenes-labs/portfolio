@@ -12,7 +12,7 @@ Atualizado: 2026-12-26 (branch `feat/portfolio-qa`, ainda sem push; tag `portfol
 ## Pendente
 
 - Wesley: substituir `public/curriculo-wesley-nunes-en.pdf` (ainda é a versão antiga) antes de publicar.
-- Etapa 2: suíte E2E (Playwright) do próprio portfólio, só após aprovação da etapa 1.
+- Suíte E2E (Playwright) pronta na branch, aguardando validação do Tuco. O card do portfólio em Projetos e a frase "Como é testado" com E2E ficam para depois da resposta do dono.
 - Wesley: conectar `portfolio.codenes.com.br` no Cloudflare (T6 em `TASKS.md`).
 - Limpar restos da fase de vendas: `skills/`, `.cursor/skills/`, `PROMPT.md`, `tasks-hub-servicos-ARQUIVO.md`.
 - Cabeçalhos de segurança (CSP, HSTS) e tags `og:` ainda não feitos.

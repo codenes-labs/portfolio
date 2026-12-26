@@ -1,5 +1,12 @@
 # Changelog
 
+## Testes E2E — 2026-12-26
+
+### Adicionado
+- Suíte E2E com Playwright em `e2e/` (Chromium, desktop e celular de 375 px) contra o build estático: raiz para /pt, troca de idioma, tema, menu e Esc no celular, currículo em PDF, links dos projetos, Freelancer (erro e Esc), ausência de telefone no HTML e sem rolagem lateral.
+- Scripts `npm run test:e2e` e `make e2e`; `make ci` segue sem E2E.
+- Job `e2e` no `deploy.yml` (depois do build, antes do deploy Cloudflare) e no `developer.yml`.
+
 ## Reposicionamento para QA — 2026-12-26
 
 ### Mudado

@@ -34,6 +34,15 @@ make ci
 
 Roda lint, testes e build, a mesma sequência do GitHub Actions.
 
+### Testes E2E (Playwright)
+
+```bash
+npx playwright install chromium   # só na primeira vez
+make e2e
+```
+
+Gera o site estático em `out/`, serve com `serve` na porta 4010 e roda os cenários em Chromium (desktop e celular de 375 px). O código fica em `e2e/` (arquivos `*.e2e.ts`; o Vitest não os lê). `make ci` não roda o E2E. No GitHub Actions, o job `e2e` roda depois do build e antes do deploy.
+
 ## Preview local do build estático
 
 ```bash
