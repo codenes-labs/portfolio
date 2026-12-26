@@ -216,7 +216,7 @@ export const contentPt: PortfolioContent = {
       {
         institution: "UNIASSELVI",
         course: "Análise e Desenvolvimento de Sistemas",
-        period: "Jul/2024 – Dez/2026",
+        period: "Início em jul/2024 (incompleto)",
       },
     ],
     labels: {

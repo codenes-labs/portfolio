@@ -35,15 +35,15 @@ describe("Certification section", () => {
   );
 
   it.each([
-    ["pt", contentPt, "Jul/2024 – Dez/2026"],
-    ["en", contentEn, "Jul 2024 – Dec 2026"],
-  ] as const)("shows the education period, no status (%s)", (_l, content, period) => {
+    ["pt", contentPt, "Início em jul/2024 (incompleto)"],
+    ["en", contentEn, "Started Jul 2024 (not completed)"],
+  ] as const)("shows the education start date, no other status (%s)", (_l, content, period) => {
     const html = renderToStaticMarkup(createElement(Certification, { content }));
     const card = html.slice(html.indexOf('aria-labelledby="education-title"'));
     expect(card).toContain("UNIASSELVI");
     expect(card).toContain(period);
     expect(card).not.toMatch(
-      /pausado|on hold|conclu[ií]d|completed|formad|graduated|cursando|studying|andamento|in progress/i,
+      /pausado|on hold|conclu[ií]d|formad|graduated|cursando|studying|andamento|in progress/i,
     );
   });
 

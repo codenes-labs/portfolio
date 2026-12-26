@@ -221,17 +221,17 @@ describe("experience and work style", () => {
 
 describe("education", () => {
   for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
-    it(`${locale}: shows UNIASSELVI with its period and no status`, () => {
+    it(`${locale}: shows UNIASSELVI with the start date and "not completed"`, () => {
       expect(content.certification.education).toEqual([
         {
           institution: "UNIASSELVI",
           course: expect.any(String),
-          period: locale === "pt" ? "Jul/2024 – Dez/2026" : "Jul 2024 – Dec 2026",
+          period: locale === "pt" ? "Início em jul/2024 (incompleto)" : "Started Jul 2024 (not completed)",
         },
       ]);
       const blob = JSON.stringify(content.certification.education);
       expect(blob).not.toMatch(
-        /pausad|on hold|conclu|formad|cursando|andamento|previs|trancad|in progress|expected|studying|graduat|complet/i,
+        /pausad|on hold|conclu|formad|cursando|andamento|previs|trancad|in progress|expected|studying|graduat/i,
       );
     });
   }
