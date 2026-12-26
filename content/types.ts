@@ -1,6 +1,6 @@
 export type PersonInfo = {
   fullName: string;
-  /** Target role shown in the hero, e.g. "Engenheiro de IA". */
+  /** Target role shown in the hero, e.g. "Analista de QA". */
   role: string;
   location: string;
   /** Path under `public/`, or null to show monogram. Only set after the owner approves a photo. */
@@ -27,7 +27,7 @@ export type NavContent = {
 export type HeroContent = {
   eyebrow: string;
   subtitle: string;
-  /** Role line under the subtitle, e.g. "Desenvolvedor com foco em Engenharia de IA · ...". */
+  /** Role line under the subtitle, e.g. "Analista de QA · Playwright, Bruno e K6". */
   roleLine: string;
   /** Three short lines about skills and posture, shown under the subtitle. */
   highlights: string[];
@@ -56,8 +56,13 @@ export type ExperienceItem = {
   id: string;
   company: string;
   role: string;
+  /** Where the company is based (not where the owner lives). */
   location: string;
+  /** Label shown before `location`, e.g. "Sede da empresa". */
+  locationLabel: string;
   period: string;
+  /** Short role history, e.g. "DBA: mar. 2025 a mai. 2026 · QA: desde mai. 2026". */
+  timeline?: string;
   highlights: string[];
 };
 
@@ -82,7 +87,7 @@ export type StackSkill = {
 export type SkillGroup = {
   id: string;
   label: string;
-  /** Primary groups get more visual weight (target role: AI Engineer). */
+  /** Primary groups get more visual weight (target role: QA Analyst). */
   emphasis: "primary" | "secondary";
   items: StackSkill[];
 };
@@ -101,6 +106,8 @@ export type ProjectItem = {
   summary: string;
   /** Technologies confirmed in the project repository. */
   stack: string[];
+  /** How the project is tested, checked in its public repository. Left out when there is no public repository. */
+  testing?: string;
   status: ProjectStatus;
   /** Live site; null while in development. */
   url: string | null;
@@ -116,6 +123,8 @@ export type ProjectsSectionContent = {
   repoLinkLabel: string;
   inDevelopmentLabel: string;
   allReposLabel: string;
+  /** Label for the `testing` line, e.g. "Como é testado". */
+  testingLabel: string;
 };
 
 export type CertificationContent = {

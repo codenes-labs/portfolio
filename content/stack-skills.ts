@@ -6,36 +6,38 @@ const skill = (label: string, iconSlug: string | null = null): StackSkill => ({
 });
 
 /**
- * Tools and technologies in current use, as listed by the owner.
- * No proficiency level is ever declared. PostgreSQL comes first in its group
- * only because it is used most often.
+ * Tools and technologies listed by the owner, quality first. No proficiency
+ * level is ever declared. SonarQube was set up by the owner and is not in
+ * daily use, so no text here may say so.
  */
 export const stackGroupsPt: SkillGroup[] = [
   {
-    id: "ai",
-    label: "Desenvolvimento assistido por IA",
+    id: "quality",
+    label: "Testes e qualidade",
     emphasis: "primary",
     items: [
-      skill("Agentes, skills e SDD"),
-      skill("Claude Code", "claude"),
-      skill("Codex"),
-      skill("Cursor", "cursor"),
-      skill("Lovable"),
+      skill("Playwright"),
+      skill("Bruno", "bruno"),
+      skill("Insomnia"),
+      skill("K6", "k6"),
+      skill("Vitest", "vitest"),
+      skill("Swagger"),
+      skill("SonarQube", "sonarqubeserver"),
+      skill("Automação de testes com Python", "python"),
     ],
   },
   {
     id: "languages",
-    label: "Linguagens",
+    label: "Tecnologias dos projetos que testo",
     emphasis: "primary",
     items: [
       skill("TypeScript", "typescript"),
       skill("Node.js", "nodedotjs"),
       skill("PHP", "php"),
-      skill("Java", "openjdk"),
+      skill("Delphi", "delphi"),
       skill("Go", "go"),
       skill("Python", "python"),
       skill("Flutter", "flutter"),
-      skill("Delphi", "delphi"),
     ],
   },
   {
@@ -43,10 +45,10 @@ export const stackGroupsPt: SkillGroup[] = [
     label: "Dados",
     emphasis: "primary",
     items: [
+      skill("SQL Server"),
       skill("PostgreSQL", "postgresql"),
       skill("MySQL", "mysql"),
       skill("Firebird"),
-      skill("MySQL Workbench"),
     ],
   },
   {
@@ -59,19 +61,14 @@ export const stackGroupsPt: SkillGroup[] = [
       skill("Contêineres"),
       skill("Kubernetes", "kubernetes"),
       skill("Linux", "linux"),
+      skill("GitHub Actions", "githubactions"),
     ],
   },
   {
-    id: "quality",
-    label: "Qualidade e processos",
+    id: "ai",
+    label: "Desenvolvimento assistido por IA",
     emphasis: "secondary",
-    items: [
-      skill("Playwright"),
-      skill("Bruno (cenários de testes de API)", "bruno"),
-      skill("Automação de testes com Python", "python"),
-      skill("SonarQube", "sonarqubeserver"),
-      skill("SDD"),
-    ],
+    items: [skill("Agentes, skills e SDD"), skill("Claude Code", "claude")],
   },
   {
     id: "tools",
@@ -91,16 +88,22 @@ const byId = (id: string): SkillGroup => {
 
 export const stackGroupsEn: SkillGroup[] = [
   {
-    ...byId("ai"),
-    label: "AI-assisted development",
+    ...byId("quality"),
+    label: "Testing and quality",
     items: [
-      skill("Agents, skills, and SDD"),
-      ...byId("ai").items.slice(1),
+      skill("Playwright"),
+      skill("Bruno", "bruno"),
+      skill("Insomnia"),
+      skill("K6", "k6"),
+      skill("Vitest", "vitest"),
+      skill("Swagger"),
+      skill("SonarQube", "sonarqubeserver"),
+      skill("Test automation with Python", "python"),
     ],
   },
   {
     ...byId("languages"),
-    label: "Languages",
+    label: "Technologies in the projects I test",
   },
   {
     ...byId("data"),
@@ -114,15 +117,9 @@ export const stackGroupsEn: SkillGroup[] = [
     ),
   },
   {
-    ...byId("quality"),
-    label: "Quality and processes",
-    items: [
-      skill("Playwright"),
-      skill("Bruno (API test scenarios)", "bruno"),
-      skill("Test automation with Python", "python"),
-      skill("SonarQube", "sonarqubeserver"),
-      skill("SDD"),
-    ],
+    ...byId("ai"),
+    label: "AI-assisted development",
+    items: [skill("Agents, skills, and SDD"), ...byId("ai").items.slice(1)],
   },
   {
     ...byId("tools"),

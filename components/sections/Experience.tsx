@@ -36,8 +36,13 @@ export function Experience({ content }: { content: PortfolioContent }) {
               <h3 className="text-lg font-bold">{item.role}</h3>
               <p className="text-muted-foreground">{item.company}</p>
               <p className="mt-2 font-mono text-xs text-muted-foreground">
-                {item.period} · {item.location}
+                {item.period} · {item.locationLabel}: {item.location}
               </p>
+              {item.timeline ? (
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  {item.timeline}
+                </p>
+              ) : null}
               <ul className="mt-4 space-y-2">
                 {item.highlights.map((line) => (
                   <li key={line} className="flex gap-2.5 text-sm">

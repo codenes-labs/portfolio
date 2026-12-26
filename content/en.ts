@@ -10,7 +10,7 @@ export const contentEn: PortfolioContent = {
   },
   person: {
     fullName: "Wesley Nunes",
-    role: "AI Engineer",
+    role: "QA Analyst",
     location: "Brazil",
     photoPath: "/nunes.webp",
   },
@@ -30,13 +30,12 @@ export const contentEn: PortfolioContent = {
   hero: {
     eyebrow: "Portfolio",
     subtitle:
-      "I come from databases, quality, and DevOps. Today I bring that foundation to AI engineering: agents, skills, and SDD.",
-    roleLine:
-      "Developer focused on AI Engineering · Agents, Skills and SDD",
+      "First QA at Excellent Sistemas, responsible for setting up the quality area. I do manual and automated testing alongside the development team.",
+    roleLine: "QA Analyst · Playwright, Bruno and K6",
     highlights: [
-      "AI agents, skills, and SDD in development, with review and tests.",
-      "Databases, quality, and DevOps day to day.",
-      "Commitment and quick replies.",
+      "Manual, E2E, API, regression and load testing.",
+      "Test scenarios written from the business rules.",
+      "AI agents to create tests faster, always reviewed.",
     ],
     primaryCtaLabel: "View projects",
     secondaryCtaLabel: "Contact",
@@ -45,35 +44,43 @@ export const contentEn: PortfolioContent = {
     heading: "What sets me apart",
     items: [
       {
-        id: "ai-dev",
-        title: "Agents, skills, and SDD",
+        id: "quality",
+        title: "QA mindset",
         description:
-          "I build with AI agents and skills, following SDD, with review, tests, and engineering judgment on what the AI produces.",
+          "I start from the business rules, clear up doubts with the PO and also test situations beyond what was asked.",
       },
       {
         id: "databases",
         title: "Databases",
         description:
-          "Daily experience as a DBA: modeling, queries, and the integrity of the data an AI system consumes.",
+          "I started as a DBA and use that knowledge to check in the database that data was saved correctly.",
       },
       {
-        id: "quality",
-        title: "Quality",
+        id: "ai-dev",
+        title: "AI agents in testing",
         description:
-          "I work on engineering quality and testing. My published projects have automated tests with Vitest.",
+          "I work with Claude Code. The agent speeds up test creation, and deciding what holds up is still my call.",
       },
       {
         id: "devops",
-        title: "DevOps and automation",
+        title: "Tests in the pipeline",
         description:
-          "Routine automation and continuous delivery. Recorta34, for example, ships to Cloudflare through a CI/CD pipeline.",
+          "In my published projects, linting and tests run on GitHub Actions before deployment.",
       },
     ],
     work: {
       heading: "How I work",
       items: [
-        { title: "Commitment", description: "Clear goals and a view of what the company needs." },
-        { title: "Feedback", description: "I like feedback and being recognized for what I deliver." },
+        {
+          title: "Clear bug reports",
+          description:
+            "I reproduce the error and describe the behavior so the developer can fix it.",
+        },
+        {
+          title: "Close to the team",
+          description:
+            "Daily contact with developers, from understanding the problem to delivery.",
+        },
       ],
     },
   },
@@ -83,36 +90,29 @@ export const contentEn: PortfolioContent = {
       {
         id: "excellent",
         company: "Excellent Sistemas",
-        role: "DBA, focused on AI, quality, and DevOps",
-        location: "Curitiba, PR, Brazil",
+        role: "QA",
+        location: "Curitiba, PR, Brazil (remote)",
+        locationLabel: "Company headquarters",
         period: "Mar 2025 — present",
+        timeline: "DBA: Mar 2025 to May 2026 · QA: since May 2026",
         highlights: [
-          "One of the people responsible for introducing the SDD structure and AI-agent development at the company.",
-          "I create skills and prompts so agents spend fewer tokens, deliver without making things up, and cause less rework, speeding up delivery.",
-          "I help the team migrate legacy projects to more current versions. The most recent was a PHP system, from 5.6 to 8.3.36.",
-          "I support the development process with CI/CD, testing, and deployment, to ensure the product is delivered with quality.",
+          "Set up the QA area, starting with new projects and moving on to legacy ones.",
+          "Automate end-to-end flows with Playwright, including an API that queries credit data providers.",
+          "Maintain API scenarios in Bruno to check, on every code change, whether something that worked has broken.",
+          "Tested the migration of legacy systems, in PHP (5.6 to 8.3) and Delphi, with manual, automated and edge-case tests.",
+          "Run regression tests and load tests with K6.",
+          "Monitor production logs and check code quality through linting and test coverage reports.",
+          "Create skills for AI agents to generate test scripts, test cases and regression tests, and check requests, status codes and business rules before using them.",
         ],
       },
     ],
   },
   stack: {
     title: "Stack",
-    intro:
-      "What I use day to day.",
+    intro: "Tools and technologies I work with.",
     groups: stackGroupsEn,
   },
   projects: [
-    {
-      id: "inseminaai",
-      name: "InseminaAI",
-      summary:
-        "Record keeping and control of cattle inseminations, built for independent inseminators. In development.",
-      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PostgreSQL", "Vitest"],
-      status: "in-development",
-      url: "https://inseminaai.codenes.com.br",
-      repoUrl: "https://github.com/codenes-labs/inseminaai",
-      published: true,
-    },
     {
       id: "inhousebank",
       name: "InHouseBank",
@@ -122,12 +122,14 @@ export const contentEn: PortfolioContent = {
         "React",
         "TypeScript",
         "Vite",
+        "Vitest",
         "Tailwind CSS",
         "Neon (Postgres)",
         "JWT",
         "Cloudflare Workers",
-        "Vitest",
       ],
+      testing:
+        "Over 160 Vitest test files cover the rules for finances, savings boxes, calendar, login with TOTP and lockout, and CSV backup. On GitHub Actions, lint, tests with minimum coverage and the build run before deploy; the tests that use a database only run when switched on by hand.",
       status: "live",
       url: "https://inhousebank.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/in-house-bank-full",
@@ -142,14 +144,29 @@ export const contentEn: PortfolioContent = {
         "React",
         "TypeScript",
         "TanStack Start",
+        "Vitest",
         "Vite",
         "Tailwind CSS",
         "Cloudflare Workers",
-        "Vitest",
       ],
+      testing:
+        "8 Vitest and Testing Library test files cover photo adjustment, cropping and quality, print layout, PDF, steps and the app route. On GitHub Actions, lint, tests with coverage and the build run before deploy.",
       status: "live",
       url: "https://recorta34.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/recorta34",
+      published: true,
+    },
+    {
+      id: "inseminaai",
+      name: "InseminaAI",
+      summary:
+        "Record keeping and control of cattle inseminations, built for independent inseminators. In development.",
+      stack: ["React", "TypeScript", "Vite", "Vitest", "Tailwind CSS", "PostgreSQL"],
+      testing:
+        "35 Vitest test files cover the rules for inseminations, breeding cows, reports, CSV import, offline mode and login, plus the login and health API. On GitHub Actions, lint and tests with the required minimum coverage on the domain rules run before the build and deploy; the per-account database isolation test does not run in the pipeline.",
+      status: "in-development",
+      url: "https://inseminaai.codenes.com.br",
+      repoUrl: "https://github.com/codenes-labs/inseminaai",
       published: true,
     },
     {
@@ -166,12 +183,13 @@ export const contentEn: PortfolioContent = {
   projectsSection: {
     title: "Projects",
     intro:
-      "Projects with open source code in the Codenes organization on GitHub.",
+      "My own projects, open source, with automated tests you can check on GitHub.",
     stackLabel: "Technologies",
     siteLinkLabel: "View live",
     repoLinkLabel: "Code",
     inDevelopmentLabel: "In development",
     allReposLabel: "See all repositories",
+    testingLabel: "How it is tested",
   },
   certification: {
     title: "Education and certification",
@@ -216,7 +234,7 @@ export const contentEn: PortfolioContent = {
   contactSection: {
     title: "Contact",
     intro:
-      "Hiring for AI engineering or development? Get in touch.",
+      "Hiring for QA? Get in touch.",
     emailLabel: "Email",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
@@ -232,8 +250,8 @@ export const contentEn: PortfolioContent = {
     required: "required",
     optional: "optional",
     services: [
-      { id: "development", label: "Development" },
       { id: "quality", label: "Quality and testing" },
+      { id: "development", label: "Development" },
       { id: "infrastructure", label: "Infrastructure" },
       { id: "other", label: "Other" },
     ],

@@ -10,7 +10,7 @@ export const contentPt: PortfolioContent = {
   },
   person: {
     fullName: "Wesley Nunes",
-    role: "Engenheiro de IA",
+    role: "Analista de QA",
     location: "Brasil",
     photoPath: "/nunes.webp",
   },
@@ -30,13 +30,12 @@ export const contentPt: PortfolioContent = {
   hero: {
     eyebrow: "Portfólio",
     subtitle:
-      "Vim de banco de dados, qualidade e DevOps. Hoje levo essa base para a engenharia de IA: agentes, skills e SDD.",
-    roleLine:
-      "Desenvolvedor com foco em Engenharia de IA · Agentes, Skills e SDD",
+      "Primeiro QA da Excellent Sistemas, responsável pela implantação da área de qualidade. Faço testes manuais e automatizados junto com a equipe de desenvolvimento.",
+    roleLine: "Analista de QA · Playwright, Bruno e K6",
     highlights: [
-      "Agentes de IA, skills e SDD no desenvolvimento, com revisão e testes.",
-      "Banco de dados, qualidade e DevOps no dia a dia.",
-      "Comprometimento e resposta rápida.",
+      "Testes manuais, E2E, de API, regressão e carga.",
+      "Cenários escritos a partir da regra de negócio.",
+      "Agentes de IA para criar testes mais rápido, sempre com revisão.",
     ],
     primaryCtaLabel: "Ver projetos",
     secondaryCtaLabel: "Contato",
@@ -45,35 +44,43 @@ export const contentPt: PortfolioContent = {
     heading: "Meu diferencial",
     items: [
       {
-        id: "ai-dev",
-        title: "Agentes, skills e SDD",
+        id: "quality",
+        title: "Olhar de QA",
         description:
-          "Desenvolvo com agentes de IA e skills, seguindo SDD, com revisão, testes e critério de engenharia sobre o que a IA gera.",
+          "Parto da regra de negócio, tiro dúvidas com o PO e testo também situações além do que foi pedido.",
       },
       {
         id: "databases",
         title: "Banco de dados",
         description:
-          "Experiência diária como DBA: modelagem, consultas e a integridade dos dados que um sistema com IA consome.",
+          "Entrei como DBA e uso esse conhecimento para conferir no banco se os dados foram gravados corretamente.",
       },
       {
-        id: "quality",
-        title: "Qualidade",
+        id: "ai-dev",
+        title: "Agentes de IA nos testes",
         description:
-          "Atuo com qualidade de engenharia e testes. Meus projetos publicados têm testes automatizados com Vitest.",
+          "Trabalho com Claude Code. O agente acelera a criação dos testes, e a decisão do que vale continua sendo minha.",
       },
       {
         id: "devops",
-        title: "DevOps e automação",
+        title: "Testes no pipeline",
         description:
-          "Automação de rotinas e entrega contínua. O Recorta34, por exemplo, publica no Cloudflare por pipeline de CI/CD.",
+          "Nos meus projetos publicados, lint e testes rodam no GitHub Actions antes do deploy.",
       },
     ],
     work: {
       heading: "Como eu trabalho",
       items: [
-        { title: "Comprometimento", description: "Metas claras e visão do que a empresa precisa." },
-        { title: "Feedback", description: "Gosto de feedback e de ser reconhecido pelo que entrego." },
+        {
+          title: "Falha bem descrita",
+          description:
+            "Reproduzo o erro e descrevo o comportamento para o desenvolvedor corrigir.",
+        },
+        {
+          title: "Perto do time",
+          description:
+            "Contato diário com os desenvolvedores, do entendimento do problema até a entrega.",
+        },
       ],
     },
   },
@@ -83,36 +90,29 @@ export const contentPt: PortfolioContent = {
       {
         id: "excellent",
         company: "Excellent Sistemas",
-        role: "DBA, com foco em IA, qualidade e DevOps",
-        location: "Curitiba, PR",
+        role: "QA",
+        location: "Curitiba, PR (remoto)",
+        locationLabel: "Sede da empresa",
         period: "mar. 2025 — atual",
+        timeline: "DBA: mar. 2025 a mai. 2026 · QA: desde mai. 2026",
         highlights: [
-          "Um dos responsáveis por implantar a estrutura de SDD e o desenvolvimento com agentes de IA na empresa.",
-          "Crio skills e prompts para os agentes gastarem menos tokens, entregarem sem inventar e com menos retrabalho, ganhando velocidade na entrega.",
-          "Auxilio a equipe na migração de projetos legados para versões mais atuais. A mais recente foi a de um sistema PHP, do 5.6 para o 8.3.36.",
-          "Apoio o processo de desenvolvimento com CI/CD, testes e deploy, para garantir a entrega do produto com qualidade.",
+          "Implantei a área de QA, começando pelos projetos novos e avançando para os legados.",
+          "Automatizo fluxos de ponta a ponta com Playwright, incluindo uma API de consulta a fornecedores de crédito.",
+          "Mantenho cenários de API no Bruno para checar, a cada mudança no código, se algo que funcionava quebrou.",
+          "Testei a migração de sistemas legados, em PHP (5.6 para 8.3) e Delphi, com testes manuais, automatizados e de casos extremos.",
+          "Executo testes de regressão e testes de carga com K6.",
+          "Acompanho os logs de produção e verifico a qualidade do código por lint e relatórios de cobertura de testes.",
+          "Crio skills para os agentes de IA gerarem roteiros, casos de teste e testes de regressão, e confiro requisições, status codes e regra de negócio antes de usar.",
         ],
       },
     ],
   },
   stack: {
     title: "Stack",
-    intro:
-      "O que uso no dia a dia.",
+    intro: "Ferramentas e tecnologias com que trabalho.",
     groups: stackGroupsPt,
   },
   projects: [
-    {
-      id: "inseminaai",
-      name: "InseminaAI",
-      summary:
-        "Registro e controle de inseminações bovinas, feito para inseminadores autônomos. Em desenvolvimento.",
-      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "PostgreSQL", "Vitest"],
-      status: "in-development",
-      url: "https://inseminaai.codenes.com.br",
-      repoUrl: "https://github.com/codenes-labs/inseminaai",
-      published: true,
-    },
     {
       id: "inhousebank",
       name: "InHouseBank",
@@ -122,12 +122,14 @@ export const contentPt: PortfolioContent = {
         "React",
         "TypeScript",
         "Vite",
+        "Vitest",
         "Tailwind CSS",
         "Neon (Postgres)",
         "JWT",
         "Cloudflare Workers",
-        "Vitest",
       ],
+      testing:
+        "Mais de 160 arquivos de teste com Vitest cobrem as regras de finanças, caixinhas, calendário, login com TOTP e bloqueio, e backup em CSV. No GitHub Actions rodam lint, testes com cobertura mínima e build antes do deploy; os testes com banco de dados só rodam quando ativados à mão.",
       status: "live",
       url: "https://inhousebank.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/in-house-bank-full",
@@ -142,14 +144,29 @@ export const contentPt: PortfolioContent = {
         "React",
         "TypeScript",
         "TanStack Start",
+        "Vitest",
         "Vite",
         "Tailwind CSS",
         "Cloudflare Workers",
-        "Vitest",
       ],
+      testing:
+        "8 arquivos de teste com Vitest e Testing Library cobrem ajuste, recorte e qualidade da foto, layout de impressão, PDF, etapas e rota do app. No GitHub Actions rodam lint, testes com cobertura e build antes do deploy.",
       status: "live",
       url: "https://recorta34.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/recorta34",
+      published: true,
+    },
+    {
+      id: "inseminaai",
+      name: "InseminaAI",
+      summary:
+        "Registro e controle de inseminações bovinas, feito para inseminadores autônomos. Em desenvolvimento.",
+      stack: ["React", "TypeScript", "Vite", "Vitest", "Tailwind CSS", "PostgreSQL"],
+      testing:
+        "35 arquivos de teste com Vitest cobrem as regras de inseminações, matrizes, relatórios, importação de CSV, modo offline e login, mais a API de login e de saúde. No GitHub Actions rodam lint e testes com cobertura mínima exigida nas regras de domínio antes do build e do deploy; o teste de isolamento por cadastro no banco não roda no pipeline.",
+      status: "in-development",
+      url: "https://inseminaai.codenes.com.br",
+      repoUrl: "https://github.com/codenes-labs/inseminaai",
       published: true,
     },
     {
@@ -166,12 +183,13 @@ export const contentPt: PortfolioContent = {
   projectsSection: {
     title: "Projetos",
     intro:
-      "Projetos com código aberto na organização Codenes no GitHub.",
+      "Projetos meus, com código aberto e testes automatizados que você pode conferir no GitHub.",
     stackLabel: "Tecnologias",
     siteLinkLabel: "Ver online",
     repoLinkLabel: "Código",
     inDevelopmentLabel: "Em desenvolvimento",
     allReposLabel: "Ver todos os repositórios",
+    testingLabel: "Como é testado",
   },
   certification: {
     title: "Formação e certificação",
@@ -216,7 +234,7 @@ export const contentPt: PortfolioContent = {
   contactSection: {
     title: "Contato",
     intro:
-      "Está contratando para engenharia de IA ou desenvolvimento? Fale comigo.",
+      "Está contratando para QA? Fale comigo.",
     emailLabel: "E-mail",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
@@ -232,8 +250,8 @@ export const contentPt: PortfolioContent = {
     required: "obrigatório",
     optional: "opcional",
     services: [
-      { id: "development", label: "Desenvolvimento" },
       { id: "quality", label: "Qualidade e testes" },
+      { id: "development", label: "Desenvolvimento" },
       { id: "infrastructure", label: "Infraestrutura" },
       { id: "other", label: "Outros" },
     ],

@@ -9,7 +9,7 @@ const SALES_TERMS =
 const INVENTED_LEVELS =
   /\b(avançado|intermediário|iniciante|expert|advanced|intermediate|beginner|\d+\s*%|\d+\s*anos? de experiência|\d+\+? years)\b/i;
 
-describe("AI engineer portfolio copy", () => {
+describe("QA analyst portfolio copy", () => {
   for (const [locale, content] of [
     ["pt", contentPt],
     ["en", contentEn],

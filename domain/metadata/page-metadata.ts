@@ -21,11 +21,11 @@ const titles: Record<Locale, Record<PageKey, string>> = {
 const descriptions: Record<Locale, Record<PageKey, string>> = {
   pt: {
     home:
-      "Portfólio de Wesley Nunes, Engenheiro de IA. Banco de dados, qualidade, DevOps e desenvolvimento com IA, com projetos no ar.",
+      "Portfólio de Wesley Nunes, Analista de QA. Testes manuais, automação E2E com Playwright, testes de API e de carga.",
   },
   en: {
     home:
-      "Portfolio of Wesley Nunes, AI Engineer. Databases, quality, DevOps, and AI-assisted development, with live projects.",
+      "Portfolio of Wesley Nunes, QA Analyst. Manual testing, E2E automation with Playwright, API and load testing.",
   },
 };
 
