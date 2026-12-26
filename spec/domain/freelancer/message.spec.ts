@@ -111,7 +111,7 @@ describe("freelancer validation", () => {
   });
 
   it("has the same four services in pt and en", () => {
-    const ids = ["development", "quality", "infrastructure", "other"];
+    const ids = ["quality", "development", "infrastructure", "other"];
     expect(contentPt.freelancer.services.map((s) => s.id)).toEqual(ids);
     expect(contentEn.freelancer.services.map((s) => s.id)).toEqual(ids);
   });

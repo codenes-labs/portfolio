@@ -34,7 +34,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
   const descriptionRef = useRef<HTMLTextAreaElement>(null);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
-  const [service, setService] = useState<FreelancerServiceId>("development");
+  const [service, setService] = useState<FreelancerServiceId>("quality");
   const [description, setDescription] = useState("");
   const [errors, setErrors] = useState<FreelancerErrors>({});
 
