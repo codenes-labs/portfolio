@@ -1,9 +1,7 @@
 export const sectionIds = {
   home: "inicio",
   experience: "experience",
-  stack: "stack",
   projects: "projects",
-  certification: "certification",
   contact: "contact",
 } as const;
 

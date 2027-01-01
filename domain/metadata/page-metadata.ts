@@ -14,8 +14,8 @@ export type PageMetadataSpec = {
 };
 
 const titles: Record<Locale, Record<PageKey, string>> = {
-  pt: { home: "Wesley Nunes — Portfólio · Codenes" },
-  en: { home: "Wesley Nunes — Portfolio · Codenes" },
+  pt: { home: "Wesley Nunes | Portfólio" },
+  en: { home: "Wesley Nunes | Portfolio" },
 };
 
 const descriptions: Record<Locale, Record<PageKey, string>> = {

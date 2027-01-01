@@ -30,7 +30,7 @@ describe("Freelancer dialog", () => {
     expect(html).toContain("<select");
     expect(html.match(/<option /g)).toHaveLength(4);
     expect(html).toContain("<textarea");
-    expect(html).toContain(`>${copy.closeLabel}</button>`);
+    expect(html).toContain(`aria-label="${copy.closeLabel}"`);
     expect(html).toContain(`>${copy.submitLabel}</button>`);
   });
 

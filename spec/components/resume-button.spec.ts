@@ -10,7 +10,6 @@ const render = (content: typeof contentPt) =>
   renderToStaticMarkup(
     createElement(ResumeButton, {
       resume: content.resume,
-      tone: "default",
       opensInNewTab: content.ui.opensInNewTab,
     }),
   );

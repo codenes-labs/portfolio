@@ -2,14 +2,15 @@ import { notFound } from "next/navigation";
 
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Certification } from "@/components/sections/Certification";
+import { ScrollPaging } from "@/components/layout/ScrollPaging";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
-import { Stack } from "@/components/sections/Stack";
+import { findResume } from "@/delivery/next/find-resume";
 import { getPortfolioContent } from "@/domain/content/get-portfolio-content";
 import { isLocale } from "@/domain/i18n/locale";
+import { sectionIds } from "@/domain/navigation/sections";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -19,25 +20,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   }
 
   const content = getPortfolioContent(locale);
+  const resumeHref = findResume(content.resume.fileName)?.href ?? null;
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-      >
+      <a className="pular" href={`#${sectionIds.experience}`}>
         {content.ui.skipToContent}
       </a>
-      <Header locale={locale} content={content} />
+      <Header locale={locale} content={content} resumeHref={resumeHref} />
       <main id="main">
         <Hero content={content} />
         <Experience content={content} />
-        <Stack content={content} />
         <Projects content={content} />
-        <Certification content={content} />
         <Contact content={content} />
       </main>
       <Footer content={content} />
+      <ScrollPaging />
     </>
   );
 }

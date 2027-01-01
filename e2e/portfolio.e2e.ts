@@ -8,16 +8,8 @@ const locales = [
   { locale: "en", content: contentEn },
 ] as const;
 
-const menuButton = (page: Page) => page.locator('button[aria-controls="mobile-nav"]');
+const menuButton = (page: Page) => page.locator('button#menu');
 
-/** No celular, o idioma fica dentro do menu: abre o menu quando ele existe. */
-async function openMenuIfMobile(page: Page) {
-  const button = menuButton(page);
-  if (await button.isVisible()) {
-    await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true");
-  }
-}
 
 test.describe("Navegação e preferências", () => {
   test("a raiz / leva para /pt", async ({ page }) => {
@@ -32,7 +24,6 @@ test.describe("Navegação e preferências", () => {
     const before = await page.evaluate(() => Math.round(window.scrollY));
     expect(before).toBeGreaterThan(500);
 
-    await openMenuIfMobile(page);
     await page.locator('a[hreflang="en"]:visible').click();
     await page.waitForURL(/\/en\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", /^en/);
@@ -40,7 +31,6 @@ test.describe("Navegação e preferências", () => {
       .poll(() => page.evaluate(() => window.scrollY))
       .toBeGreaterThan(before * 0.5);
 
-    await openMenuIfMobile(page);
     await page.locator('a[hreflang="pt"]:visible').click();
     await page.waitForURL(/\/pt\/?$/);
     await expect
@@ -69,7 +59,7 @@ test.describe("Navegação e preferências", () => {
     test.skip(info.project.name !== "celular-375", "menu só existe no celular");
     await page.goto("/pt");
     const button = menuButton(page);
-    const nav = page.locator("#mobile-nav");
+    const nav = page.locator("#menu-principal");
 
     await expect(nav).toBeHidden();
     await button.click();
@@ -172,8 +162,8 @@ test.describe("Privacidade e layout", () => {
     test(`/${locale} não rola na horizontal e mostra os destaques da Experiência`, async ({ page }) => {
       await page.goto(`/${locale}`);
       const { content } = locales.find((l) => l.locale === locale)!;
-      const highlights = content.experience.items[0].highlights;
-      expect(highlights).toHaveLength(7);
+      const highlights = content.experience.doItems;
+      expect(highlights).toHaveLength(5);
       for (const text of highlights) {
         await expect(page.locator("#experience")).toContainText(text);
       }
@@ -183,4 +173,37 @@ test.describe("Privacidade e layout", () => {
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
+});
+
+test.describe("Experiência em detalhes e projetos", () => {
+  test("a experiência em detalhes abre em outra tela e fecha com Voltar, Esc e o voltar do navegador", async ({ page }) => {
+    await page.goto("/pt");
+    const dialog = page.locator("dialog.cheia");
+    const open = page.getByRole("link", { name: contentPt.experience.detailsLabel });
+
+    await open.click();
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/#detalhes$/);
+    await dialog.getByRole("button", { name: contentPt.experience.details.backLabel }).click();
+    await expect(dialog).toBeHidden();
+
+    await open.click();
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    await open.click();
+    await expect(dialog).toBeVisible();
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("FilaFlow e Hello Vitrine mostram Em desenvolvimento e não têm botão de abrir", async ({ page }) => {
+    await page.goto("/pt");
+    for (const id of ["filaflow", "hellovitrine"]) {
+      const panel = page.locator(`#p-${id}`);
+      await expect(panel).toContainText(contentPt.projectsSection.inDevelopmentLabel);
+      await expect(panel.locator("a.lk")).toHaveCount(0);
+    }
+  });
 });

@@ -7,13 +7,15 @@ import {
 } from "@/domain/content/get-portfolio-content";
 
 describe("published projects", () => {
-  it("shows the three live projects and FilaFlow", () => {
+  it("lists the six projects in order", () => {
     expect(hasVisibleProjects(contentPt)).toBe(true);
     expect(getPublishedProjects(contentPt).map((p) => p.name)).toEqual([
       "InHouseBank",
       "Recorta34",
-      "InseminaAI",
       "FilaFlow",
+      "InseminaAI",
+      "Hello Vitrine",
+      "Codenes",
     ]);
   });
 

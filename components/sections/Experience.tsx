@@ -1,97 +1,106 @@
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { DetailsDialog } from "@/components/sections/DetailsDialog";
+import { ExternalLinkNote } from "@/components/ui/ExternalLinkNote";
 import type { PortfolioContent } from "@/content/types";
 import { sectionIds } from "@/domain/navigation/sections";
 
-const differentiatorIcon: Record<string, IconName> = {
-  databases: "database",
-  quality: "quality",
-  devops: "devops",
-  "ai-dev": "sparkles",
-};
-
 export function Experience({ content }: { content: PortfolioContent }) {
-  const { experience, differentiators, nav } = content;
-  const headingId = "experience-title";
+  const { experience: exp, stack, ui } = content;
 
   return (
-    <section
-      id={sectionIds.experience}
-      aria-labelledby={headingId}
-      className="py-16 md:py-24"
-    >
-      <div className="container-site">
-        <SectionHeading
-          id={headingId}
-          index="01"
-          label={nav.experience}
-          title={experience.heading}
-        />
-        <ol className="space-y-4">
-          {experience.items.map((item) => (
-            <li
-              key={item.id}
-              className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]"
-            >
-              <h3 className="text-lg font-bold">{item.role}</h3>
-              <p className="text-muted-foreground">{item.company}</p>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">
-                {item.period} · {item.locationLabel}: {item.location}
-              </p>
-              {item.timeline ? (
-                <p className="mt-1 font-mono text-xs text-muted-foreground">
-                  {item.timeline}
-                </p>
-              ) : null}
-              <ul className="mt-4 space-y-2">
-                {item.highlights.map((line) => (
-                  <li key={line} className="flex gap-2.5 text-sm">
-                    <span className="mt-0.5 shrink-0 text-label">
-                      <Icon name="check" className="size-4" />
-                    </span>
-                    {line}
-                  </li>
+    <section className="exp" id={sectionIds.experience}>
+      <div className="l">
+        <h2>{exp.heading}</h2>
+        <div className="onde">
+          <strong>{exp.company}</strong>
+          <span>{exp.location}</span>
+          <DetailsDialog
+            openLabel={exp.detailsLabel}
+            heading={exp.details.heading}
+            backLabel={exp.details.backLabel}
+          >
+            <dl className="feitos">
+              {exp.details.items.map((item) => (
+                <div key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="tec">
+              <h3>{exp.details.techHeading}</h3>
+              <dl className="linhas">
+                {stack.groups.map((group) => (
+                  <div key={group.id}>
+                    <dt>{group.label}</dt>
+                    <dd>
+                      {group.items.map((item, index) => (
+                        <span key={item.label}>
+                          {item.label}
+                          {index < group.items.length - 1 ? "," : ""}{" "}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
+            </div>
+          </DetailsDialog>
+        </div>
+        <ol className="tempo">
+          {exp.timeline.map((step) => (
+            <li
+              key={step.role}
+              style={{ "--n": step.weight } as React.CSSProperties}
+            >
+              <b>{step.role}</b>
+              <span>{step.period}</span>
             </li>
           ))}
         </ol>
-
-        <h3 className="mt-14 mb-6 text-lg font-bold md:text-xl">
-          {differentiators.heading}
-        </h3>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-          {differentiators.items.map((item) => (
-            <li
-              key={item.id}
-              className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]"
-            >
-              <span className="text-label">
-                <Icon name={differentiatorIcon[item.id] ?? "sparkles"} className="size-6" />
-              </span>
-              <h4 className="mt-3 text-lg font-bold">{item.title}</h4>
-              <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="mt-14 mb-6 text-lg font-bold md:text-xl">
-          {differentiators.work.heading}
-        </h3>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-5 sm:grid-cols-2">
-          {differentiators.work.items.map((item) => (
-            <li
-              key={item.title}
-              className="rounded-card border border-border bg-card p-5 shadow-[var(--shadow-card)]"
-            >
-              <span className="text-label">
-                <Icon name="check" className="size-6" />
-              </span>
-              <h4 className="mt-3 text-lg font-bold">{item.title}</h4>
-              <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="tres">
+          <div>
+            <h3>{exp.doHeading}</h3>
+            <ul>
+              {exp.doItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>{exp.toolsHeading}</h3>
+            <dl className="fe">
+              {exp.tools.map((tool) => (
+                <div key={tool.label}>
+                  <dt>{tool.label}</dt>
+                  <dd>{tool.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="fo">
+            <h3>{exp.educationHeading}</h3>
+            {exp.education.map((item) => (
+              <div key={item.title}>
+                <p>
+                  <b>{item.title}</b>
+                  <br />
+                  {item.detail}
+                </p>
+                {item.link ? (
+                  <a
+                    className="lk"
+                    href={item.link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.link.label}
+                    <ExternalLinkNote text={ui.opensInNewTab} />
+                  </a>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

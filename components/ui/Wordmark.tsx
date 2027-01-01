@@ -1,12 +1,9 @@
-export function Wordmark({ name, className = "" }: { name: string; className?: string }) {
+/** "Nunes" plus the orange square. Put it inside a link or element with the `marca` class. */
+export function Wordmark({ name }: { name: string }) {
   return (
-    <span
-      className={`font-display text-xl font-extrabold tracking-tight ${className}`}
-    >
+    <>
       {name}
-      <span className="text-brand-dot" aria-hidden="true">
-        .
-      </span>
-    </span>
+      <i aria-hidden="true" />
+    </>
   );
 }

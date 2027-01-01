@@ -3,7 +3,7 @@ export type PersonInfo = {
   /** Target role shown in the hero, e.g. "Analista de QA". */
   role: string;
   location: string;
-  /** Path under `public/`, or null to show monogram. Only set after the owner approves a photo. */
+  /** Path under `public/`, or null to show no portrait. Only set after the owner approves a photo. */
   photoPath: string | null;
 };
 
@@ -18,64 +18,53 @@ export type ContactInfo = {
 
 export type NavContent = {
   experience: string;
-  stack: string;
   projects: string;
-  certification: string;
   contact: string;
 };
 
 export type HeroContent = {
-  eyebrow: string;
-  subtitle: string;
-  /** Role line under the subtitle, e.g. "Analista de QA · Playwright, Bruno e K6". */
-  roleLine: string;
-  /** Three short lines about skills and posture, shown under the subtitle. */
-  highlights: string[];
+  /** One sentence under the role. */
+  lead: string;
   primaryCtaLabel: string;
-  secondaryCtaLabel: string;
 };
 
-export type Differentiator = {
-  id: string;
-  title: string;
-  description: string;
-};
-
-export type WorkStyleContent = {
-  heading: string;
-  items: { title: string; description: string }[];
-};
-
-export type DifferentiatorsContent = {
-  heading: string;
-  items: Differentiator[];
-  work: WorkStyleContent;
-};
-
-export type ExperienceItem = {
-  id: string;
-  company: string;
+/** One bar of the DBA → QA line. `weight` is the relative width (months). */
+export type TimelineStep = {
   role: string;
-  /** Where the company is based (not where the owner lives). */
-  location: string;
-  /** Label shown before `location`, e.g. "Sede da empresa". */
-  locationLabel: string;
   period: string;
-  /** Short role history, e.g. "DBA: mar. 2025 a mai. 2026 · QA: desde mai. 2026". */
-  timeline?: string;
-  highlights: string[];
+  weight: number;
 };
 
-/** Course, school and period. No status words (completed, studying, paused). */
+export type ToolRow = { label: string; value: string };
+
+export type DetailItem = { title: string; text: string };
+
 export type EducationItem = {
-  institution: string;
-  course: string;
-  period: string;
+  title: string;
+  /** Institution and period. No status words (completed, studying, paused). */
+  detail: string;
+  link?: { label: string; url: string };
 };
 
 export type ExperienceContent = {
   heading: string;
-  items: ExperienceItem[];
+  company: string;
+  /** Where the company is based (not where the owner lives). */
+  location: string;
+  detailsLabel: string;
+  timeline: TimelineStep[];
+  doHeading: string;
+  doItems: string[];
+  toolsHeading: string;
+  tools: ToolRow[];
+  educationHeading: string;
+  education: EducationItem[];
+  details: {
+    heading: string;
+    backLabel: string;
+    items: DetailItem[];
+    techHeading: string;
+  };
 };
 
 /** `null` iconSlug means no icon. No proficiency level is ever declared. */
@@ -93,8 +82,6 @@ export type SkillGroup = {
 };
 
 export type StackContent = {
-  title: string;
-  intro: string;
   groups: SkillGroup[];
 };
 
@@ -103,13 +90,15 @@ export type ProjectStatus = "live" | "in-development";
 export type ProjectItem = {
   id: string;
   name: string;
+  /** Path under `public/`. */
+  image: string;
   summary: string;
+  /** Short line such as "8 arquivos de teste". */
+  testFiles: string;
   /** Technologies confirmed in the project repository. */
   stack: string[];
-  /** How the project is tested, checked in its public repository. Left out when there is no public repository. */
-  testing?: string;
   status: ProjectStatus;
-  /** Live site; null while in development. */
+  /** Live site; null while it is not ready to open. */
   url: string | null;
   repoUrl: string | null;
   published: boolean;
@@ -117,45 +106,23 @@ export type ProjectItem = {
 
 export type ProjectsSectionContent = {
   title: string;
-  intro: string;
-  stackLabel: string;
-  siteLinkLabel: string;
-  repoLinkLabel: string;
+  /** `{name}` is replaced by the project name. */
+  imageAlt: string;
+  openLabel: string;
+  openAria: string;
+  codeLabel: string;
+  codeAria: string;
   inDevelopmentLabel: string;
-  allReposLabel: string;
-  /** Label for the `testing` line, e.g. "Como é testado". */
-  testingLabel: string;
-};
-
-export type CertificationContent = {
-  title: string;
-  /** Exact name as printed on the certificate. */
-  name: string;
-  program: string;
-  issuer: string;
-  partners: string;
-  workload: string;
-  period: string;
-  issuedAt: string;
-  /** Public verification page of the certificate (the PDF itself is not published). */
-  certificateUrl: string;
-  viewCertificateLabel: string;
-  modulesHeading: string;
-  modules: string[];
-  educationHeading: string;
-  education: EducationItem[];
-  labels: {
-    issuer: string;
-    workload: string;
-    period: string;
-    issuedAt: string;
-  };
+  pauseLabel: string;
+  continueLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  /** "{n} de {total}" */
+  counter: string;
 };
 
 export type ContactSectionContent = {
   title: string;
-  intro: string;
-  emailLabel: string;
   linkedinLabel: string;
   githubLabel: string;
 };
@@ -169,14 +136,12 @@ export type UiLabels = {
   switchToDark: string;
   switchToLight: string;
   languageLabel: string;
+  homeLabel: string;
+  backHomeLabel: string;
   copyEmail: string;
   emailCopied: string;
   opensInNewTab: string;
-  statusLive: string;
-  comingSoon: string;
-  openProject: string;
   portraitAlt: string;
-  contactCta: string;
 };
 
 /** The button only renders when `fileName` exists in `public/` at build time. */
@@ -187,21 +152,22 @@ export type ResumeContent = {
 };
 
 export type SiteBrand = {
+  /** Wordmark of the portfolio ("Nunes."). */
   name: string;
   domain: string;
   portfolioSiteUrl: string;
 };
 
 export type FooterContent = {
-  brandBlurb: string;
   /** Text before the heart, e.g. "Feito com". */
   madeWith: string;
-  /** Screen reader text for the heart symbol, e.g. "amor". */
+  /** Screen reader text for the heart symbol. */
   heartLabel: string;
-  /** Text after the heart, e.g. "e muito café". */
-  madeWithTail: string;
-  navHeading: string;
-  connectHeading: string;
+  /** Text between the heart and the link, e.g. "por". */
+  madeBy: string;
+  /** Who made the site (link text). */
+  makerName: string;
+  makerUrl: string;
   copyright: string;
 };
 
@@ -211,12 +177,10 @@ export type PortfolioContent = {
   contact: ContactInfo;
   nav: NavContent;
   hero: HeroContent;
-  differentiators: DifferentiatorsContent;
   experience: ExperienceContent;
   stack: StackContent;
   projects: ProjectItem[];
   projectsSection: ProjectsSectionContent;
-  certification: CertificationContent;
   resume: ResumeContent;
   contactSection: ContactSectionContent;
   freelancer: FreelancerContent;

@@ -2,8 +2,6 @@
 
 import { useState } from "react";
 
-import { Icon } from "@/components/ui/Icon";
-
 type CopyEmailProps = {
   email: string;
   copyLabel: string;
@@ -12,34 +10,28 @@ type CopyEmailProps = {
 
 export function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailProps) {
   const [copied, setCopied] = useState(false);
+  const [local, domain] = email.split("@");
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch {
       /* clipboard blocked: the mailto link still works */
     }
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <a
-        href={`mailto:${email}`}
-        className="font-mono text-lg break-all underline-offset-4 hover:underline md:text-2xl"
-      >
-        {email}
+    <div className="mail">
+      <a href={`mailto:${email}`}>
+        {local}
+        <wbr />@{domain}
       </a>
-      <button
-        type="button"
-        onClick={copy}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold hover:bg-muted"
-      >
-        <Icon name={copied ? "check" : "copy"} className="size-4" />
-        {copyLabel}
+      <button type="button" className="bt" onClick={copy}>
+        {copied ? copiedLabel : copyLabel}
       </button>
-      <span role="status" aria-live="polite" className="text-sm text-label">
+      <span role="status" className="sr">
         {copied ? copiedLabel : ""}
       </span>
     </div>

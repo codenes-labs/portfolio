@@ -22,7 +22,7 @@ export function buildOrganizationJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: content.brand.name,
+    name: codenesBrand.name,
     url: organizationUrl(),
     ...(content.contact.email ? { email: content.contact.email } : {}),
     sameAs,

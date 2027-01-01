@@ -1,10 +1,10 @@
-import { codenesBrand } from "@/content/brand-constants";
+import { codenesBrand, portfolioBrand } from "@/content/brand-constants";
 import { stackGroupsPt } from "@/content/stack-skills";
 import type { PortfolioContent } from "@/content/types";
 
 export const contentPt: PortfolioContent = {
   brand: {
-    name: codenesBrand.name,
+    name: portfolioBrand.name,
     domain: codenesBrand.domain,
     portfolioSiteUrl: codenesBrand.portfolioSiteUrl,
   },
@@ -22,114 +22,98 @@ export const contentPt: PortfolioContent = {
   },
   nav: {
     experience: "Experiência",
-    stack: "Stack",
     projects: "Projetos",
-    certification: "Formação",
     contact: "Contato",
   },
   hero: {
-    eyebrow: "Portfólio",
-    subtitle:
-      "Primeiro QA da Excellent Sistemas, responsável pela implantação da área de qualidade. Faço testes manuais e automatizados junto com a equipe de desenvolvimento.",
-    roleLine: "Analista de QA · Playwright, Bruno e K6",
-    highlights: [
-      "Testes manuais, E2E, de API, regressão e carga.",
-      "Cenários escritos a partir da regra de negócio.",
-      "Agentes de IA para criar testes mais rápido, sempre com revisão.",
-    ],
+    lead: "Primeiro QA da Excellent Sistemas, responsável pela implantação da área de qualidade.",
     primaryCtaLabel: "Ver projetos",
-    secondaryCtaLabel: "Contato",
   },
-  differentiators: {
-    heading: "Meu diferencial",
-    items: [
+  experience: {
+    heading: "De DBA a primeiro QA da empresa.",
+    company: "Excellent Sistemas",
+    location: "Curitiba, PR (remoto)",
+    detailsLabel: "Ver a experiência em detalhes",
+    timeline: [
+      { role: "DBA", period: "mar. 2025 a mai. 2026", weight: 14 },
+      { role: "QA", period: "desde mai. 2026", weight: 8 },
+    ],
+    doHeading: "O que faço",
+    doItems: [
+      "Testes manuais e de ponta a ponta com Playwright",
+      "Testes de API com Bruno",
+      "Testes de regressão e de carga com K6",
+      "Migração de sistemas em PHP e Delphi",
+      "Skills para agentes de IA criarem casos de teste",
+    ],
+    toolsHeading: "Ferramentas",
+    tools: [
+      { label: "Testes", value: "Playwright, Bruno, K6, Vitest" },
+      { label: "Dados", value: "SQL Server, PostgreSQL, MySQL, Firebird" },
+      { label: "DevOps", value: "Docker, Kubernetes, GCP, GitHub Actions" },
+      { label: "IA", value: "Claude Code, agentes e skills" },
+    ],
+    educationHeading: "Formação",
+    education: [
       {
-        id: "quality",
-        title: "Olhar de QA",
-        description:
-          "Parto da regra de negócio, tiro dúvidas com o PO e testo também situações além do que foi pedido.",
+        title: "Engenharia de Software/FullCycle",
+        detail: "Geração Tech 4.0, IEL Ceará. 96h/aula, nov/2026.",
+        link: {
+          label: "Ver certificado",
+          url: "https://certificados.digitalcollege.com.br/certificate/GT-FORM-2026-0216",
+        },
       },
       {
-        id: "databases",
-        title: "Banco de dados",
-        description:
-          "Entrei como DBA e uso esse conhecimento para conferir no banco se os dados foram gravados corretamente.",
-      },
-      {
-        id: "ai-dev",
-        title: "Agentes de IA nos testes",
-        description:
-          "Trabalho com Claude Code. O agente acelera a criação dos testes, e a decisão do que vale continua sendo minha.",
-      },
-      {
-        id: "devops",
-        title: "Testes no pipeline",
-        description:
-          "Nos meus projetos publicados, lint e testes rodam no GitHub Actions antes do deploy.",
+        title: "Análise e Desenvolvimento de Sistemas",
+        detail: "UNIASSELVI. Início em jul/2024 (incompleto).",
       },
     ],
-    work: {
-      heading: "Como eu trabalho",
+    details: {
+      heading: "A experiência em detalhes",
+      backLabel: "Voltar",
+      techHeading: "Todas as tecnologias",
       items: [
         {
-          title: "Falha bem descrita",
-          description:
-            "Reproduzo o erro e descrevo o comportamento para o desenvolvedor corrigir.",
+          title: "Área de QA do zero",
+          text: "Implantei a área de QA, começando pelos projetos novos e avançando para os legados.",
         },
         {
-          title: "Perto do time",
-          description:
-            "Contato diário com os desenvolvedores, do entendimento do problema até a entrega.",
+          title: "Ponta a ponta com Playwright",
+          text: "Automatizo fluxos de ponta a ponta, incluindo uma API de consulta a fornecedores de crédito.",
+        },
+        {
+          title: "API com Bruno",
+          text: "Mantenho cenários de API para checar, a cada mudança no código, se algo que funcionava quebrou.",
+        },
+        {
+          title: "Migração de legados",
+          text: "Testei a migração de sistemas em PHP (5.6 para 8.3) e Delphi, com testes manuais, automatizados e de casos extremos.",
+        },
+        {
+          title: "Regressão e carga",
+          text: "Executo testes de regressão e testes de carga com K6.",
+        },
+        {
+          title: "Produção e código",
+          text: "Acompanho os logs de produção e verifico a qualidade do código por lint e relatórios de cobertura de testes.",
+        },
+        {
+          title: "Skills para agentes de IA",
+          text: "Crio skills para os agentes gerarem roteiros, casos de teste e testes de regressão, e confiro requisições, status codes e regra de negócio antes de usar.",
         },
       ],
     },
   },
-  experience: {
-    heading: "Experiência",
-    items: [
-      {
-        id: "excellent",
-        company: "Excellent Sistemas",
-        role: "QA",
-        location: "Curitiba, PR (remoto)",
-        locationLabel: "Sede da empresa",
-        period: "mar. 2025 — atual",
-        timeline: "DBA: mar. 2025 a mai. 2026 · QA: desde mai. 2026",
-        highlights: [
-          "Implantei a área de QA, começando pelos projetos novos e avançando para os legados.",
-          "Automatizo fluxos de ponta a ponta com Playwright, incluindo uma API de consulta a fornecedores de crédito.",
-          "Mantenho cenários de API no Bruno para checar, a cada mudança no código, se algo que funcionava quebrou.",
-          "Testei a migração de sistemas legados, em PHP (5.6 para 8.3) e Delphi, com testes manuais, automatizados e de casos extremos.",
-          "Executo testes de regressão e testes de carga com K6.",
-          "Acompanho os logs de produção e verifico a qualidade do código por lint e relatórios de cobertura de testes.",
-          "Crio skills para os agentes de IA gerarem roteiros, casos de teste e testes de regressão, e confiro requisições, status codes e regra de negócio antes de usar.",
-        ],
-      },
-    ],
-  },
-  stack: {
-    title: "Stack",
-    intro: "Ferramentas e tecnologias com que trabalho.",
-    groups: stackGroupsPt,
-  },
+  stack: { groups: stackGroupsPt },
   projects: [
     {
       id: "inhousebank",
       name: "InHouseBank",
+      image: "/projetos/t_inhousebank.webp",
       summary:
-        "Controle financeiro pessoal: o salário é dividido em caixinhas e há empréstimos entre caixinhas, com juros que voltam para a própria caixinha. Não é banco nem meio de pagamento.",
-      stack: [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Vitest",
-        "Tailwind CSS",
-        "Neon (Postgres)",
-        "JWT",
-        "Cloudflare Workers",
-      ],
-      testing:
-        "Mais de 160 arquivos de teste com Vitest cobrem as regras de finanças, caixinhas, calendário, login com TOTP e bloqueio, e backup em CSV. No GitHub Actions rodam lint, testes com cobertura mínima e build antes do deploy; os testes com banco de dados só rodam quando ativados à mão.",
+        "Controle financeiro pessoal: o salário é dividido em caixinhas, e uma pode emprestar para a outra.",
+      testFiles: "Mais de 160 arquivos de teste",
+      stack: ["React", "TypeScript", "Postgres", "Cloudflare Workers"],
       status: "live",
       url: "https://inhousebank.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/in-house-bank-full",
@@ -138,93 +122,88 @@ export const contentPt: PortfolioContent = {
     {
       id: "recorta34",
       name: "Recorta34",
+      image: "/projetos/t_recorta34.webp",
       summary:
         "Foto 3x4 pronta para imprimir, direto no navegador: a imagem não sai do aparelho.",
-      stack: [
-        "React",
-        "TypeScript",
-        "TanStack Start",
-        "Vitest",
-        "Vite",
-        "Tailwind CSS",
-        "Cloudflare Workers",
-      ],
-      testing:
-        "8 arquivos de teste com Vitest e Testing Library cobrem ajuste, recorte e qualidade da foto, layout de impressão, PDF, etapas e rota do app. No GitHub Actions rodam lint, testes com cobertura e build antes do deploy.",
+      testFiles: "8 arquivos de teste",
+      stack: ["React", "TypeScript", "TanStack Start", "Cloudflare Workers"],
       status: "live",
       url: "https://recorta34.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/recorta34",
       published: true,
     },
     {
+      id: "filaflow",
+      name: "FilaFlow",
+      image: "/projetos/t_filaflow.webp",
+      summary:
+        "Fila pessoal de demandas organizada por prioridade, com projetos e timer Pomodoro.",
+      testFiles: "27 arquivos de teste",
+      stack: ["React", "TypeScript", "Hono", "PostgreSQL"],
+      status: "in-development",
+      url: null,
+      repoUrl: null,
+      published: true,
+    },
+    {
       id: "inseminaai",
       name: "InseminaAI",
+      image: "/projetos/t_inseminaai.webp",
       summary:
-        "Registro e controle de inseminações bovinas, feito para inseminadores autônomos. Em desenvolvimento.",
-      stack: ["React", "TypeScript", "Vite", "Vitest", "Tailwind CSS", "PostgreSQL"],
-      testing:
-        "35 arquivos de teste com Vitest cobrem as regras de inseminações, matrizes, relatórios, importação de CSV, modo offline e login, mais a API de login e de saúde. No GitHub Actions rodam lint e testes com cobertura mínima exigida nas regras de domínio antes do build e do deploy; o teste de isolamento por cadastro no banco não roda no pipeline.",
+        "Registro e controle de inseminações bovinas, feito para inseminadores autônomos.",
+      testFiles: "35 arquivos de teste",
+      stack: ["React", "TypeScript", "PostgreSQL"],
       status: "in-development",
       url: "https://inseminaai.codenes.com.br",
       repoUrl: "https://github.com/codenes-labs/inseminaai",
       published: true,
     },
     {
-      id: "filaflow",
-      name: "FilaFlow",
-      summary: "Fila pessoal de demandas organizada por prioridade, com projetos e timer Pomodoro. Em desenvolvimento.",
-      stack: ["React", "TypeScript", "Vite", "Hono", "PostgreSQL", "Vitest"],
+      id: "hellovitrine",
+      name: "Hello Vitrine",
+      image: "/projetos/t_hellovitrine.webp",
+      summary:
+        "Loja virtual pronta: o lojista coloca fotos e preços, manda o link e recebe o pedido pelo WhatsApp.",
+      testFiles: "95 arquivos de teste",
+      stack: ["React", "TypeScript", "TanStack Start", "Postgres"],
       status: "in-development",
       url: null,
       repoUrl: null,
       published: true,
     },
+    {
+      id: "codenes",
+      name: "Codenes",
+      image: "/projetos/t_codenes.webp",
+      summary:
+        "Site de serviços: landing pages, sites e cardápios digitais com pedido pelo WhatsApp.",
+      testFiles: "8 arquivos de teste",
+      stack: [
+        "React",
+        "TypeScript",
+        "TanStack Start",
+        "Postgres",
+        "Cloudflare Workers",
+      ],
+      status: "live",
+      url: "https://codenes.com.br",
+      repoUrl: null,
+      published: true,
+    },
   ],
   projectsSection: {
-    title: "Projetos",
-    intro:
-      "Projetos meus, com código aberto e testes automatizados que você pode conferir no GitHub.",
-    stackLabel: "Tecnologias",
-    siteLinkLabel: "Ver online",
-    repoLinkLabel: "Código",
+    title: "Projetos pessoais",
+    imageAlt: "Tela inicial do {name}",
+    openLabel: "Abrir projeto",
+    openAria: "Abrir projeto {name}",
+    codeLabel: "Ver código",
+    codeAria: "Ver código do {name}",
     inDevelopmentLabel: "Em desenvolvimento",
-    allReposLabel: "Ver todos os repositórios",
-    testingLabel: "Como é testado",
-  },
-  certification: {
-    title: "Formação e certificação",
-    name: "Formação em Engenharia de Software/FullCycle",
-    program: "Geração Tech 4.0",
-    issuer: "IEL Ceará (Instituto Euvaldo Lodi)",
-    partners:
-      "Em parceria com o Governo do Estado do Ceará, por meio da ADECE.",
-    workload: "96h/aula",
-    period: "Set/2026 a Nov/2026",
-    issuedAt: "25 de novembro de 2026",
-    certificateUrl:
-      "https://certificados.digitalcollege.com.br/certificate/GT-FORM-2026-0216",
-    viewCertificateLabel: "Ver certificado",
-    modulesHeading: "Conteúdo programático",
-    modules: [
-      "Engenharia de Software e IA Aplicada",
-      "Qualidade de software e testes com IA",
-      "DevOps Inteligente e Integração Contínua",
-      "System Design e arquitetura escalável com IA",
-    ],
-    educationHeading: "Formação",
-    education: [
-      {
-        institution: "UNIASSELVI",
-        course: "Análise e Desenvolvimento de Sistemas",
-        period: "Início em jul/2024 (incompleto)",
-      },
-    ],
-    labels: {
-      issuer: "Emissor",
-      workload: "Carga horária",
-      period: "Período",
-      issuedAt: "Emitido em",
-    },
+    pauseLabel: "Pausar",
+    continueLabel: "Continuar",
+    previousLabel: "Projeto anterior",
+    nextLabel: "Próximo projeto",
+    counter: "{n} de {total}",
   },
   resume: {
     fileName: "curriculo-wesley-nunes.pdf",
@@ -232,17 +211,15 @@ export const contentPt: PortfolioContent = {
     viewLabel: "Ver currículo",
   },
   contactSection: {
-    title: "Contato",
-    intro:
-      "Está contratando para QA? Fale comigo.",
-    emailLabel: "E-mail",
+    title: "Está contratando? Fale comigo.",
     linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
   },
   freelancer: {
-    buttonLabel: "Freelancer",
+    buttonLabel: "Trabalho freelancer",
     title: "Trabalho freelancer",
-    intro: "Conte o que você precisa. Ao enviar, abre uma conversa no WhatsApp com a mensagem pronta.",
+    intro:
+      "Conte o que você precisa. Ao enviar, abre uma conversa no WhatsApp com a mensagem pronta.",
     nameLabel: "Nome",
     companyLabel: "Empresa",
     serviceLabel: "Serviço",
@@ -255,7 +232,7 @@ export const contentPt: PortfolioContent = {
       { id: "infrastructure", label: "Infraestrutura" },
       { id: "other", label: "Outros" },
     ],
-    submitLabel: "Enviar",
+    submitLabel: "Enviar pelo WhatsApp",
     closeLabel: "Fechar",
     nameError: "Informe seu nome.",
     descriptionError: "Descreva o que você precisa.",
@@ -272,22 +249,19 @@ export const contentPt: PortfolioContent = {
     switchToDark: "Ativar modo escuro",
     switchToLight: "Ativar modo claro",
     languageLabel: "Idioma",
+    homeLabel: "Nunes, início",
+    backHomeLabel: "Nunes, voltar ao início",
     copyEmail: "Copiar e-mail",
     emailCopied: "Copiado",
     opensInNewTab: "(abre em nova aba)",
-    statusLive: "No ar",
-    comingSoon: "Em breve",
-    openProject: "Abrir projeto",
-    portraitAlt: "Wesley Nunes",
-    contactCta: "Contato",
+    portraitAlt: "Retrato de Wesley Nunes",
   },
   footer: {
-    brandBlurb: "Portfólio de Wesley Nunes.",
     madeWith: "Feito com",
-    heartLabel: "amor",
-    madeWithTail: "e muito café",
-    navHeading: "Navegação",
-    connectHeading: "Conectar",
-    copyright: `© 2026 ${codenesBrand.domain}. Todos os direitos reservados.`,
+    heartLabel: "carinho",
+    madeBy: "por",
+    makerName: codenesBrand.name,
+    makerUrl: `https://${codenesBrand.domain}`,
+    copyright: "© 2027 Portfólio Wesley Nunes",
   },
 };

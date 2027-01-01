@@ -5,3 +5,8 @@ export const codenesBrand = {
   /** Production URL for this app when DNS is configured. */
   portfolioSiteUrl: "https://portfolio.codenes.com.br",
 } as const;
+
+/** Wordmark of this portfolio in the header and footer. Codenes only appears as the site's maker. */
+export const portfolioBrand = {
+  name: "Nunes",
+} as const;

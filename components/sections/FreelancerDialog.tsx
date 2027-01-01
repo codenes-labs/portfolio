@@ -16,9 +16,6 @@ import { buildWhatsappUrl } from "@/domain/freelancer/whatsapp";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const field =
-  "mt-1 block min-h-12 w-full rounded-lg border border-foreground/30 bg-background px-3 py-2 text-base text-foreground resize-none";
-
 type FreelancerDialogProps = {
   copy: FreelancerContent;
   onClose: () => void;
@@ -100,7 +97,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      className="fback"
       onMouseDown={(event) => {
         pressedOnBackdrop.current = event.target === event.currentTarget;
       }}
@@ -118,28 +115,26 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
         aria-modal="true"
         aria-labelledby={id("title")}
         aria-describedby={id("intro")}
-        className="flex h-[min(40rem,calc(100dvh-2rem))] w-full max-w-md flex-col overflow-hidden rounded-card border border-border bg-card p-6 text-foreground shadow-[var(--shadow-card)]"
+        className="fpanel"
       >
-        <div className="flex items-start justify-between gap-4">
-          <h2 id={id("title")} className="text-xl font-bold">
+        <div className="dc">
+          <h2 id={id("title")}>
             {copy.title}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-foreground/30 px-4 font-semibold hover:bg-muted"
-          >
-            {copy.closeLabel}
+          <button type="button" className="ic" onClick={onClose} aria-label={copy.closeLabel}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
-        <p id={id("intro")} className="mt-2 text-sm text-muted-foreground">
+        <p id={id("intro")}>
           {copy.intro}
         </p>
 
-        <form noValidate onSubmit={onSubmit} className="mt-5 min-h-0 flex-1 space-y-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <form noValidate onSubmit={onSubmit}>
           <div>
-            <label htmlFor={id("name")} className="font-semibold">
-              {copy.nameLabel} <span className="font-normal text-muted-foreground">({copy.required})</span>
+            <label htmlFor={id("name")}>
+              {copy.nameLabel} <small>({copy.required})</small>
             </label>
             <input
               ref={nameRef}
@@ -153,11 +148,11 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               aria-required="true"
               aria-invalid={errors.name ? "true" : undefined}
               aria-describedby={errors.name ? id("name-error") : undefined}
-              className={field}
+             
             />
-            <div className="min-h-6 pt-1">
+            <div>
               {errors.name ? (
-                <p id={id("name-error")} className="text-sm font-semibold text-red-700 dark:text-red-400">
+                <p id={id("name-error")} className="er">
                   {copy.nameError}
                 </p>
               ) : null}
@@ -165,8 +160,8 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
           </div>
 
           <div>
-            <label htmlFor={id("company")} className="font-semibold">
-              {copy.companyLabel} <span className="font-normal text-muted-foreground">({copy.optional})</span>
+            <label htmlFor={id("company")}>
+              {copy.companyLabel} <small>({copy.optional})</small>
             </label>
             <input
               id={id("company")}
@@ -176,12 +171,12 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               maxLength={MAX_FIELD_LENGTH}
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              className={field}
+             
             />
           </div>
 
           <div>
-            <label htmlFor={id("service")} className="font-semibold">
+            <label htmlFor={id("service")}>
               {copy.serviceLabel}
             </label>
             <select
@@ -189,7 +184,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               name="service"
               value={service}
               onChange={(e) => setService(e.target.value as FreelancerServiceId)}
-              className={field}
+             
             >
               {copy.services.map((option) => (
                 <option key={option.id} value={option.id}>
@@ -200,11 +195,11 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
           </div>
 
           <div>
-            <label htmlFor={id("description")} className="font-semibold">
+            <label htmlFor={id("description")}>
               {copy.descriptionLabel}{" "}
-              <span className="font-normal text-muted-foreground">
+              <small>
                 ({descriptionRequired ? copy.required : copy.optional})
-              </span>
+              </small>
             </label>
             <textarea
               ref={descriptionRef}
@@ -217,11 +212,11 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
               aria-required={descriptionRequired ? "true" : undefined}
               aria-invalid={errors.description ? "true" : undefined}
               aria-describedby={errors.description ? id("description-error") : undefined}
-              className={`${field} [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+             
             />
-            <div className="min-h-6 pt-1">
+            <div>
               {errors.description ? (
-                <p id={id("description-error")} className="text-sm font-semibold text-red-700 dark:text-red-400">
+                <p id={id("description-error")} className="er">
                   {copy.descriptionError}
                 </p>
               ) : null}
@@ -230,7 +225,7 @@ export function FreelancerDialog({ copy, onClose }: FreelancerDialogProps) {
 
           <button
             type="submit"
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 font-semibold text-primary-foreground hover:opacity-90"
+            className="bt"
           >
             {copy.submitLabel}
           </button>

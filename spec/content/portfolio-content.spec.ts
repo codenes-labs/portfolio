@@ -10,11 +10,7 @@ import {
   hasVisibleProjects,
 } from "@/domain/content/get-portfolio-content";
 
-const LIVE_PROJECTS = [
-  ["inseminaai", "https://inseminaai.codenes.com.br"],
-  ["inhousebank", "https://inhousebank.codenes.com.br"],
-  ["recorta34", "https://recorta34.codenes.com.br"],
-] as const;
+const GITHUB = /^https:\/\/github\.com\/codenes-labs\//;
 
 function assertSharedRules(content: PortfolioContent) {
   expect(content.person.fullName).toBe("Wesley Nunes");
@@ -23,50 +19,41 @@ function assertSharedRules(content: PortfolioContent) {
     "https://www.linkedin.com/in/wesleynuneslima/",
   );
   expect(content.contact.githubUrl).toBe("https://github.com/codenes-labs");
-  expect(content.contact.repositoriesUrl).toBe(
-    "https://github.com/orgs/codenes-labs/repositories",
-  );
   expect(content.person.photoPath).toBe("/nunes.webp");
-  expect(content.brand.name).toBe("Codenes");
+  expect(content.brand.name).toBe("Nunes");
   expect(content.brand.domain).toBe("codenes.com.br");
   assertPublicBrand(content);
 
-  expect(content.projects.map((p) => p.id)).toEqual([
-    "inhousebank",
-    "recorta34",
-    "inseminaai",
-    "filaflow",
+  expect(content.projects.map((p) => p.name)).toEqual([
+    "InHouseBank",
+    "Recorta34",
+    "FilaFlow",
+    "InseminaAI",
+    "Hello Vitrine",
+    "Codenes",
   ]);
   expect(content.projects.every((p) => p.published)).toBe(true);
-  for (const [id, url] of LIVE_PROJECTS) {
-    const project = content.projects.find((p) => p.id === id);
-    expect(project?.status).toBe(id === "inseminaai" ? "in-development" : "live");
-    expect(project?.url).toBe(url);
-    expect(project?.repoUrl).toMatch(/^https:\/\/github\.com\/codenes-labs\//);
-    expect(project?.summary.length).toBeGreaterThan(0);
+  const byId = (id: string) => content.projects.find((p) => p.id === id);
+
+  for (const id of ["filaflow", "hellovitrine"]) {
+    const project = content.projects.find((p) => p.id.startsWith(id));
+    expect(project?.status).toBe("in-development");
+    expect(project?.url).toBeNull();
+    expect(project?.repoUrl).toBeNull();
   }
-  const filaflow = content.projects.find((p) => p.id === "filaflow");
-  expect(filaflow?.status).toBe("in-development");
-  expect(filaflow?.url).toBeNull();
-  expect(filaflow?.repoUrl).toBeNull();
+  expect(byId("inhousebank")?.url).toBe("https://inhousebank.codenes.com.br");
+  expect(byId("inhousebank")?.repoUrl).toMatch(GITHUB);
+  expect(byId("recorta34")?.url).toBe("https://recorta34.codenes.com.br");
+  expect(byId("inseminaai")?.status).toBe("in-development");
+  expect(byId("inseminaai")?.url).toBe("https://inseminaai.codenes.com.br");
+  expect(byId("codenes")?.status).toBe("live");
+  expect(byId("codenes")?.url).toBe("https://codenes.com.br");
 
-  expect(content.differentiators.items.map((d) => d.id)).toEqual([
-    "quality",
-    "databases",
-    "ai-dev",
-    "devops",
-  ]);
-
-  const labels = content.stack.groups.flatMap((g) =>
-    g.items.map((i) => i.label),
-  );
+  const labels = content.stack.groups.flatMap((g) => g.items.map((i) => i.label));
   expect(labels).toEqual(expect.arrayContaining(["PHP", "TypeScript"]));
   for (const removed of ["Java", "Codex", "Cursor", "Lovable", "MySQL Workbench"]) {
     expect(labels).not.toContain(removed);
   }
-  const byId = (id: string) =>
-    content.stack.groups.find((g) => g.id === id)?.items.map((i) => i.label);
-  const pt = contentPt === content;
   expect(content.stack.groups.map((g) => g.id)).toEqual([
     "quality",
     "languages",
@@ -75,61 +62,27 @@ function assertSharedRules(content: PortfolioContent) {
     "ai",
     "tools",
   ]);
-  expect(content.stack.groups.map((g) => g.emphasis)).toEqual([
-    "primary",
-    "primary",
-    "primary",
-    "primary",
-    "secondary",
-    "secondary",
-  ]);
-  expect(byId("quality")).toEqual([
-    "Playwright",
-    "Bruno",
-    "Insomnia",
-    "K6",
-    "Vitest",
-    "Swagger",
-    "SonarQube",
-    pt ? "Automação de testes com Python" : "Test automation with Python",
-  ]);
-  expect(byId("languages")).toEqual([
-    "TypeScript",
-    "Node.js",
-    "PHP",
-    "Delphi",
-    "Go",
-    "Python",
-    "Flutter",
-  ]);
-  expect(byId("data")).toEqual(["SQL Server", "PostgreSQL", "MySQL", "Firebird"]);
-  expect(byId("cloud")).toContain("GitHub Actions");
-  expect(byId("ai")).toEqual([
-    pt ? "Agentes, skills e SDD" : "Agents, skills, and SDD",
-    "Claude Code",
-  ]);
-  expect(content.stack.groups.map((g) => g.id)).not.toContain("building");
-  for (const removed of ["Kanban", "AnyDesk", "Excel", "Bitvise"]) {
-    expect(labels.join(" ")).not.toContain(removed);
-  }
   // No proficiency levels or percentages in the stack.
-  const allText = content.stack.groups.flatMap((g) => [g.label, ...g.items.map((i) => i.label)]);
-  expect(allText.join(" ")).not.toMatch(/d+s*%|avan[cç]ado|expert|senior|advanced|basic|b[aá]sico/i);
+  const allText = content.stack.groups.flatMap((g) => [
+    g.label,
+    ...g.items.map((i) => i.label),
+  ]);
+  expect(allText.join(" ")).not.toMatch(
+    /\d+\s*%|avan[cç]ado|expert|senior|advanced|basic|b[aá]sico/i,
+  );
 
-  expect(content.certification.name).toMatch(/FullCycle/);
-  expect(content.certification.issuer).toMatch(/IEL/);
-  expect(content.certification.modules).toHaveLength(4);
+  expect(content.footer.makerName).toBe("Codenes");
+  expect(content.footer.makerUrl).toBe("https://codenes.com.br");
 }
 
 describe("footer", () => {
-  it("says made with a heart, with a screen reader label", () => {
-    expect(contentPt.footer.brandBlurb).toBe("Portfólio de Wesley Nunes.");
+  it("says made with a heart by Codenes, with the 2027 copyright", () => {
     expect(contentPt.footer.madeWith).toBe("Feito com");
-    expect(contentPt.footer.heartLabel).toBe("amor");
-    expect(contentPt.footer.madeWithTail).toBe("e muito café");
+    expect(contentPt.footer.madeBy).toBe("por");
+    expect(contentPt.footer.copyright).toBe("© 2027 Portfólio Wesley Nunes");
     expect(contentEn.footer.madeWith).toBe("Made with");
+    expect(contentEn.footer.madeBy).toBe("by");
     expect(contentEn.footer.heartLabel).toBe("love");
-    expect(contentEn.footer.madeWithTail).toBe("and plenty of coffee");
   });
 });
 
@@ -148,20 +101,17 @@ describe("portfolio content", () => {
     expect(contentEn.projects.map((p) => p.url)).toEqual(
       contentPt.projects.map((p) => p.url),
     );
-    expect(contentEn.differentiators.items).toHaveLength(
-      contentPt.differentiators.items.length,
-    );
     expect(contentEn.stack.groups.map((g) => g.id)).toEqual(
       contentPt.stack.groups.map((g) => g.id),
     );
-    expect(contentEn.certification.modules).toHaveLength(
-      contentPt.certification.modules.length,
+    expect(contentEn.experience.details.items).toHaveLength(
+      contentPt.experience.details.items.length,
     );
   });
 
-  it("shows all four projects", () => {
+  it("shows all six projects", () => {
     expect(hasVisibleProjects(contentPt)).toBe(true);
-    expect(getPublishedProjects(contentPt)).toHaveLength(4);
+    expect(getPublishedProjects(contentPt)).toHaveLength(6);
   });
 });
 
@@ -169,6 +119,13 @@ describe("photo asset", () => {
   it("points at the file shipped in public/", async () => {
     const { existsSync } = await import("node:fs");
     expect(existsSync(`public${contentPt.person.photoPath}`)).toBe(true);
+  });
+
+  it("ships every project image", async () => {
+    const { existsSync } = await import("node:fs");
+    for (const project of contentPt.projects) {
+      expect(existsSync(`public${project.image}`)).toBe(true);
+    }
   });
 
   it("has one resume PDF per locale in public/", async () => {
@@ -181,14 +138,21 @@ describe("photo asset", () => {
   });
 });
 
-describe("experience and work style", () => {
+describe("experience", () => {
   for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
-    it(`${locale}: only Excellent Sistemas, QA, with the seven highlights`, () => {
-      expect(content.experience.items.map((i) => i.company)).toEqual([
-        "Excellent Sistemas",
-      ]);
-      const item = content.experience.items[0];
-      const text = item.highlights.join(" ");
+    it(`${locale}: DBA to QA timeline at Excellent Sistemas in Curitiba`, () => {
+      const { experience } = content;
+      expect(experience.company).toBe("Excellent Sistemas");
+      expect(experience.location).toMatch(/Curitiba/);
+      expect(experience.timeline.map((t) => t.role)).toEqual(["DBA", "QA"]);
+      expect(experience.timeline.map((t) => t.weight)).toEqual([14, 8]);
+      expect(JSON.stringify(content)).not.toMatch(/SI Inform/);
+    });
+
+    it(`${locale}: has the seven detail items and the tools that matter`, () => {
+      const { details } = content.experience;
+      expect(details.items).toHaveLength(7);
+      const text = [...details.items.map((i) => i.text), ...content.experience.doItems].join(" ");
       expect(text).toMatch(/Playwright/);
       expect(text).toMatch(/Bruno/);
       expect(text).toMatch(/K6/);
@@ -196,69 +160,36 @@ describe("experience and work style", () => {
       expect(text).toMatch(/8\.3/);
       expect(text).toMatch(/Delphi/);
       expect(text).not.toMatch(/SDD|GKE|8\.3\.36/);
-      expect(item.highlights).toHaveLength(7);
-      expect(item.role).toBe("QA");
-      expect(JSON.stringify(content)).not.toMatch(/SI Inform/);
     });
 
-    it(`${locale}: shows the DBA to QA timeline and that Curitiba is the company's base`, () => {
-      const item = content.experience.items[0];
-      expect(item.timeline).toMatch(/DBA/);
-      expect(item.timeline).toMatch(/QA/);
-      expect(item.timeline).toMatch(/2025/);
-      expect(item.timeline).toMatch(/2026/);
-      expect(item.location).toMatch(/Curitiba/);
-      expect(item.locationLabel).toMatch(/Sede|headquarters/i);
-    });
-
-    it(`${locale}: describes how the owner works, without numbers`, () => {
-      const { work } = content.differentiators;
-      expect(work.items).toHaveLength(2);
-      expect(work.items.map((i) => `${i.title} ${i.description}`).join(" ")).not.toMatch(/\d/);
-    });
-  }
-});
-
-describe("education", () => {
-  for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
-    it(`${locale}: shows UNIASSELVI with the start date and "not completed"`, () => {
-      expect(content.certification.education).toEqual([
-        {
-          institution: "UNIASSELVI",
-          course: expect.any(String),
-          period: locale === "pt" ? "Início em jul/2024 (incompleto)" : "Started Jul 2024 (not completed)",
-        },
-      ]);
-      const blob = JSON.stringify(content.certification.education);
-      expect(blob).not.toMatch(
+    it(`${locale}: education has the certificate link and UNIASSELVI as not completed`, () => {
+      const [fullcycle, uni] = content.experience.education;
+      expect(fullcycle.title).toMatch(/FullCycle/);
+      expect(fullcycle.link?.url).toBe(
+        "https://certificados.digitalcollege.com.br/certificate/GT-FORM-2026-0216",
+      );
+      expect(uni.title).toMatch(/UNIASSELVI|Sistemas|Systems/);
+      expect(uni.detail).toBe(
+        locale === "pt"
+          ? "UNIASSELVI. Início em jul/2024 (incompleto)."
+          : "UNIASSELVI. Started Jul 2024 (not completed).",
+      );
+      expect(JSON.stringify(uni)).not.toMatch(
         /pausad|on hold|conclu|formad|cursando|andamento|previs|trancad|in progress|expected|studying|graduat/i,
       );
     });
   }
 });
 
-describe("brief de ajustes (QA, sem segurança)", () => {
+describe("copy rules", () => {
   for (const [locale, content] of [["pt", contentPt], ["en", contentEn]] as const) {
     it(`${locale}: has no mention of security anywhere`, () => {
       expect(JSON.stringify(content)).not.toMatch(/seguran|security/i);
     });
 
-    it(`${locale}: shows the QA role line and three ordered highlights`, () => {
-      expect(content.hero.roleLine).toMatch(/QA/);
-      expect(content.hero.roleLine).toMatch(/Playwright/);
-      expect(content.hero.highlights).toHaveLength(3);
-      expect(content.hero.highlights[0]).toMatch(/E2E/);
-      expect(content.hero.highlights[2]).toMatch(/IA|AI/);
-    });
-
-    it(`${locale}: experience drops "in progress" and has no percentage`, () => {
-      const item = content.experience.items[0];
-      expect(item.highlights.join(" ")).not.toMatch(/andamento|in progress/i);
-      expect(item.highlights.join(" ")).toMatch(/skills/i);
-      expect(JSON.stringify(item)).not.toMatch(/\d+\s*%/);
-    });
-
-    it(`${locale}: never says SonarQube is in daily use`, () => {
+    it(`${locale}: has no percentage and never says SonarQube is in daily use`, () => {
+      const blob = JSON.stringify(content.experience);
+      expect(blob).not.toMatch(/\d+\s*%/);
       expect(JSON.stringify(content)).not.toMatch(
         /SonarQube[^"]{0,80}(dia a dia|day to day|daily)|(dia a dia|day to day|daily)[^"]{0,80}SonarQube/i,
       );
