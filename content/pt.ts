@@ -135,7 +135,7 @@ export const contentPt: PortfolioContent = {
     {
       id: "filaflow",
       name: "FilaFlow",
-      image: "/projetos/t_filaflow.webp",
+      image: "/projetos/t_filaflow-v2.webp",
       summary:
         "Fila pessoal de demandas organizada por prioridade, com projetos e timer Pomodoro.",
       testFiles: "27 arquivos de teste",
@@ -174,7 +174,7 @@ export const contentPt: PortfolioContent = {
     {
       id: "codenes",
       name: "Codenes",
-      image: "/projetos/t_codenes.webp",
+      image: "/projetos/t_codenes-v2.webp",
       summary:
         "Site de serviços: landing pages, sites e cardápios digitais com pedido pelo WhatsApp.",
       testFiles: "8 arquivos de teste",
